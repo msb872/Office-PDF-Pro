@@ -1,0 +1,12 @@
+{
+  "name": "Office & PDF Pro",
+  "short_name": "Office PDF",
+  "description": "مدیریت PDF، اسکن و OCR",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#101d3a",
+  "icons": []
+}
