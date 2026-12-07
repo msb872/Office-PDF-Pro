@@ -1,3 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-export default defineConfig({ plugins: [react] });
+
+// GitHub Pages publishes this project under /Office-PDF-Pro/
+export default defineConfig({
+  base: "/Office-PDF-Pro/",
+  plugins: [react()]
+});
