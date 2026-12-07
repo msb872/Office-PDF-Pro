@@ -1,0 +1,9 @@
+{
+  "appId": "com.mosayebkhani.officepdfpro",
+  "appName": "Office PDF Pro",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
