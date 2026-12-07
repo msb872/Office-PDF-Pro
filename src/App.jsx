@@ -17,7 +17,21 @@ const tools = [
 function saveBlob(blob, name) { const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1500); }
 export default function App() {
   const [dark,setDark]=useState(false), [active,setActive]=useState("home"), [files,setFiles]=useState([]), [busy,setBusy]=useState(false), [message,setMessage]=useState(""), [ocrText,setOcrText]=useState(""), [watermark,setWatermark]=useState("Office & PDF Pro"), [rotation,setRotation]=useState(90), [wordText,setWordText]=useState("");
-  const input=useRef(null), camera=useRef(null);\n  const [installPrompt,setInstallPrompt]=useState(null), [installHelp,setInstallHelp]=useState(false);\n  useEffect(()=>{\n    const onPrompt=(event)=>{event.preventDefault();setInstallPrompt(event);};\n    const onInstalled=()=>{setInstallPrompt(null);setInstallHelp(false);setMessage("برنامه با موفقیت روی دستگاه نصب شد.");};\n    window.addEventListener("beforeinstallprompt",onPrompt);\n    window.addEventListener("appinstalled",onInstalled);\n    return ()=>{window.removeEventListener("beforeinstallprompt",onPrompt);window.removeEventListener("appinstalled",onInstalled);};\n  },[]);\n  async function installApp(){\n    if(!installPrompt){setInstallHelp(true);return;}\n    installPrompt.prompt();\n    await installPrompt.userChoice;\n    setInstallPrompt(null);\n  }
+  const input=useRef(null), camera=useRef(null);
+  const [installPrompt,setInstallPrompt]=useState(null), [installHelp,setInstallHelp]=useState(false);
+  useEffect(()=>{
+    const onPrompt=(event)=>{event.preventDefault();setInstallPrompt(event);};
+    const onInstalled=()=>{setInstallPrompt(null);setInstallHelp(false);setMessage("برنامه با موفقیت روی دستگاه نصب شد.");};
+    window.addEventListener("beforeinstallprompt",onPrompt);
+    window.addEventListener("appinstalled",onInstalled);
+    return ()=>{window.removeEventListener("beforeinstallprompt",onPrompt);window.removeEventListener("appinstalled",onInstalled);};
+  },[]);
+  async function installApp(){
+    if(!installPrompt){setInstallHelp(true);return;}
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    setInstallPrompt(null);
+  }
   const title=useMemo(()=>tools.find(t=>t.id===active)?.title || "داشبورد", [active]);
   function pick(accept,multiple=false,source="file") { if(!input.current)return; input.current.accept=accept; input.current.multiple=multiple; input.current.dataset.source=source; input.current.click(); }
   function onFiles(e) { const selected=Array.from(e.target.files||[]); if(!selected.length)return; setFiles(selected); setMessage(selected.length+" فایل انتخاب شد."); e.target.value=""; }
