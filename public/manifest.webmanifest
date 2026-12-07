@@ -1,4 +1,5 @@
 {
+  "id": "/Office-PDF-Pro/",
   "name": "Office & PDF Pro",
   "short_name": "Office PDF",
   "description": "مدیریت PDF، اسکن و OCR فارسی",
@@ -7,7 +8,10 @@
   "start_url": "/Office-PDF-Pro/",
   "scope": "/Office-PDF-Pro/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f4f7fc",
   "theme_color": "#101d3a",
-  "icons": []
+  "icons": [
+    { "src": "/Office-PDF-Pro/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
 }
