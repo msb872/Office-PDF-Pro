@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14264c"><meta name="description" content="ابزار آزمایشی مدیریت PDF و OCR فارسی">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Office & PDF Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{font-family:Vazirmatn,Tahoma,sans-serif;color:#17233d;background:#f3f6fc}*{box-sizing:border-box}body{margin:0}
+header{background:#14264c;color:#fff;padding:14px max(16px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:#fff;color:#14264c;display:grid;place-items:center;font-weight:900;font-size:25px}.brand small{display:block;color:#cbd8ef;font-size:11px}
+main{max-width:1050px;margin:22px auto;padding:0 14px}.hero{background:linear-gradient(120deg,#14264c,#2e65b7);color:#fff;border-radius:20px;padding:23px;margin-bottom:17px}.hero h1{font-size:22px;margin:0 0 7px}.hero p{margin:0;color:#dce8ff;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid #e1e8f3;border-radius:17px;padding:17px;box-shadow:0 5px 20px #18355b08}.card h2{font-size:16px;margin:0 0 12px}.muted{color:#748198;font-size:12px;line-height:1.9}
+button{font:inherit;cursor:pointer;min-height:43px}.btn{border:0;background:#2455a0;color:#fff;border-radius:10px;padding:10px 15px;font-size:13px}.btn.secondary{background:#edf3ff;color:#214b91}.btn.danger{background:#fff0f0;color:#a22}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.file{width:100%;padding:11px;border:1px dashed #9fb4d7;border-radius:10px;background:#f8faff}textarea{font:inherit;width:100%;border:1px solid #dbe3ef;border-radius:10px;padding:11px;min-height:135px;line-height:1.9}
+.pages{display:flex;gap:8px;overflow:auto;padding:8px 0}.page{min-width:88px;border:2px solid #dce5f3;border-radius:10px;padding:10px;text-align:center;background:#fff;font-size:11px}.page.selected{border-color:#2d66b7;background:#edf4ff}.status{font-size:12px;color:#2455a0;min-height:23px;margin-top:9px}.full{grid-column:1/-1}.about{font-size:12px;color:#66758d;line-height:2}footer{text-align:center;padding:24px;color:#8793a6;font-size:11px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.hero h1{font-size:19px}header{padding:12px 15px}main{margin:14px auto}.full{grid-column:auto}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+<header><div class="brand"><div class="logo">O</div><div><b>Office & PDF Pro</b><small>نسخه آزمایشی قابل تست</small></div></div><button class="btn secondary" id="install" hidden>نصب برنامه</button></header>
+<main>
+<section class="hero"><h1>مدیریت اسناد، PDF و OCR فارسی</h1><p>نسخه آزمایشی برای بررسی امکانات پایه؛ فایل‌ها در مرورگر پردازش می‌شوند.</p></section>
+<div class="grid">
+<section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">یک فایل را برای مدیریت صفحات و چند فایل را برای ادغام انتخاب کنید.</p><div class="row"><button class="btn" id="load">بارگذاری صفحات</button><button class="btn secondary" id="merge">ادغام PDFها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
+<section class="card"><h2>۲. تبدیل تصویر به PDF</h2><input class="file" id="imgs" type="file" accept="image/jpeg,image/png" multiple><p class="muted">تصاویر JPG و PNG را به PDF چندصفحه‌ای تبدیل کنید.</p><button class="btn" id="imgpdf">ساخت PDF از تصاویر</button><div class="status" id="imgstatus"></div></section>
+<section class="card"><h2>۳. OCR فارسی از تصویر</h2><input class="file" id="ocrfile" type="file" accept="image/*"><p class="muted">تشخیص فارسی، عربی و انگلیسی با Tesseract.js. بار اول دانلود مدل ممکن است زمان‌بر باشد.</p><button class="btn" id="ocr">استخراج متن تصویر</button><textarea id="ocrtext" placeholder="متن استخراج‌شده اینجا نمایش داده می‌شود…"></textarea><div class="row"><button class="btn secondary" id="txt">ذخیره TXT</button></div><div class="status" id="ocrstatus"></div></section>
+<section class="card"><h2>۴. ساخت سند قابل باز شدن در Word</h2><textarea id="wordtext" placeholder="متن فارسی خود را وارد کنید…"></textarea><div class="row"><button class="btn" id="word">دریافت فایل Word</button><button class="btn secondary" id="copy">کپی متن</button></div><p class="muted">این خروجی سند HTML سازگار با Word است، نه ویرایشگر کامل DOCX.</p><div class="status" id="wordstatus"></div></section>
+<section class="card"><h2>۵. دریافت تصویر از دوربین</h2><input class="file" id="camera" type="file" accept="image/*" capture="environment"><p class="muted">در موبایل، انتخاب این گزینه امکان باز کردن دوربین را فراهم می‌کند. Crop خودکار و اصلاح پرسپکتیو در نسخه بعدی اضافه می‌شود.</p><div class="status" id="camstatus"></div></section>
+<section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ویرایش متن واقعی PDF، Crop هوشمند، OCR مستقیم PDF و ویرایش کامل DOCX/XLSX/PPTX هنوز پیاده‌سازی نشده‌اند.</p></section>
+</div><footer>© Office & PDF Pro · مصیب خانی</footer></main>
+<script>
+const $=id=>document.getElementById(id);let pdfDoc=null,selected=0;
+function status(id,msg){$(id).textContent=msg}
+function save(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function pdfLib(){if(!window.PDFLib)throw Error('کتابخانه PDF بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.')}
+function refresh(){const host=$('pages');host.innerHTML='';if(!pdfDoc)return;pdfDoc.getPages().forEach((p,i)=>{const b=document.createElement('button');b.className='page'+(i===selected?' selected':'');b.textContent='صفحه '+(i+1);b.onclick=()=>{selected=i;refresh()};host.append(b)})}
+$('load').onclick=async()=>{try{pdfLib();const f=$('pdfs').files[0];if(!f)throw Error('ابتدا PDF انتخاب کنید.');pdfDoc=await PDFLib.PDFDocument.load(await f.arrayBuffer());selected=0;refresh();status('pdfstatus',pdfDoc.getPageCount()+' صفحه بارگذاری شد.')}catch(e){status('pdfstatus',e.message)}};
+$('remove').onclick=()=>{if(!pdfDoc)return status('pdfstatus','ابتدا PDF بارگذاری کنید.');if(pdfDoc.getPageCount()<2)return status('pdfstatus','حداقل یک صفحه باید باقی بماند.');pdfDoc.removePage(selected);selected=Math.min(selected,pdfDoc.getPageCount()-1);refresh();status('pdfstatus','صفحه حذف شد.')};
+function move(d){if(!pdfDoc)return status('pdfstatus','ابتدا PDF بارگذاری کنید.');const n=selected+d;if(n<0||n>=pdfDoc.getPageCount())return;const p=pdfDoc.getPages()[selected];pdfDoc.removePage(selected);pdfDoc.insertPage(n,p);selected=n;refresh();status('pdfstatus','ترتیب صفحات تغییر کرد.')}
+$('up').onclick=()=>move(-1);$('down').onclick=()=>move(1);
+$('rotate').onclick=()=>{if(!pdfDoc)return status('pdfstatus','ابتدا PDF بارگذاری کنید.');const p=pdfDoc.getPages()[selected];p.setRotation(PDFLib.degrees((p.getRotation().angle+90)%360));status('pdfstatus','چرخش صفحه اعمال شد.')};
+$('export').onclick=async()=>{try{if(!pdfDoc)throw Error('ابتدا PDF بارگذاری کنید.');save(new Blob([await pdfDoc.save()],{type:'application/pdf'}),'edited.pdf');status('pdfstatus','فایل خروجی ساخته شد.')}catch(e){status('pdfstatus',e.message)}};
+$('merge').onclick=async()=>{try{pdfLib();const fs=[...$('pdfs').files];if(fs.length<2)throw Error('برای ادغام حداقل دو PDF انتخاب کنید.');const out=await PDFLib.PDFDocument.create();for(const f of fs){const d=await PDFLib.PDFDocument.load(await f.arrayBuffer());(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p))}save(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');status('pdfstatus','ادغام انجام شد.')}catch(e){status('pdfstatus',e.message)}};
+$('imgpdf').onclick=async()=>{try{pdfLib();const fs=[...$('imgs').files];if(!fs.length)throw Error('تصویر انتخاب کنید.');const out=await PDFLib.PDFDocument.create();for(const f of fs){const bytes=await f.arrayBuffer();const img=f.type==='image/png'?await out.embedPng(bytes):await out.embedJpg(bytes);const p=out.addPage([img.width,img.height]);p.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}save(new Blob([await out.save()],{type:'application/pdf'}),'images.pdf');status('imgstatus','PDF تصاویر ساخته شد.')}catch(e){status('imgstatus',e.message)}};
+$('ocr').onclick=async()=>{const f=$('ocrfile').files[0];if(!f)return status('ocrstatus','ابتدا تصویر انتخاب کنید.');if(!window.Tesseract)return status('ocrstatus','موتور OCR بارگذاری نشده است.');try{status('ocrstatus','در حال آماده‌سازی مدل OCR؛ بار اول زمان‌بر است…');const worker=await Tesseract.createWorker('fas+ara+eng',1,{logger:m=>{if(m.status)status('ocrstatus',m.status+' '+Math.round((m.progress||0)*100)+'%')}});const result=await worker.recognize(f);$('ocrtext').value=result.data.text;await worker.terminate();status('ocrstatus','تشخیص انجام شد؛ متن را بازبینی کنید.')}catch(e){status('ocrstatus','خطای OCR: '+e.message)}};
+$('txt').onclick=()=>save(new Blob([$('ocrtext').value],{type:'text/plain;charset=utf-8'}),'ocr.txt');
+$('word').onclick=()=>{const safe=$('wordtext').value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const html='<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma;direction:rtl;white-space:pre-wrap">'+safe+'</body></html>';save(new Blob([html],{type:'application/msword'}),'document.doc');status('wordstatus','سند Word-compatible دریافت شد.')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('wordtext').value);status('wordstatus','متن کپی شد.')}catch(e){status('wordstatus','کپی در این مرورگر مجاز نیست.')}};
+$('camera').onchange=()=>status('camstatus',$('camera').files[0]?'تصویر دریافت شد: '+$('camera').files[0].name:'');
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
