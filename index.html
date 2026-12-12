@@ -16,15 +16,31 @@ button{font:inherit;cursor:pointer;min-height:43px}.btn{border:0;background:#245
 .file{width:100%;padding:11px;border:1px dashed #9fb4d7;border-radius:10px;background:#f8faff}textarea{font:inherit;width:100%;border:1px solid #dbe3ef;border-radius:10px;padding:11px;min-height:135px;line-height:1.9}
 .pages{display:flex;gap:8px;overflow:auto;padding:8px 0}.page{min-width:88px;border:2px solid #dce5f3;border-radius:10px;padding:10px;text-align:center;background:#fff;font-size:11px}.page.selected{border-color:#2d66b7;background:#edf4ff}.page{min-width:112px;cursor:grab}.page canvas{display:block;width:88px;height:112px;object-fit:contain;margin:0 auto 6px;background:#f0f2f6}.page.dragging{opacity:.45}.page small{display:block;color:#748198}.status{font-size:12px;color:#2455a0;min-height:23px;margin-top:9px}.full{grid-column:1/-1}.about{font-size:12px;color:#66758d;line-height:2}footer{text-align:center;padding:24px;color:#8793a6;font-size:11px}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.hero h1{font-size:19px}header{padding:12px 15px}main{margin:14px auto}.full{grid-column:auto}}
+header{display:none!important}
+.layout{max-width:1180px;margin:10px auto;display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:24px;padding:0 10px;align-items:start}
+.sidebar{background:#fff;border:1px solid #e1e8f3;border-radius:18px;padding:12px;position:sticky;top:10px}
+.sidebar .nav-title{font-size:11px;color:#6b7890;padding:10px 12px 7px}
+.sidebar button{width:100%;display:flex;align-items:center;gap:10px;text-align:right;border:0;background:transparent;color:#425675;border-radius:11px;padding:10px 12px;min-height:44px;font-size:12px}
+.sidebar button.active{background:#edf3ff;color:#214f9e;font-weight:700}
+.sidebar button:hover{background:#f2f6fd}
+.content{min-width:0}
+main{max-width:none!important;margin:0!important;padding:0!important}
+.hero{min-height:150px;display:flex;align-items:center;justify-content:space-between;padding:28px 30px;margin-bottom:20px;box-shadow:0 12px 25px #18355b12}
+.hero:after{content:"▤";width:76px;height:76px;border:1px solid #ffffff55;border-radius:20px;background:#ffffff16;display:grid;place-items:center;font-size:38px;order:-1}
+.grid{display:block!important}
+.grid>.card{display:none;min-height:330px;padding:24px;border-radius:18px}
+.grid>.card.active{display:block}
+.card h2{font-size:18px;margin-bottom:18px}
+.file{padding:16px;text-align:center;background:#f5f8ff;border-color:#9bb4e6}
+@media(max-width:760px){.layout{grid-template-columns:1fr;gap:12px;margin:8px auto}.sidebar{position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}.sidebar .nav-title{display:none}.sidebar button{width:auto;min-width:max-content;white-space:nowrap}.hero{padding:20px;min-height:130px}.hero:after{width:54px;height:54px;font-size:27px}.grid>.card{padding:17px;min-height:280px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script async src="https://docs.opencv.org/4.x/opencv.js"></script>
 </head>
 <body>
-<header><div class="brand"><div class="logo">O</div><div><b>Office & PDF Pro</b><small>نسخه آزمایشی قابل تست</small></div></div><button class="btn secondary" id="install" hidden>نصب برنامه</button></header>
-<main>
-<section class="hero"><h1>مدیریت اسناد، PDF و OCR فارسی</h1><p>نسخه آزمایشی برای بررسی امکانات پایه؛ فایل‌ها در مرورگر پردازش می‌شوند.</p></section>
+<div class="layout"><div class="content"><main>
+<section class="hero"><div><small style="color:#dce8ff;font-size:11px">نسخه وب پیشرفته · PWA</small><h1>ادغام PDF</h1><p>فایل‌های PDF و تصاویر خود را ساده‌تر مدیریت کنید.</p></div></section>
 <div class="grid">
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">پیش‌نمایش تصویری صفحات، انتخاب صفحه، جابه‌جایی با کشیدن و رها کردن یا دکمه‌های بالا و پایین، حذف و چرخش.</p><div class="row"><button class="btn" id="load">بارگذاری صفحات</button><button class="btn secondary" id="merge">ادغام PDFها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
 <section class="card"><h2>۲. تبدیل تصویر به PDF</h2><input class="file" id="imgs" type="file" accept="image/jpeg,image/png" multiple><p class="muted">تصاویر JPG و PNG را به PDF چندصفحه‌ای تبدیل کنید.</p><button class="btn" id="imgpdf">ساخت PDF از تصاویر</button><div class="status" id="imgstatus"></div></section>
@@ -34,8 +50,15 @@ button{font:inherit;cursor:pointer;min-height:43px}.btn{border:0;background:#245
 
 <section class="card full"><h2>۶. اسکنر هوشمند مدارک</h2><p class="muted">عکس مدرک را با دوربین بگیرید یا از گالری انتخاب کنید. تشخیص چهار گوشه و اصلاح پرسپکتیو، فیلتر تصویر و خروجی PDF فراهم است.</p><input class="file" id="scanInput" type="file" accept="image/*" capture="environment"><div class="row"><button class="btn" id="autoScan">تشخیص گوشه‌ها و Crop هوشمند</button><button class="btn secondary" id="scanReset">تصویر اصلی</button><select id="scanFilter"><option value="color">رنگی</option><option value="gray">خاکستری</option><option value="bw">سیاه‌وسفید</option></select><button class="btn secondary" id="scanApply">اعمال فیلتر</button></div><canvas id="scanCanvas" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#eef2f8;border-radius:12px"></canvas><div class="row"><button class="btn" id="scanPdf">دریافت PDF اسکن</button><button class="btn secondary" id="scanOcr">ارسال به OCR</button></div><div class="status" id="scanStatus">تصویر مدرک را انتخاب کنید.</div></section>
 <section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ویرایش متن واقعی PDF، Crop هوشمند، OCR مستقیم PDF و ویرایش کامل DOCX/XLSX/PPTX هنوز پیاده‌سازی نشده‌اند.</p></section>
-</div><footer>© Office & PDF Pro · مصیب خانی</footer></main>
+</div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
+<aside class="sidebar"><div class="nav-title">منوی اصلی</div>
+<button class="active" data-target="0">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
+<button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　استخراج متن OCR</button>
+<button data-target="3">♧　ساخت فایل Word</button><button data-target="4">▣　اسکن با دوربین</button>
+<button data-target="5">▢　اسکنر هوشمند</button><button data-target="6">ⓘ　درباره برنامه</button></aside></div>
 <script>
+document.querySelectorAll('.grid>.card').forEach((el,i)=>{if(i===0)el.classList.add('active')});
+document.querySelectorAll('.sidebar button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=[...document.querySelectorAll('.grid>.card')];cards.forEach(c=>c.classList.remove('active'));const n=Number(btn.dataset.target);if(cards[n])cards[n].classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=id=>document.getElementById(id);let pdfDoc=null,selected=0,dragFrom=-1,currentPdfBytes=null;
 function status(id,msg){$(id).textContent=msg}
