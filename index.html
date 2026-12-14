@@ -162,8 +162,8 @@ document.getElementById('autoScan').onclick=async()=>{
     cnt.delete();
    }
    if(largest){
-    const rect=cv.minAreaRect(largest),vertices=cv.RotatedRect.points(rect);
-    best=vertices.map(p=>({x:p.x,y:p.y}));largest.delete();
+    const rect=cv.minAreaRect(largest),cx=rect.center.x,cy=rect.center.y,hw=rect.size.width/2,hh=rect.size.height/2,angle=rect.angle*Math.PI/180,co=Math.cos(angle),si=Math.sin(angle);
+    best=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([x,y])=>({x:cx+x*co-y*si,y:cy+x*si+y*co}));largest.delete();
    }
   }
   if(!best)throw Error('مرز سند پیدا نشد. برگه را روی سطحی با رنگ متفاوت بگذارید، نور را بیشتر کنید و تمام چهار لبه را داخل کادر قرار دهید.');
