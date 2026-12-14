@@ -31,10 +31,11 @@ self.onmessage=async e=>{
   }
   // Fallback for notebooks and busy backgrounds: segment the bright, low-saturation paper area.
   if(!best){
-   const hsv=new cv.Mat(),mask=new cv.Mat(),closed=new cv.Mat(),lo=new cv.Mat(hsv.rows||1,hsv.cols||1,cv.CV_8UC3),hi=new cv.Mat(hsv.rows||1,hsv.cols||1,cv.CV_8UC3);
+   const rgb=new cv.Mat(),hsv=new cv.Mat(),mask=new cv.Mat(),closed=new cv.Mat();
+   cv.cvtColor(src,rgb,cv.COLOR_RGBA2RGB);cv.cvtColor(rgb,hsv,cv.COLOR_RGB2HSV);
+   const lo=new cv.Mat(hsv.rows,hsv.cols,hsv.type()),hi=new cv.Mat(hsv.rows,hsv.cols,hsv.type());
    const kclose=cv.Mat.ones(13,13,cv.CV_8U),v2=new cv.MatVector(),h2=new cv.Mat();
-   mats.push(hsv,mask,closed,lo,hi,kclose,v2,h2);
-   cv.cvtColor(src,hsv,cv.COLOR_RGBA2RGB);cv.cvtColor(hsv,hsv,cv.COLOR_RGB2HSV);
+   mats.push(rgb,hsv,mask,closed,lo,hi,kclose,v2,h2);
    lo.setTo(new cv.Scalar(0,0,145));hi.setTo(new cv.Scalar(180,115,255));
    cv.inRange(hsv,lo,hi,mask);cv.morphologyEx(mask,closed,cv.MORPH_CLOSE,kclose);
    cv.findContours(closed,v2,h2,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
