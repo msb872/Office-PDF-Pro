@@ -29,7 +29,35 @@ self.onmessage=async e=>{
    }
    arr.slice(8).forEach(it=>it.c.delete());if(best&&areaBest>w*h*.18)break;
   }
-  if(!best)throw Error('چهار گوشه پیدا نشد؛ تمام برگه باید داخل کادر و روی زمینه متضاد باشد.');
+  // Fallback for notebooks and busy backgrounds: segment the bright, low-saturation paper area.
+  if(!best){
+   const hsv=new cv.Mat(),mask=new cv.Mat(),closed=new cv.Mat(),lo=new cv.Mat(hsv.rows||1,hsv.cols||1,cv.CV_8UC3),hi=new cv.Mat(hsv.rows||1,hsv.cols||1,cv.CV_8UC3);
+   const kclose=cv.Mat.ones(13,13,cv.CV_8U),v2=new cv.MatVector(),h2=new cv.Mat();
+   mats.push(hsv,mask,closed,lo,hi,kclose,v2,h2);
+   cv.cvtColor(src,hsv,cv.COLOR_RGBA2RGB);cv.cvtColor(hsv,hsv,cv.COLOR_RGB2HSV);
+   lo.setTo(new cv.Scalar(0,0,145));hi.setTo(new cv.Scalar(180,115,255));
+   cv.inRange(hsv,lo,hi,mask);cv.morphologyEx(mask,closed,cv.MORPH_CLOSE,kclose);
+   cv.findContours(closed,v2,h2,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
+   let largest=null,largestArea=w*h*.09;
+   for(let i=0;i<v2.size();i++){
+    const c=v2.get(i),a=Math.abs(cv.contourArea(c));
+    if(a>largestArea){if(largest)largest.delete();largest=c.clone();largestArea=a;}
+    c.delete();
+   }
+   if(largest){
+    const hull=new cv.Mat(),poly=new cv.Mat();mats.push(hull,poly);
+    cv.convexHull(largest,hull,true,true);
+    cv.approxPolyDP(hull,poly,.025*cv.arcLength(hull,true),true);
+    if(poly.rows===4&&cv.isContourConvex(poly)){
+     const d=poly.data32S;best=[0,1,2,3].map(k=>({x:d[2*k],y:d[2*k+1]}));
+    }else{
+     const rect=cv.minAreaRect(hull),cx=rect.center.x,cy=rect.center.y,hw=rect.size.width/2,hh=rect.size.height/2,ang=rect.angle*Math.PI/180,co=Math.cos(ang),si=Math.sin(ang);
+     best=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([x,y])=>({x:cx+x*co-y*si,y:cy+x*si+y*co}));
+    }
+    largest.delete();
+   }
+  }
+  if(!best)throw Error('لبه‌های کاغذ مشخص نشدند. برگه را روی سطحی تیره‌تر قرار دهید و همه لبه‌ها را در تصویر نگه دارید.');
   const cx=best.reduce((s,p)=>s+p.x,0)/4,cy=best.reduce((s,p)=>s+p.y,0)/4;best.sort((a,b)=>Math.atan2(a.y-cy,a.x-cx)-Math.atan2(b.y-cy,b.x-cx));let k=0;for(let i=1;i<4;i++)if(best[i].x+best[i].y<best[k].x+best[k].y)k=i;best=best.slice(k).concat(best.slice(0,k));if(best[1].x<best[3].x)best=[best[0],best[3],best[2],best[1]];
   const [tl,tr,br,bl]=best,ow=Math.min(2200,Math.round(Math.max(Math.hypot(br.x-bl.x,br.y-bl.y),Math.hypot(tr.x-tl.x,tr.y-tl.y))/scale)),oh=Math.min(3000,Math.round(Math.max(Math.hypot(tr.x-br.x,tr.y-br.y),Math.hypot(tl.x-bl.x,tl.y-bl.y))/scale));
   const sp=cv.matFromArray(4,1,cv.CV_32FC2,[tl.x,tl.y,tr.x,tr.y,br.x,br.y,bl.x,bl.y]),dp=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,ow*scale-1,0,ow*scale-1,oh*scale-1,0,oh*scale-1]),M=cv.getPerspectiveTransform(sp,dp),dst=new cv.Mat();mats.push(sp,dp,M,dst);cv.warpPerspective(src,dst,M,new cv.Size(Math.round(ow*scale),Math.round(oh*scale)),cv.INTER_LINEAR,cv.BORDER_REPLICATE);
