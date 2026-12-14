@@ -121,63 +121,53 @@ function orderScanCorners(points){
  return points;
 }
 document.getElementById('autoScan').onclick=async()=>{
- let mats=[];
+ const button=document.getElementById('autoScan');let mats=[];
+ button.disabled=true;button.textContent='در حال تشخیص…';
  try{
-  const c=document.getElementById('scanCanvas');if(!c.width||!c.height)throw Error('ابتدا با دوربین عکس بگیرید یا یک تصویر انتخاب کنید.');
-  scanMsg('در حال بارگذاری موتور تشخیص تصویر…');const cv=await waitOpenCV();
-  const src=cv.imread(c);mats.push(src);
-  const gray=new cv.Mat(),blur=new cv.Mat(),edges=new cv.Mat(),morph=new cv.Mat(),kernel=cv.Mat.ones(5,5,cv.CV_8U),contours=new cv.MatVector(),hierarchy=new cv.Mat();
+  const c=document.getElementById('scanCanvas');if(!c.width||!c.height)throw Error('ابتدا عکس را انتخاب کنید.');
+  scanMsg('در حال آماده‌سازی موتور تشخیص…');const cv=await waitOpenCV();
+  // Analyze a small copy to avoid freezing the phone on high-resolution photos.
+  const scale=Math.min(1,900/c.width,1200/c.height),aw=Math.max(1,Math.round(c.width*scale)),ah=Math.max(1,Math.round(c.height*scale));
+  const small=document.createElement('canvas');small.width=aw;small.height=ah;small.getContext('2d').drawImage(c,0,0,aw,ah);
+  const src=cv.imread(small);mats.push(src);
+  const gray=new cv.Mat(),blur=new cv.Mat(),edges=new cv.Mat(),morph=new cv.Mat(),kernel=cv.Mat.ones(3,3,cv.CV_8U),contours=new cv.MatVector(),hierarchy=new cv.Mat();
   mats.push(gray,blur,edges,morph,kernel,contours,hierarchy);
   cv.cvtColor(src,gray,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);
-  let best=null,bestArea=0;const imageArea=c.width*c.height;
-  const attempts=[ [30,90], [50,140], [75,180] ];
-  for(const [low,high] of attempts){
-   cv.Canny(blur,edges,low,high);cv.morphologyEx(edges, morph, cv.MORPH_CLOSE,kernel);
-   contours.clear();cv.findContours(morph,contours,hierarchy,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
+  let best=null,bestArea=0;const imageArea=aw*ah;
+  for(const [low,high] of [[35,105],[60,160]]){
+   await new Promise(resolve=>setTimeout(resolve,20)); // let the interface repaint
+   cv.Canny(blur,edges,low,high);cv.morphologyEx(edges,morph,cv.MORPH_CLOSE,kernel);
+   cv.findContours(morph,contours,hierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
+   const candidates=[];
    for(let i=0;i<contours.size();i++){
     const cnt=contours.get(i),area=Math.abs(cv.contourArea(cnt));
-    if(area>imageArea*.045){
-     const perimeter=cv.arcLength(cnt,true);
-     for(const epsilon of [.012,.018,.025,.035,.045]){
-      const poly=new cv.Mat();cv.approxPolyDP(cnt,poly,epsilon*perimeter,true);
-      if(poly.rows===4&&cv.isContourConvex(poly)&&area>bestArea){
-       const raw=poly.data32S,pts=[0,1,2,3].map(k=>({x:raw[k*2],y:raw[k*2+1]}));
-       if(pts.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))){best=pts;bestArea=area;}
-      }
-      poly.delete();
-     }
+    if(area>imageArea*.07)candidates.push({index:i,area});
+    else cnt.delete();
+   }
+   candidates.sort((x,y)=>y.area-x.area);
+   for(const candidate of candidates.slice(0,12)){
+    const cnt=contours.get(candidate.index),per=cv.arcLength(cnt,true),poly=new cv.Mat();
+    cv.approxPolyDP(cnt,poly,.02*per,true);
+    if(poly.rows===4&&cv.isContourConvex(poly)&&candidate.area>bestArea){
+     const raw=poly.data32S,pts=[0,1,2,3].map(k=>({x:raw[k*2],y:raw[k*2+1]}));
+     if(pts.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))){best=pts;bestArea=candidate.area;}
     }
-    cnt.delete();
+    poly.delete();cnt.delete();
    }
-   if(bestArea>imageArea*.12)break;
+   if(best&&bestArea>imageArea*.18)break;
   }
-  if(!best){
-   // Fallback: use the largest substantial contour's rotated rectangle.
-   contours.clear();cv.threshold(gray,edges,0,255,cv.THRESH_BINARY+cv.THRESH_OTSU);
-   cv.findContours(edges,contours,hierarchy,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
-   let largest=null,largestArea=imageArea*.08;
-   for(let i=0;i<contours.size();i++){
-    const cnt=contours.get(i),area=Math.abs(cv.contourArea(cnt));
-    if(area>largestArea){if(largest)largest.delete();largest=cnt.clone();largestArea=area;}
-    cnt.delete();
-   }
-   if(largest){
-    const rect=cv.minAreaRect(largest),cx=rect.center.x,cy=rect.center.y,hw=rect.size.width/2,hh=rect.size.height/2,angle=rect.angle*Math.PI/180,co=Math.cos(angle),si=Math.sin(angle);
-    best=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([x,y])=>({x:cx+x*co-y*si,y:cy+x*si+y*co}));largest.delete();
-   }
-  }
-  if(!best)throw Error('مرز سند پیدا نشد. برگه را روی سطحی با رنگ متفاوت بگذارید، نور را بیشتر کنید و تمام چهار لبه را داخل کادر قرار دهید.');
-  const [tl,tr,br,bl]=orderScanCorners(best);
-  const width=Math.max(2,Math.round(Math.max(Math.hypot(br.x-bl.x,br.y-bl.y),Math.hypot(tr.x-tl.x,tr.y-tl.y))));
-  const height=Math.max(2,Math.round(Math.max(Math.hypot(tr.x-br.x,tr.y-br.y),Math.hypot(tl.x-bl.x,tl.y-bl.y))));
-  if(width*height>16000000)throw Error('ابعاد تصویر اصلاح‌شده بیش از حد بزرگ است؛ لطفاً عکس را با وضوح کمتر انتخاب کنید.');
-  const input=cv.imread(c),srcPts=cv.matFromArray(4,1,cv.CV_32FC2,[tl.x,tl.y,tr.x,tr.y,br.x,br.y,bl.x,bl.y]),dstPts=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,width-1,0,width-1,height-1,0,height-1]),transform=cv.getPerspectiveTransform(srcPts,dstPts),dst=new cv.Mat();
+  if(!best)throw Error('چهار گوشه مشخص پیدا نشد. کل برگه را در تصویر جا دهید و روی زمینه‌ای با رنگ متفاوت، نور یکنواخت عکاسی کنید.');
+  const ordered=orderScanCorners(best),[tl,tr,br,bl]=ordered;
+  const w=Math.max(2,Math.round(Math.max(Math.hypot(br.x-bl.x,br.y-bl.y),Math.hypot(tr.x-tl.x,tr.y-tl.y))));
+  const h=Math.max(2,Math.round(Math.max(Math.hypot(tr.x-br.x,tr.y-br.y),Math.hypot(tl.x-bl.x,tl.y-bl.y))));
+  const input=cv.imread(c),srcPts=cv.matFromArray(4,1,cv.CV_32FC2,[tl.x/scale,tl.y/scale,tr.x/scale,tr.y/scale,br.x/scale,br.y/scale,bl.x/scale,bl.y/scale]),dstPts=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,w/scale-1,0,w/scale-1,h/scale-1,0,h/scale-1]),transform=cv.getPerspectiveTransform(srcPts,dstPts),dst=new cv.Mat();
   mats.push(input,srcPts,dstPts,transform,dst);
-  cv.warpPerspective(input,dst,transform,new cv.Size(width,height),cv.INTER_CUBIC,cv.BORDER_REPLICATE);
-  c.width=width;c.height=height;cv.imshow(c,dst);scanOriginal=c.toDataURL('image/png');
-  scanMsg('سند شناسایی و صاف شد. اکنون می‌توانید فیلتر اعمال کنید یا PDF بگیرید.');
- }catch(err){scanMsg('خطای اسکن: '+(err&&err.message?err.message:'مشکل نامشخص'));}
- finally{mats.forEach(m=>{try{m.delete();}catch(e){}});}
+  const outW=Math.min(2400,Math.max(2,Math.round(w/scale))),outH=Math.min(3200,Math.max(2,Math.round(h/scale)));
+  cv.warpPerspective(input,dst,transform,new cv.Size(outW,outH),cv.INTER_LINEAR,cv.BORDER_REPLICATE);
+  c.width=outW;c.height=outH;cv.imshow(c,dst);scanOriginal=c.toDataURL('image/jpeg',.92);
+  scanMsg('تشخیص و صاف‌کردن سند انجام شد. اکنون فیلتر یا خروجی PDF را انتخاب کنید.');
+ }catch(err){scanMsg('اسکن انجام نشد: '+(err&&err.message?err.message:'خطای نامشخص'));}
+ finally{mats.forEach(m=>{try{m.delete();}catch(e){}});button.disabled=false;button.textContent='تشخیص هوشمند گوشه‌ها';}
 };
 document.getElementById('scanApply').onclick=()=>{let c=document.getElementById('scanCanvas');if(!c.width)return;let x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),d=im.data,mode=document.getElementById('scanFilter').value;for(let i=0;i<d.length;i+=4){let y=.299*d[i]+.587*d[i+1]+.114*d[i+2];if(mode==='gray')d[i]=d[i+1]=d[i+2]=y;else if(mode==='bw'){let v=y>165?255:0;d[i]=d[i+1]=d[i+2]=v}}x.putImageData(im,0,0);scanMsg('فیلتر اعمال شد.')};
 document.getElementById('scanPdf').onclick=async()=>{try{if(!window.PDFLib)throw Error('کتابخانه PDF بارگذاری نشده است.');let c=document.getElementById('scanCanvas');if(!c.width)throw Error('ابتدا تصویر را انتخاب کنید.');let d=await PDFLib.PDFDocument.create(),im=await d.embedPng(c.toDataURL('image/png')),p=d.addPage([im.width,im.height]);p.drawImage(im,{x:0,y:0,width:im.width,height:im.height});let blob=new Blob([await d.save()],{type:'application/pdf'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='scanned-document.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);scanMsg('PDF اسکن ساخته شد.')}catch(err){scanMsg(err.message)}};
