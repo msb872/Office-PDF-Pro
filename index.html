@@ -44,7 +44,8 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section class="hero"><div><small style="color:#dce8ff;font-size:11px">نسخه وب پیشرفته · PWA</small><h1>ادغام PDF</h1><p>فایل‌های PDF و تصاویر خود را ساده‌تر مدیریت کنید.</p></div></section>
 <div class="grid">
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
-<section class="card"><h2>۲. تبدیل تصویر به PDF</h2><input class="file" id="imgs" type="file" accept="image/jpeg,image/png" multiple><p class="muted">تصاویر JPG و PNG را به PDF چندصفحه‌ای تبدیل کنید.</p><button class="btn" id="imgpdf">ساخت PDF از تصاویر</button><div class="status" id="imgstatus"></div></section>
+<section class="card"><h2>۲. تبدیل تصویر به PDF</h2><input class="file" id="imgs" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="muted">تصاویر JPG، PNG و WebP را به PDF چندصفحه‌ای تبدیل کنید. پیش از درج، می‌توانید حجم تصاویر را کاهش دهید.</p><div class="row"><label for="imgQuality">کیفیت فشرده‌سازی تصویر</label><select id="imgQuality"><option value="0.92">زیاد، افت کم</option><option value="0.8" selected>متعادل، حجم کمتر</option><option value="0.65">فشرده‌سازی بیشتر</option></select></div><div class="row"><label for="imgMaxWidth">حداکثر عرض تصویر</label><select id="imgMaxWidth"><option value="0">بدون تغییر اندازه</option><option value="2400" selected>۲۴۰۰ پیکسل</option><option value="1600">۱۶۰۰ پیکسل</option><option value="1200">۱۲۰۰ پیکسل</option></select></div><button class="btn" id="imgpdf">ساخت PDF کم‌حجم از تصاویر</button><div class="status" id="imgstatus"></div></section>
+<section class="card"><h2>فشرده‌سازی PDF</h2><input class="file" id="compressPdfFile" type="file" accept="application/pdf"><p class="muted">صفحات PDF به تصویر JPEG تبدیل و در یک PDF جدید قرار می‌گیرند. این روش معمولاً حجم را کاهش می‌دهد، اما متن دیگر قابل انتخاب و جست‌وجو نیست و ممکن است جزئیات ریز کاهش یابد. فایل اصلی دست‌نخورده می‌ماند.</p><div class="row"><label for="pdfCompressDpi">وضوح صفحات</label><select id="pdfCompressDpi"><option value="96">۹۶ DPI، حجم بسیار کمتر</option><option value="120" selected>۱۲۰ DPI، متعادل</option><option value="160">۱۶۰ DPI، کیفیت بهتر</option><option value="200">۲۰۰ DPI، جزئیات بیشتر</option></select></div><div class="row"><label for="pdfCompressQuality">کیفیت JPEG</label><select id="pdfCompressQuality"><option value="0.55">۵۵٪، حجم کم</option><option value="0.7" selected>۷۰٪، متعادل</option><option value="0.82">۸۲٪، کیفیت بیشتر</option></select></div><button class="btn" id="compressPdf">فشرده‌سازی و دریافت PDF</button><div class="status" id="compressStatus"></div></section>
 <section class="card"><h2>۳. تبدیل PDF به تصویر</h2><input class="file" id="pdfToImageFile" type="file" accept="application/pdf"><p class="muted">هر صفحه با حفظ نسبت و ابعاد فیزیکی صفحه، به تصویر PNG بدون فشرده‌سازیِ اتلافی تبدیل می‌شود. وضوح خروجی را بر حسب DPI انتخاب کنید. توجه: تبدیل صفحه PDF به تصویر ذاتاً رستری‌سازی است؛ وضوح بالاتر جزئیات بیشتری حفظ می‌کند، اما حجم و مصرف حافظه را افزایش می‌دهد.</p><div class="row"><label for="pdfImageDpi" class="muted">وضوح خروجی:</label><select id="pdfImageDpi"><option value="300" selected>۳۰۰ DPI (پیشنهادی)</option><option value="450">۴۵۰ DPI</option><option value="600">۶۰۰ DPI (بسیار بالا)</option></select></div><button class="btn" id="pdfToImages">تبدیل همه صفحات به تصویر</button><div class="status" id="pdfImageStatus"></div></section>
 <section class="card"><h2>۴. OCR فارسی از تصویر</h2><input class="file" id="ocrfile" type="file" accept="image/*"><p class="muted">تشخیص فارسی، عربی و انگلیسی با Tesseract.js. بار اول دانلود مدل ممکن است زمان‌بر باشد.</p><button class="btn" id="ocr">استخراج متن تصویر</button><textarea id="ocrtext" placeholder="متن استخراج‌شده اینجا نمایش داده می‌شود…"></textarea><div class="row"><button class="btn secondary" id="txt">ذخیره TXT</button></div><div class="status" id="ocrstatus"></div></section>
 <section class="card"><h2>۵. ساخت سند قابل باز شدن در Word</h2><textarea id="wordtext" placeholder="متن فارسی خود را وارد کنید…"></textarea><div class="row"><button class="btn" id="word">دریافت فایل Word</button><button class="btn secondary" id="copy">کپی متن</button></div><p class="muted">این خروجی سند HTML سازگار با Word است، نه ویرایشگر کامل DOCX.</p><div class="status" id="wordstatus"></div></section>
@@ -88,7 +89,50 @@ $('up').onclick=()=>move(-1);$('down').onclick=()=>move(1);
 $('rotate').onclick=async()=>{if(!pdfDoc)return status('pdfstatus','ابتدا PDF بارگذاری کنید.');const p=pdfDoc.getPages()[selected];p.setRotation(PDFLib.degrees((p.getRotation().angle+90)%360));currentPdfBytes=await pdfDoc.save();refresh();status('pdfstatus','چرخش صفحه اعمال شد.')};
 $('export').onclick=async()=>{try{if(!pdfDoc)throw Error('ابتدا PDF بارگذاری کنید.');save(new Blob([await pdfDoc.save()],{type:'application/pdf'}),'edited.pdf');status('pdfstatus','فایل خروجی ساخته شد.')}catch(e){status('pdfstatus',e.message)}};
 $('merge').onclick=async()=>{try{pdfLib();const fs=[...$('pdfs').files];if(fs.length<2)throw Error('برای ادغام حداقل دو PDF انتخاب کنید.');const out=await PDFLib.PDFDocument.create();for(const f of fs){const d=await PDFLib.PDFDocument.load(await f.arrayBuffer());(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p))}save(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');status('pdfstatus','ادغام انجام شد.')}catch(e){status('pdfstatus',e.message)}};
-$('imgpdf').onclick=async()=>{try{pdfLib();const fs=[...$('imgs').files];if(!fs.length)throw Error('تصویر انتخاب کنید.');const out=await PDFLib.PDFDocument.create();for(const f of fs){const bytes=await f.arrayBuffer();const img=f.type==='image/png'?await out.embedPng(bytes):await out.embedJpg(bytes);const p=out.addPage([img.width,img.height]);p.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}save(new Blob([await out.save()],{type:'application/pdf'}),'images.pdf');status('imgstatus','PDF تصاویر ساخته شد.')}catch(e){status('imgstatus',e.message)}};
+$('imgpdf').onclick=async()=>{
+ const btn=$('imgpdf');btn.disabled=true;let out=null;
+ try{
+  pdfLib();const fs=[...$('imgs').files];if(!fs.length)throw Error('تصویر انتخاب کنید.');
+  out=await PDFLib.PDFDocument.create();const quality=Number($('imgQuality').value),maxW=Number($('imgMaxWidth').value);
+  for(let i=0;i<fs.length;i++){
+   status('imgstatus','در حال بهینه‌سازی تصویر '+(i+1)+' از '+fs.length+'…');
+   const f=fs[i],url=URL.createObjectURL(f);
+   try{
+    const im=await new Promise((resolve,reject)=>{const x=new Image();x.onload=()=>resolve(x);x.onerror=()=>reject(Error('تصویر '+f.name+' باز نشد.'));x.src=url});
+    const scale=maxW>0?Math.min(1,maxW/im.naturalWidth):1,w=Math.max(1,Math.round(im.naturalWidth*scale)),h=Math.max(1,Math.round(im.naturalHeight*scale));
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d',{alpha:false}).drawImage(im,0,0,w,h);
+    const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',quality));if(!blob)throw Error('فشرده‌سازی '+f.name+' ناموفق بود.');
+    const bytes=await blob.arrayBuffer(),img=await out.embedJpg(bytes),page=out.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height});
+    c.width=0;c.height=0;
+   }finally{URL.revokeObjectURL(url)}
+  }
+  const bytes=await out.save({useObjectStreams:true});save(new Blob([bytes],{type:'application/pdf'}),'images-compressed.pdf');
+  status('imgstatus',fs.length+' تصویر بهینه و در PDF قرار گرفت. فایل خروجی نسبت به تصاویر اصلی معمولاً کم‌حجم‌تر است.');
+ }catch(e){status('imgstatus','خطا: '+e.message)}finally{btn.disabled=false}
+};
+$('compressPdf').onclick=async()=>{
+ const btn=$('compressPdf');btn.disabled=true;let doc=null;
+ try{
+  const file=$('compressPdfFile').files[0];if(!file)throw Error('ابتدا فایل PDF را انتخاب کنید.');
+  if(!window.pdfjsLib)throw Error('کتابخانه PDF.js بارگذاری نشده است.');
+  pdfLib();const dpi=Number($('pdfCompressDpi').value),quality=Number($('pdfCompressQuality').value),scale=dpi/72;
+  status('compressStatus','در حال بازکردن PDF…');doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const out=await PDFLib.PDFDocument.create(),total=doc.numPages;
+  for(let n=1;n<=total;n++){
+   status('compressStatus','در حال فشرده‌سازی صفحه '+n+' از '+total+'…');
+   const page=await doc.getPage(n),vp=page.getViewport({scale}),c=document.createElement('canvas');
+   c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
+   if(c.width*c.height>24000000)throw Error('ابعاد صفحه بیش از حد بزرگ است؛ وضوح پایین‌تری انتخاب کنید.');
+   await page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp,background:'#fff'}).promise;
+   const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',quality));if(!blob)throw Error('تولید تصویر صفحه '+n+' ناموفق بود.');
+   const jpg=await out.embedJpg(await blob.arrayBuffer()),size=page.getViewport({scale:1}),p=out.addPage([size.width,size.height]);
+   p.drawImage(jpg,{x:0,y:0,width:size.width,height:size.height});c.width=0;c.height=0;page.cleanup();
+  }
+  await doc.destroy();doc=null;const bytes=await out.save({useObjectStreams:true});
+  const base=file.name.replace(/\.pdf$/i,'')||'document';save(new Blob([bytes],{type:'application/pdf'}),base+'-compressed.pdf');
+  status('compressStatus','فشرده‌سازی '+total+' صفحه انجام شد. نسخه اصلی تغییر نکرد.');
+ }catch(e){status('compressStatus','خطا: '+e.message)}finally{if(doc)try{await doc.destroy()}catch(e){}btn.disabled=false}
+};
 $('pdfToImages').onclick=async()=>{
  const button=$('pdfToImages');button.disabled=true;button.textContent='در حال تبدیل…';let doc=null;
  try{
