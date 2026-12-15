@@ -46,7 +46,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
 <section class="card"><h2>۲. تبدیل تصویر به PDF</h2><input class="file" id="imgs" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="muted">تصاویر JPG، PNG و WebP را به PDF چندصفحه‌ای تبدیل کنید. پیش از درج، می‌توانید حجم تصاویر را کاهش دهید.</p><div class="row"><label for="imgQuality">کیفیت فشرده‌سازی تصویر</label><select id="imgQuality"><option value="0.92">زیاد، افت کم</option><option value="0.8" selected>متعادل، حجم کمتر</option><option value="0.65">فشرده‌سازی بیشتر</option></select></div><div class="row"><label for="imgMaxWidth">حداکثر عرض تصویر</label><select id="imgMaxWidth"><option value="0">بدون تغییر اندازه</option><option value="2400" selected>۲۴۰۰ پیکسل</option><option value="1600">۱۶۰۰ پیکسل</option><option value="1200">۱۲۰۰ پیکسل</option></select></div><div id="imgPreviewList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0"></div><button class="btn" id="imgpdf">ساخت PDF کم‌حجم از تصاویر</button><div class="status" id="imgstatus"></div></section>
 <section class="card"><h2>۳. فشرده‌سازی PDF</h2>
-<input class="file" id="compressPdfFile" type="file" accept="application/pdf"><p class="muted">صفحات PDF به تصویر JPEG تبدیل و در یک PDF جدید قرار می‌گیرند. این روش معمولاً حجم را کاهش می‌دهد، اما متن دیگر قابل انتخاب و جست‌وجو نیست و ممکن است جزئیات ریز کاهش یابد. فایل اصلی دست‌نخورده می‌ماند.</p><div class="row"><label for="pdfCompressDpi">وضوح صفحات</label><select id="pdfCompressDpi"><option value="96">۹۶ DPI، حجم بسیار کمتر</option><option value="120" selected>۱۲۰ DPI، متعادل</option><option value="160">۱۶۰ DPI، کیفیت بهتر</option><option value="200">۲۰۰ DPI، جزئیات بیشتر</option></select></div><div class="row"><label for="pdfCompressQuality">کیفیت JPEG</label><select id="pdfCompressQuality"><option value="0.55">۵۵٪، حجم کم</option><option value="0.7" selected>۷۰٪، متعادل</option><option value="0.82">۸۲٪، کیفیت بیشتر</option></select></div><button class="btn" id="compressPdf">فشرده‌سازی و دریافت PDF</button><div class="status" id="compressStatus"></div></section>
+<input class="file" id="compressPdfFile" type="file" accept="application/pdf"><p class="muted">ابتدا حجم فایل انتخاب‌شده را ببینید، سپس با لغزنده میزان فشرده‌سازی را تنظیم کنید. حجم خروجی پیش از ساخت PDF به‌صورت تخمینی محاسبه می‌شود. در خروجی، متن قابل انتخاب و جست‌وجو نخواهد بود.</p><div id="compressSizePanel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0"><div style="background:#f3f6fc;border-radius:10px;padding:12px"><div class="muted">حجم فایل اصلی</div><strong id="compressBeforeSize">هنوز فایلی انتخاب نشده</strong></div><div style="background:#f3f6fc;border-radius:10px;padding:12px"><div class="muted">حجم خروجی تخمینی</div><strong id="compressEstimate">—</strong></div></div><div class="row"><label for="pdfCompressDpi">وضوح صفحات</label><select id="pdfCompressDpi"><option value="96">۹۶ DPI، حجم کمتر</option><option value="120" selected>۱۲۰ DPI، متعادل</option><option value="160">۱۶۰ DPI، کیفیت بهتر</option><option value="200">۲۰۰ DPI، جزئیات بیشتر</option></select></div><div style="margin:14px 0"><div class="row" style="justify-content:space-between"><label for="pdfCompressQuality">میزان فشرده‌سازی</label><strong id="pdfCompressQualityLabel">۷۰٪</strong></div><input id="pdfCompressQuality" type="range" min="30" max="90" step="5" value="70" style="width:100%;accent-color:#2455a0;min-height:32px"><div class="row" style="justify-content:space-between"><small class="muted">حجم کمتر</small><small class="muted">کیفیت بالاتر</small></div></div><div class="muted" id="compressEstimateNote">برای محاسبه حجم خروجی، یک فایل PDF انتخاب کنید.</div><button class="btn" id="compressPdf">فشرده‌سازی و دریافت PDF</button><div class="status" id="compressStatus"></div></section>
 <section class="card"><h2>۴. تبدیل PDF به تصویر</h2><input class="file" id="pdfToImageFile" type="file" accept="application/pdf"><p class="muted">هر صفحه با حفظ نسبت و ابعاد فیزیکی صفحه، به تصویر PNG بدون فشرده‌سازیِ اتلافی تبدیل می‌شود. وضوح خروجی را بر حسب DPI انتخاب کنید. توجه: تبدیل صفحه PDF به تصویر ذاتاً رستری‌سازی است؛ وضوح بالاتر جزئیات بیشتری حفظ می‌کند، اما حجم و مصرف حافظه را افزایش می‌دهد.</p><div class="row"><label for="pdfImageDpi" class="muted">وضوح خروجی:</label><select id="pdfImageDpi"><option value="300" selected>۳۰۰ DPI (پیشنهادی)</option><option value="450">۴۵۰ DPI</option><option value="600">۶۰۰ DPI (بسیار بالا)</option></select></div><button class="btn" id="pdfToImages">تبدیل همه صفحات به تصویر</button><div class="status" id="pdfImageStatus"></div></section>
 <section class="card"><h2>۵. ابزارهای تکمیلی PDF</h2>
 <p class="muted">ابزارهای کاربردی برای جدا کردن صفحات، استخراج بازه دلخواه و شماره‌گذاری صفحات PDF. فایل اصلی شما تغییر نمی‌کند.</p>
@@ -126,12 +126,46 @@ $('imgpdf').onclick=async()=>{
   status('imgstatus',fs.length+' تصویر بهینه و در PDF قرار گرفت. فایل خروجی نسبت به تصاویر اصلی معمولاً کم‌حجم‌تر است.');
  }catch(e){status('imgstatus','خطا: '+e.message)}finally{btn.disabled=false}
 };
+let compressEstimateTimer=null,compressEstimateRun=0;
+function updateCompressQualityLabel(){ $('pdfCompressQualityLabel').textContent=Number($('pdfCompressQuality').value)+'٪'; }
+async function estimateCompressedSize(){
+ const file=$('compressPdfFile').files[0],run=++compressEstimateRun;
+ if(!file){$('compressBeforeSize').textContent='هنوز فایلی انتخاب نشده';$('compressEstimate').textContent='—';$('compressEstimateNote').textContent='برای محاسبه حجم خروجی، یک فایل PDF انتخاب کنید.';return;}
+ $('compressBeforeSize').textContent=fmtImgSize(file.size);$('compressEstimate').textContent='در حال محاسبه…';$('compressEstimateNote').textContent='در حال بررسی صفحات فایل برای تخمین حجم خروجی…';
+ let doc=null;
+ try{
+  if(!window.pdfjsLib)throw Error('PDF.js بارگذاری نشده است.');
+  doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const dpi=Number($('pdfCompressDpi').value),quality=Number($('pdfCompressQuality').value)/100,scale=dpi/72;
+  let imageBytes=0;
+  for(let n=1;n<=doc.numPages;n++){
+   if(run!==compressEstimateRun)return;
+   const page=await doc.getPage(n),vp=page.getViewport({scale}),canvas=document.createElement('canvas');
+   canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+   if(canvas.width*canvas.height>24000000)throw Error('برای تخمین، وضوح پایین‌تری انتخاب کنید.');
+   await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport:vp,background:'#fff'}).promise;
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+   if(!blob)throw Error('تولید تصویر نمونه ناموفق بود.');
+   imageBytes+=blob.size;canvas.width=0;canvas.height=0;page.cleanup();
+   $('compressEstimateNote').textContent='بررسی صفحه '+n+' از '+doc.numPages+'…';
+  }
+  if(run!==compressEstimateRun)return;
+  const estimate=Math.round(imageBytes+doc.numPages*500+2048),delta=file.size-estimate,percent=file.size?Math.abs(delta)/file.size*100:0;
+  $('compressEstimate').textContent=fmtImgSize(estimate);
+  $('compressEstimateNote').textContent=(delta>=0?'کاهش حجم تخمینی: ':'افزایش حجم تخمینی: ')+percent.toFixed(1)+'٪ · برآورد بر اساس پردازش تمام صفحات است؛ حجم نهایی ممکن است کمی متفاوت باشد.';
+ }catch(e){if(run===compressEstimateRun){$('compressEstimate').textContent='قابل محاسبه نیست';$('compressEstimateNote').textContent=e.message;}}
+ finally{if(doc)try{await doc.destroy()}catch(e){}}
+}
+function scheduleCompressEstimate(){updateCompressQualityLabel();clearTimeout(compressEstimateTimer);compressEstimateTimer=setTimeout(estimateCompressedSize,450);}
+$('compressPdfFile').addEventListener('change',scheduleCompressEstimate);
+$('pdfCompressDpi').addEventListener('change',scheduleCompressEstimate);
+$('pdfCompressQuality').addEventListener('input',scheduleCompressEstimate);
 $('compressPdf').onclick=async()=>{
  const btn=$('compressPdf');btn.disabled=true;let doc=null;
  try{
   const file=$('compressPdfFile').files[0];if(!file)throw Error('ابتدا فایل PDF را انتخاب کنید.');
   if(!window.pdfjsLib)throw Error('کتابخانه PDF.js بارگذاری نشده است.');
-  pdfLib();const dpi=Number($('pdfCompressDpi').value),quality=Number($('pdfCompressQuality').value),scale=dpi/72;
+  pdfLib();const dpi=Number($('pdfCompressDpi').value),quality=Number($('pdfCompressQuality').value)/100,scale=dpi/72;
   status('compressStatus','در حال بازکردن PDF…');doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
   const out=await PDFLib.PDFDocument.create(),total=doc.numPages;
   for(let n=1;n<=total;n++){
