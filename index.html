@@ -130,9 +130,9 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <h3 style="font-size:15px;margin:12px 0">تنظیم اندازه صفحات PDF</h3>
 <p class="muted">صفحات را به A4، A5، Letter یا اندازه دلخواه تبدیل کنید. محتوا متناسب با صفحه جدید کوچک یا بزرگ می‌شود و نسبت تصویر حفظ خواهد شد.</p>
 <input class="file" id="resizePdfFile" type="file" accept="application/pdf">
-<div class="row"><label for="resizePageSize">اندازه صفحه</label><select id="resizePageSize"><option value="A4">A4 · ۲۱۰×۲۹۷ میلی‌متر</option><option value="A5">A5 · ۱۴۸×۲۱۰ میلی‌متر</option><option value="LETTER">Letter · ۸٫۵×۱۱ اینچ</option><option value="CUSTOM">اندازه دلخواه</option></select></div>
-<div class="row" id="customPageSize" hidden><label for="customPageWidth">عرض (میلی‌متر)</label><input id="customPageWidth" type="number" min="30" max="1000" value="210" style="width:90px;padding:9px;border:1px solid #dbe3ef;border-radius:9px"><label for="customPageHeight">ارتفاع (میلی‌متر)</label><input id="customPageHeight" type="number" min="30" max="1000" value="297" style="width:90px;padding:9px;border:1px solid #dbe3ef;border-radius:9px"></div>
-<div class="row"><label for="resizeOrientation">جهت صفحه</label><select id="resizeOrientation"><option value="portrait">عمودی</option><option value="landscape">افقی</option></select><button class="btn" id="resizePdf">تغییر اندازه و دریافت PDF</button></div><div class="status" id="resizeStatus"></div>
+<p class="muted">پس از انتخاب فایل، پیش‌نمایش تمام صفحات نمایش داده می‌شود. اندازه هر صفحه را مستقل انتخاب کنید.</p>
+<div id="resizePageList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0"></div>
+<div class="row"><button class="btn" id="resizePdf" disabled>اعمال اندازه‌ها و دریافت PDF</button></div><div class="status" id="resizeStatus"></div>
 </section>
 <section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ابزار افزودن متن به PDF، متن را به‌صورت لایه روی صفحات درج می‌کند و ویرایش مستقیم متن اصلی PDF را انجام نمی‌دهد.</p></section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
@@ -496,45 +496,96 @@ $('removeDuplicatePages').onclick=async()=>{
   status('duplicatesStatus',remove.size+' صفحه تکراری حذف شد؛ '+keep.length+' صفحه باقی ماند. تشخیص بر پایه شباهت تصویری است و ممکن است صفحات بسیار مشابه را نیز تکراری تشخیص دهد.');
  }catch(e){status('duplicatesStatus','خطا: '+e.message)}finally{if(doc)try{await doc.destroy()}catch(e){}b.disabled=false}
 };
+let resizePageSettings=[];
+$('resizePdfFile').addEventListener('change',async()=>{
+ const file=$('resizePdfFile').files[0];
+ resizePageSettings=[];
+ $('resizePageList').innerHTML='';
+ $('resizePdf').disabled=true;
+ if(!file){status('resizeStatus','');return;}
+ try{
+  if(!window.pdfjsLib)throw Error('کتابخانه نمایش PDF در دسترس نیست.');
+  const bytes=await file.arrayBuffer();
+  const doc=await pdfjsLib.getDocument({data:bytes}).promise;
+  for(let i=1;i<=doc.numPages;i++){
+   const page=await doc.getPage(i);
+   const original=page.getViewport({scale:1});
+   const scale=Math.min(1.2,180/original.width,210/original.height);
+   const viewport=page.getViewport({scale:scale});
+   const canvas=document.createElement('canvas');
+   canvas.width=Math.ceil(viewport.width);
+   canvas.height=Math.ceil(viewport.height);
+   await page.render({canvasContext:canvas.getContext('2d'),viewport:viewport}).promise;
+   const card=document.createElement('div');
+   card.className='card';
+   card.style.padding='10px';
+   const title=document.createElement('strong');
+   title.textContent='صفحه '+i;
+   title.style.display='block';
+   title.style.marginBottom='8px';
+   canvas.style.cssText='display:block;max-width:100%;height:145px;object-fit:contain;margin:0 auto 10px';
+   const select=document.createElement('select');
+   select.dataset.page=String(i-1);
+   select.style.cssText='width:100%;padding:8px;border:1px solid #dbe3ef;border-radius:8px;font:inherit';
+   const choices=[['A4','A4'],['A5','A5'],['LETTER','Letter'],['ORIGINAL','اندازه اصلی'],['CUSTOM','اندازه دلخواه']];
+   choices.forEach(function(choice){const option=document.createElement('option');option.value=choice[0];option.textContent=choice[1];select.appendChild(option);});
+   const custom=document.createElement('div');
+   custom.style.cssText='display:none;gap:6px;margin-top:8px';
+   custom.innerHTML='<input type="number" min="30" max="1000" value="210" placeholder="عرض mm" style="width:50%;padding:7px"><input type="number" min="30" max="1000" value="297" placeholder="ارتفاع mm" style="width:50%;padding:7px">';
+   const info=document.createElement('small');
+   info.textContent='اندازه فعلی: '+(original.width*25.4/72).toFixed(1)+' × '+(original.height*25.4/72).toFixed(1)+' میلی‌متر';
+   info.style.cssText='display:block;color:#748198;font-size:10px;margin-top:7px';
+   card.appendChild(title);card.appendChild(canvas);card.appendChild(select);card.appendChild(custom);card.appendChild(info);
+   $('resizePageList').appendChild(card);
+   resizePageSettings.push({size:'A4',width:210,height:297,originalWidth:original.width,originalHeight:original.height});
+   select.addEventListener('change',function(){
+    const index=Number(select.dataset.page);
+    resizePageSettings[index].size=select.value;
+    custom.style.display=select.value==='CUSTOM'?'flex':'none';
+   });
+   custom.querySelectorAll('input').forEach(function(input,index){
+    input.addEventListener('input',function(){const key=index===0?'width':'height';resizePageSettings[Number(select.dataset.page)][key]=Number(input.value);});
+   });
+   page.cleanup();
+  }
+  await doc.destroy();
+  $('resizePdf').disabled=false;
+  status('resizeStatus',doc.numPages+' صفحه آماده تنظیم است. تنظیم هر صفحه مستقل است.');
+ }catch(error){status('resizeStatus','خطا در نمایش صفحات: '+error.message);}
+});
 $('resizePdf').onclick=async()=>{
- const button=$('resizePdf');
- button.disabled=true;
+ const button=$('resizePdf');button.disabled=true;
  try{
   pdfLib();
   const file=$('resizePdfFile').files[0];
   if(!file)throw Error('ابتدا فایل PDF را انتخاب کنید.');
-  const preset=$('resizePageSize').value;
-  let width=595.28,height=841.89;
-  if(preset==='A5'){width=419.53;height=595.28;}
-  else if(preset==='LETTER'){width=612;height=792;}
-  else if(preset==='CUSTOM'){
-   width=Number($('customPageWidth').value)*72/25.4;
-   height=Number($('customPageHeight').value)*72/25.4;
-   if(width<85||height<85||width>2835||height>2835)throw Error('ابعاد دلخواه باید بین ۳۰ تا ۱۰۰۰ میلی‌متر باشد.');
-  }
-  const orientation=$('resizeOrientation').value;
-  if((orientation==='landscape'&&height>width)||(orientation==='portrait'&&width>height)){
-   const oldWidth=width;width=height;height=oldWidth;
-  }
-  const sourceBytes=await file.arrayBuffer();
-  const source=await PDFLib.PDFDocument.load(sourceBytes);
+  const bytes=await file.arrayBuffer();
+  const source=await PDFLib.PDFDocument.load(bytes);
   const output=await PDFLib.PDFDocument.create();
-  const embeddedPages=await output.embedPdf(sourceBytes,source.getPageIndices());
-  embeddedPages.forEach((page,index)=>{
+  if(resizePageSettings.length!==source.getPageCount())throw Error('فایل را دوباره انتخاب کنید تا پیش‌نمایش صفحات ساخته شود.');
+  for(let i=0;i<source.getPageCount();i++){
+   const cfg=resizePageSettings[i];
+   let width=cfg.originalWidth,height=cfg.originalHeight;
+   if(cfg.size==='A4'){width=595.28;height=841.89;}
+   if(cfg.size==='A5'){width=419.53;height=595.28;}
+   if(cfg.size==='LETTER'){width=612;height=792;}
+   if(cfg.size==='CUSTOM'){
+    width=cfg.width*72/25.4;height=cfg.height*72/25.4;
+    if(!Number.isFinite(width)||!Number.isFinite(height)||width<85||height<85||width>2835||height>2835)throw Error('ابعاد دلخواه صفحه '+(i+1)+' معتبر نیست.');
+   }
+   const embedded=await output.embedPdf(bytes,[i]);
+   const page=embedded[0];
    const target=output.addPage([width,height]);
    const scale=Math.min(width/page.width,height/page.height);
    const drawWidth=page.width*scale,drawHeight=page.height*scale;
    target.drawPage(page,{x:(width-drawWidth)/2,y:(height-drawHeight)/2,width:drawWidth,height:drawHeight});
-   status('resizeStatus','در حال تغییر اندازه صفحه '+(index+1)+' از '+embeddedPages.length+'…');
-  });
+   status('resizeStatus','در حال تنظیم صفحه '+(i+1)+' از '+source.getPageCount()+'…');
+  }
   const result=await output.save();
   save(new Blob([result],{type:'application/pdf'}),file.name.replace(/\.pdf$/i,'')+'-resized.pdf');
-  status('resizeStatus',embeddedPages.length+' صفحه به اندازه انتخاب‌شده تبدیل شد. محتوای اصلی با حفظ نسبت تصویر در مرکز صفحه قرار گرفت.');
- }catch(error){
-  status('resizeStatus','خطا: '+(error.message||'تغییر اندازه انجام نشد.'));
- }finally{
-  button.disabled=false;
- }
+  status('resizeStatus','اندازه صفحات طبق تنظیمات جداگانه اعمال شد.');
+ }catch(error){status('resizeStatus','خطا: '+(error.message||'عملیات ناموفق بود.'));}
+ finally{button.disabled=false;}
 };
 
 const overlayFile=$('addTextPdfFile'),overlayPage=$('pdfOverlayPage');
