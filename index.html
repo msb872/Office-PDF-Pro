@@ -64,6 +64,9 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 </head>
 <body>
 <div class="layout"><div class="content"><main>
@@ -114,8 +117,9 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="row"><label for="pdfOverlayPosition">محل درج</label><select id="pdfOverlayPosition"><option value="bottom-center">پایین وسط</option><option value="bottom-right">پایین راست</option><option value="top-center">بالا وسط</option><option value="top-right">بالا راست</option><option value="center">وسط صفحه</option></select><label for="pdfOverlayColor">رنگ متن</label><input id="pdfOverlayColor" type="color" value="#17233d" style="width:48px;height:40px"></div>
 <button class="btn" id="applyPdfText">درج متن و دریافت PDF</button><div class="status" id="pdfTextStatus"></div></section>
 <section class="card full"><h2>۹. چاپ چند صفحه در یک برگ</h2>
-<p class="muted">صفحات PDF را با چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4 قرار دهید. جهت صفحه و چیدمان را پیش از ساخت PDF در پیش‌نمایش بررسی کنید.</p>
-<div class="row"><label for="nupPdfFile">فایل PDF</label><input class="file" id="nupPdfFile" type="file" accept="application/pdf"></div>
+<p class="muted">فایل‌های PDF، Word (DOCX)، متن ساده (TXT) و تصاویر JPG، PNG یا WebP را به برگه‌های A4 تبدیل و با چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ آماده چاپ کنید. فایل Word و متن پیش از چیدمان به PDF تبدیل می‌شوند.</p>
+<div class="row"><label for="nupPdfFile">انتخاب فایل (PDF، DOCX، TXT یا تصویر)</label><input class="file" id="nupPdfFile" type="file" accept="application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.txt,text/plain,image/jpeg,image/png,image/webp"></div>
+<p class="muted">پشتیبانی از Word با پسوند DOCX است؛ فایل‌های قدیمی DOC، Excel و PowerPoint فعلاً پشتیبانی نمی‌شوند. فایل‌ها در مرورگر پردازش می‌شوند.</p>
 <div class="row"><label for="nupCount">تعداد صفحه در هر برگ</label><select id="nupCount"><option value="2">۲ صفحه</option><option value="4" selected>۴ صفحه</option><option value="6">۶ صفحه</option><option value="8">۸ صفحه</option></select>
 <label for="nupOrientation">جهت برگ</label><select id="nupOrientation"><option value="portrait">عمودی</option><option value="landscape">افقی</option></select></div>
 <h3 style="font-size:15px;margin:16px 0 8px">پیش‌نمایش چیدمان</h3>
@@ -419,55 +423,49 @@ $('numberPages').onclick=async()=>{const b=$('numberPages');b.disabled=true;try{
 
 
 let nupPreviewToken=0;
-function updateNupPreviewShape(){
- const count=Number($('nupCount').value),landscape=$('nupOrientation').value==='landscape',sheet=$('nupPreviewSheet'),rows=Math.ceil(count/2);
- sheet.style.aspectRatio=landscape?'297/210':'210/297';
- sheet.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
- sheet.style.gridTemplateRows='repeat('+rows+',minmax(0,1fr))';
- sheet.innerHTML=Array.from({length:count},(_,i)=>'<div class="nup-preview-cell"><span>صفحه '+(i+1)+'</span></div>').join('');
- $('nupPreviewHint').textContent='پیش‌نمایش '+count+' صفحه در یک برگ A4 '+(landscape?'افقی':'عمودی')+'؛ نمونه‌ای از صفحات ابتدایی فایل.';
+async function nupFileToPdfBytes(file){
+ const name=file.name.toLowerCase(),type=file.type||'';
+ if(type==='application/pdf'||name.endsWith('.pdf'))return new Uint8Array(await file.arrayBuffer());
+ if(name.endsWith('.docx')||type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){
+  if(!window.mammoth)throw Error('کتابخانه تبدیل Word بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
+  const result=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});return await htmlContentToPdf(result.value||'<p></p>');
+ }
+ if(name.endsWith('.txt')||type==='text/plain'){
+  const t=await file.text(),escaped=t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  return await htmlContentToPdf('<pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:Arial,sans-serif;font-size:14px;line-height:1.65;margin:0">'+escaped+'</pre>');
+ }
+ if(/^image\/(jpeg|png|webp)$/.test(type)||/\.(jpe?g|png|webp)$/.test(name)){
+  const im=await new Promise((ok,no)=>{const u=URL.createObjectURL(file),x=new Image();x.onload=()=>{URL.revokeObjectURL(u);ok(x)};x.onerror=()=>{URL.revokeObjectURL(u);no(Error('تصویر باز نشد.'))};x.src=u});
+  const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'}),w=190,h=277,k=Math.min(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*k,dh=im.naturalHeight*k;
+  pdf.addImage(im,type==='image/png'?'PNG':'JPEG',(210-dw)/2,(297-dh)/2,dw,dh);return new Uint8Array(pdf.output('arraybuffer'));
+ }
+ throw Error('قالب پشتیبانی نمی‌شود. فرمت‌های مجاز: PDF، DOCX، TXT، JPG، PNG و WebP.');
 }
+async function htmlContentToPdf(html){
+ if(!window.html2canvas||!window.jspdf)throw Error('کتابخانه تبدیل سند بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-12000px;top:0;width:794px;padding:48px 54px;background:#fff;color:#111;direction:rtl;font-family:Arial,Tahoma,sans-serif;font-size:14px;line-height:1.7;overflow:visible;z-index:-1';
+ host.innerHTML='<style>p{margin:0 0 12px}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #999;padding:5px}img{max-width:100%}</style>'+html;document.body.appendChild(host);
+ try{
+  await document.fonts.ready;const canvas=await html2canvas(host,{scale:1.35,backgroundColor:'#fff',useCORS:true,logging:false}),pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true}),sliceH=Math.floor(canvas.width*297/210);
+  for(let y=0,index=0;y<canvas.height;y+=sliceH,index++){const h=Math.min(sliceH,canvas.height-y),c=document.createElement('canvas');c.width=canvas.width;c.height=h;c.getContext('2d').drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);if(index)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.88),'JPEG',10,10,190,Math.min(277,190*h/canvas.width),undefined,'FAST');c.width=0;c.height=0;}
+  canvas.width=0;canvas.height=0;return new Uint8Array(pdf.output('arraybuffer'));
+ }finally{host.remove()}
+}
+function updateNupPreviewShape(){const count=Number($('nupCount').value),rows=Math.ceil(count/2),landscape=$('nupOrientation').value==='landscape',sheet=$('nupPreviewSheet');sheet.style.aspectRatio=landscape?'297/210':'210/297';sheet.style.gridTemplateRows='repeat('+rows+',minmax(0,1fr))';sheet.innerHTML=Array.from({length:count},(_,i)=>'<div class="nup-preview-cell"><span>'+(i+1)+'</span></div>').join('');}
+let nupPreparedBytes=null;
 async function renderNupPreview(){
- const file=$('nupPdfFile').files[0],token=++nupPreviewToken;
- updateNupPreviewShape();
- if(!file){$('nupPreviewHint').textContent='برای دیدن پیش‌نمایش واقعی، یک فایل PDF انتخاب کنید.';return;}
- try{
-  if(!window.pdfjsLib)throw Error('کتابخانه پیش‌نمایش PDF در دسترس نیست.');
-  const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-  if(token!==nupPreviewToken){await doc.destroy();return;}
-  const count=Math.min(Number($('nupCount').value),doc.numPages);
-  const sheet=$('nupPreviewSheet'),rows=Math.ceil(Number($('nupCount').value)/2);
-  sheet.innerHTML=Array.from({length:Number($('nupCount').value)},(_,i)=>'<div class="nup-preview-cell"><span>'+(i<count?'در حال بارگذاری…':'خالی')+'</span></div>').join('');
-  for(let i=1;i<=count;i++){
-   if(token!==nupPreviewToken)break;
-   const page=await doc.getPage(i),cell=sheet.children[i-1],base=page.getViewport({scale:1}),scale=Math.min(1,150/base.width),viewport=page.getViewport({scale}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-   canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
-   await page.render({canvasContext:ctx,viewport}).promise;
-   if(token!==nupPreviewToken)break;
-   cell.innerHTML='';cell.appendChild(canvas);page.cleanup();
-  }
-  if(token===nupPreviewToken)$('nupPreviewHint').textContent='پیش‌نمایش '+count+' صفحه نخست از '+doc.numPages+' صفحه فایل؛ صفحات بعدی در برگ‌های بعدی قرار می‌گیرند.';
-  await doc.destroy();
- }catch(e){if(token===nupPreviewToken)$('nupPreviewHint').textContent='پیش‌نمایش در دسترس نیست: '+e.message;}
+ const token=++nupPreviewToken,file=$('nupPdfFile').files[0],hint=$('nupPreviewHint');updateNupPreviewShape();nupPreparedBytes=null;if(!file){hint.textContent='برای دیدن پیش‌نمایش واقعی، یک فایل انتخاب کنید.';return;}
+ try{hint.textContent='در حال آماده‌سازی و پیش‌نمایش فایل…';const bytes=await nupFileToPdfBytes(file);if(token!==nupPreviewToken)return;nupPreparedBytes=bytes;const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;if(token!==nupPreviewToken){await doc.destroy();return;}
+  const count=Math.min(Number($('nupCount').value),doc.numPages),sheet=$('nupPreviewSheet');sheet.innerHTML=Array.from({length:Number($('nupCount').value)},(_,i)=>'<div class="nup-preview-cell"><span>'+(i<count?'در حال بارگذاری…':'خالی')+'</span></div>').join('');
+  for(let i=1;i<=count;i++){if(token!==nupPreviewToken)break;const p=await doc.getPage(i),v=p.getViewport({scale:Math.min(1,150/p.getViewport({scale:1}).width)}),c=document.createElement('canvas');c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(token!==nupPreviewToken)break;sheet.children[i-1].replaceChildren(c);p.cleanup();}
+  if(token===nupPreviewToken)hint.textContent='پیش‌نمایش '+count+' صفحه نخست از '+doc.numPages+' صفحه؛ صفحات بعدی در برگ‌های بعدی قرار می‌گیرند.';await doc.destroy();
+ }catch(e){if(token===nupPreviewToken)hint.textContent='پیش‌نمایش در دسترس نیست: '+e.message;}
 }
-$('nupPdfFile').addEventListener('change',renderNupPreview);
-$('nupCount').addEventListener('change',renderNupPreview);
-$('nupOrientation').addEventListener('change',renderNupPreview);
-updateNupPreviewShape();
-$('makeNup').onclick=async()=>{
- const b=$('makeNup');b.disabled=true;
- try{
-  pdfLib();const f=$('nupPdfFile').files[0];if(!f)throw Error('ابتدا فایل PDF را انتخاب کنید.');
-  const bytes=await f.arrayBuffer(),src=await PDFLib.PDFDocument.load(bytes),out=await PDFLib.PDFDocument.create(),count=Number($('nupCount').value),cols=2,rows=Math.ceil(count/2),landscape=$('nupOrientation').value==='landscape',W=landscape?841.89:595.28,H=landscape?595.28:841.89,margin=18,gap=10,cellW=(W-2*margin-gap*(cols-1))/cols,cellH=(H-2*margin-gap*(rows-1))/rows;
-  for(let start=0;start<src.getPageCount();start+=count){
-   const sheet=out.addPage([W,H]),indices=Array.from({length:Math.min(count,src.getPageCount()-start)},(_,i)=>start+i),embedded=await out.embedPdf(bytes,indices);
-   embedded.forEach((page,i)=>{const col=i%cols,row=Math.floor(i/cols),scale=Math.min((cellW-8)/page.width,(cellH-8)/page.height),w=page.width*scale,h=page.height*scale,x=margin+col*(cellW+gap)+(cellW-w)/2,y=H-margin-(row+1)*cellH-row*gap+(cellH-h)/2;sheet.drawPage(page,{x,y,width:w,height:h});});
-   status('nupStatus','در حال صفحه‌آرایی برگ '+(Math.floor(start/count)+1)+'…');
-  }
-  save(new Blob([await out.save()],{type:'application/pdf'}),f.name.replace(/\.pdf$/i,'')+'-'+count+'-up-'+(landscape?'landscape':'portrait')+'.pdf');
-  status('nupStatus',src.getPageCount()+' صفحه در برگ‌های A4 '+(landscape?'افقی':'عمودی')+' با چیدمان '+count+' صفحه در هر برگ قرار گرفت.');
- }catch(e){status('nupStatus','خطا: '+e.message)}finally{b.disabled=false}
-};
+$('nupPdfFile').addEventListener('change',renderNupPreview);$('nupCount').addEventListener('change',renderNupPreview);$('nupOrientation').addEventListener('change',renderNupPreview);updateNupPreviewShape();
+$('makeNup').onclick=async()=>{const b=$('makeNup');b.disabled=true;try{pdfLib();const f=$('nupPdfFile').files[0];if(!f)throw Error('ابتدا یک فایل انتخاب کنید.');status('nupStatus','در حال آماده‌سازی فایل…');const bytes=nupPreparedBytes||await nupFileToPdfBytes(f),src=await PDFLib.PDFDocument.load(bytes),out=await PDFLib.PDFDocument.create(),count=Number($('nupCount').value),cols=2,rows=Math.ceil(count/2),landscape=$('nupOrientation').value==='landscape',W=landscape?841.89:595.28,H=landscape?595.28:841.89,margin=18,gap=10,cellW=(W-2*margin-gap)/cols,cellH=(H-2*margin-gap*(rows-1))/rows;
+ for(let st=0;st<src.getPageCount();st+=count){const sheet=out.addPage([W,H]),indices=Array.from({length:Math.min(count,src.getPageCount()-st)},(_,i)=>st+i),embedded=await out.embedPdf(bytes,indices);embedded.forEach((p,i)=>{const col=i%cols,row=Math.floor(i/cols),k=Math.min((cellW-8)/p.width,(cellH-8)/p.height),w=p.width*k,h=p.height*k,x=margin+col*(cellW+gap)+(cellW-w)/2,y=H-margin-(row+1)*cellH-row*gap+(cellH-h)/2;sheet.drawPage(p,{x,y,width:w,height:h});});status('nupStatus','در حال صفحه‌آرایی برگ '+(Math.floor(st/count)+1)+'…');}
+ const base=f.name.replace(/\.[^.]+$/,'')||'document';save(new Blob([await out.save()],{type:'application/pdf'}),base+'-'+count+'-up-'+(landscape?'landscape':'portrait')+'.pdf');status('nupStatus',src.getPageCount()+' صفحه از فایل '+f.name+' در برگ‌های A4 با چیدمان '+count+' صفحه در هر برگ قرار گرفت.');
+ }catch(e){status('nupStatus','خطا: '+e.message)}finally{b.disabled=false}};
 $('combineDocs').onclick=async()=>{
  const b=$('combineDocs');b.disabled=true;
  try{
