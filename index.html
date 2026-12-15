@@ -17,7 +17,7 @@ button{font:inherit;cursor:pointer;min-height:43px}.btn{border:0;background:#245
 .pages{display:flex;gap:8px;overflow:auto;padding:8px 0}.page{min-width:88px;border:2px solid #dce5f3;border-radius:10px;padding:10px;text-align:center;background:#fff;font-size:11px}.page.selected{border-color:#2d66b7;background:#edf4ff}.page{min-width:112px;cursor:grab}.page canvas{display:block;width:88px;height:112px;object-fit:contain;margin:0 auto 6px;background:#f0f2f6}.page.dragging{opacity:.45}.page small{display:block;color:#748198}.status{font-size:12px;color:#2455a0;min-height:23px;margin-top:9px}.full{grid-column:1/-1}.about{font-size:12px;color:#66758d;line-height:2}footer{text-align:center;padding:24px;color:#8793a6;font-size:11px}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.hero h1{font-size:19px}header{padding:12px 15px}main{margin:14px auto}.full{grid-column:auto}}
 header{display:none!important}
-.layout{max-width:1180px;margin:10px auto;display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:24px;padding:0 10px;align-items:start}
+.layout{max-width:1180px;margin:10px auto;display:grid;direction:ltr;grid-template-columns:minmax(0,1fr) 235px;gap:24px;padding:0 10px;align-items:start}.content,.sidebar{direction:rtl}
 .sidebar{background:#fff;border:1px solid #e1e8f3;border-radius:18px;padding:12px;position:sticky;top:10px}
 .sidebar .nav-title{font-size:11px;color:#6b7890;padding:10px 12px 7px}
 .sidebar button{width:100%;display:flex;align-items:center;gap:10px;text-align:right;border:0;background:transparent;color:#425675;border-radius:11px;padding:10px 12px;min-height:44px;font-size:12px}
@@ -32,7 +32,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 .grid>.card.active{display:block}
 .card h2{font-size:18px;margin-bottom:18px}
 .file{padding:16px;text-align:center;background:#f5f8ff;border-color:#9bb4e6}.img-preview{cursor:grab;border:1px solid #e1e8f3;border-radius:12px;padding:10px;background:#fbfcff;min-width:0}.img-preview.dragging{opacity:.45;border:2px dashed #2455a0}.img-preview img{width:100%;height:130px;object-fit:contain;display:block;background:#f0f3f8;border-radius:8px}.img-preview .img-name{font-size:11px;color:#52627d;overflow-wrap:anywhere;margin:7px 0}.img-preview input[type=range]{width:100%;accent-color:#2455a0;min-height:28px}.img-preview .img-quality-label{font-size:11px;color:#2455a0;display:flex;justify-content:space-between}
-@media(max-width:760px){.layout{grid-template-columns:1fr;gap:12px;margin:8px auto}.sidebar{position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}.sidebar .nav-title{display:none}.sidebar button{width:auto;min-width:max-content;white-space:nowrap}.hero{padding:20px;min-height:130px}.hero:after{width:54px;height:54px;font-size:27px}.grid>.card{padding:17px;min-height:280px}}
+@media(max-width:760px){.layout{direction:rtl;grid-template-columns:1fr;gap:12px;margin:8px auto}.sidebar{position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}.sidebar .nav-title{display:none}.sidebar button{width:auto;min-width:max-content;white-space:nowrap}.hero{padding:20px;min-height:130px}.hero:after{width:54px;height:54px;font-size:27px}.grid>.card{padding:17px;min-height:280px}}
 
 .dashboard-panel{background:#fff;border:1px solid #e1e8f3;border-radius:22px;padding:clamp(16px,2.4vw,28px);margin-bottom:18px;box-shadow:0 12px 32px #18355b0a}
 .dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -133,7 +133,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 </section>
 <section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ابزار افزودن متن به PDF، متن را به‌صورت لایه روی صفحات درج می‌کند و ویرایش مستقیم متن اصلی PDF را انجام نمی‌دهد.</p></section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
-<aside class="sidebar"><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
+<aside class="sidebar"><button class="btn secondary" id="languageToggle" type="button" style="justify-content:center">🌐 English</button><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="dashboard">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
 <button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">▤　چاپ چند صفحه در یک برگ</button><button data-target="9">▧　ساخت PDF از چند سند و تصویر</button><button data-target="10">ⓘ　درباره برنامه</button></aside></div>
@@ -555,4 +555,42 @@ $('applyPdfText').onclick=async()=>{
  }catch(e){status('pdfTextStatus','خطا: '+(e.message||'درج متن انجام نشد.'));}
  finally{button.disabled=false;button.textContent='درج متن و دریافت PDF';}
 };
+
+<script>
+(function(){
+const translations={
+'نسخه وب پیشرفته · PWA':'Advanced Web Version · PWA','مدیریت هوشمند اسناد':'Smart Document Management','ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.':'Find the tool you need and open it with one click.',
+'همه ابزارها':'All Tools','۱۱ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'11 tools to manage, convert and edit documents','۱۱ ابزار':'11 tools',
+'جست‌وجوی ابزار؛ مثلاً فشرده‌سازی یا اسکن…':'Search tools, e.g. compress or scan…','جست‌وجو':'Search','جست‌وجوی ابزارها':'Search tools','ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.':'No tools found. Try another search.',
+'ادغام و مدیریت صفحات PDF':'Merge & Manage PDF Pages','ترکیب فایل‌ها، جابه‌جایی و حذف صفحات':'Merge files, reorder and delete pages','تبدیل تصویر به PDF':'Image to PDF','ساخت PDF از تصاویر و کاهش حجم':'Create PDFs from images and reduce file size','فشرده‌سازی PDF':'Compress PDF','کاهش حجم و تنظیم کیفیت خروجی':'Reduce file size and adjust output quality','تبدیل PDF به تصویر':'PDF to Images','استخراج صفحات به‌صورت تصویر':'Export pages as images','ابزارهای تکمیلی PDF':'Additional PDF Tools','استخراج، تقسیم و شماره‌گذاری صفحات':'Extract, split and number pages','اسکن با دوربین':'Scan with Camera','گرفتن عکس از سند با دوربین':'Capture a document with your camera','اسکنر هوشمند':'Smart Scanner','اصلاح گوشه‌ها و ساخت PDF اسکن':'Correct corners and create a scanned PDF','افزودن متن به PDF':'Add Text to PDF','درج متن فارسی یا انگلیسی روی یک صفحه یا همه صفحات':'Add text to one or all pages','چاپ چند صفحه در یک برگ':'Multiple Pages per Sheet','چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4':'Arrange 2, 4, 6 or 8 pages on each A4 sheet','ساخت PDF از چند سند و تصویر':'Create PDF from Multiple Files','ترکیب چند فایل PDF و تصویر در یک سند':'Combine PDF and image files into one document','درباره برنامه':'About',
+'منوی اصلی':'Main Menu','داشبورد':'Dashboard','ادغام PDF':'Merge PDF','تصویر به PDF':'Image to PDF','PDF به تصویر':'PDF to Images','نصب / راهنمای نصب':'Install / Installation Help',
+'۱. مدیریت صفحات PDF':'1. Manage PDF Pages','۲. تبدیل تصویر به PDF':'2. Image to PDF','۳. فشرده‌سازی PDF':'3. Compress PDF','۴. تبدیل PDF به تصویر':'4. PDF to Images','۵. ابزارهای تکمیلی PDF':'5. Additional PDF Tools','۶. عکاسی از سند با دوربین':'6. Capture Document','۷. اسکنر هوشمند مدارک':'7. Smart Document Scanner','۸. افزودن متن به PDF':'8. Add Text to PDF','۹. چاپ چند صفحه در یک برگ':'9. Multiple Pages per Sheet','۱۰. ساخت PDF از چند سند و تصویر':'10. Create PDF from Multiple Files',
+'بارگذاری همه فایل‌ها':'Load All Files','افزودن و ادغام فایل‌ها':'Add and Merge Files','دریافت PDF خروجی':'Download PDF','حذف صفحه':'Delete Page','چرخش ۹۰°':'Rotate 90°','کیفیت فشرده‌سازی تصویر':'Image Compression Quality','زیاد، افت کم':'High, low loss','متعادل، حجم کمتر':'Balanced, smaller file','فشرده‌سازی بیشتر':'More compression','حداکثر عرض تصویر':'Maximum Image Width','بدون تغییر اندازه':'Original dimensions','۲۴۰۰ پیکسل':'2400 pixels','۱۶۰۰ پیکسل':'1600 pixels','۱۲۰۰ پیکسل':'1200 pixels','ساخت PDF کم‌حجم از تصاویر':'Create Compressed PDF from Images',
+'حجم فایل اصلی':'Original File Size','حجم خروجی تخمینی':'Estimated Output Size','هنوز فایلی انتخاب نشده':'No file selected','وضوح صفحات':'Page Resolution','۹۶ DPI، حجم کمتر':'96 DPI, smaller file','۱۲۰ DPI، متعادل':'120 DPI, balanced','۱۶۰ DPI، کیفیت بهتر':'160 DPI, better quality','۲۰۰ DPI، جزئیات بیشتر':'200 DPI, more detail','میزان فشرده‌سازی':'Compression Level','حجم کمتر':'Smaller file','کیفیت بالاتر':'Higher quality','فشرده‌سازی و دریافت PDF':'Compress and Download PDF',
+'وضوح خروجی:':'Output Resolution:','۳۰۰ DPI (پیشنهادی)':'300 DPI (recommended)','۴۵۰ DPI':'450 DPI','۶۰۰ DPI (بسیار بالا)':'600 DPI (very high)','تبدیل همه صفحات به تصویر':'Convert All Pages to Images',
+'بازه صفحات (مثلاً 1-3,5,8-10)':'Page range (e.g. 1-3,5,8-10)','استخراج صفحات انتخابی':'Extract Selected Pages','تقسیم به فایل‌های تک‌صفحه‌ای ZIP':'Split into Single-page ZIP','شماره‌گذاری صفحات':'Page Numbering','شروع شماره از':'Start numbering at','محل شماره':'Number Position','پایین وسط':'Bottom Center','پایین راست':'Bottom Right','پایین چپ':'Bottom Left','بالای وسط':'Top Center','افزودن شماره صفحات و دریافت PDF':'Add Page Numbers and Download PDF',
+'رنگی':'Color','خاکستری':'Grayscale','سیاه‌وسفید':'Black & White','اعمال فیلتر':'Apply Filter','تصویر اصلی':'Original Image','دریافت PDF اسکن':'Download Scanned PDF','تشخیص گوشه‌ها و Crop هوشمند':'Detect Corners & Smart Crop',
+'متن موردنظر':'Text','متن خود را اینجا بنویسید…':'Enter your text here…','تمام صفحات':'All Pages','صفحه مقصد':'Target Page','اندازه متن':'Text Size','محل درج':'Text Position','رنگ متن':'Text Color','درج متن و دریافت PDF':'Add Text and Download PDF',
+'فایل PDF':'PDF File','تعداد صفحه در هر برگ':'Pages per Sheet','۲ صفحه':'2 pages','۴ صفحه':'4 pages','۶ صفحه':'6 pages','۸ صفحه':'8 pages','جهت برگ':'Page Orientation','عمودی':'Portrait','افقی':'Landscape','پیش‌نمایش چیدمان':'Layout Preview','ساخت PDF چندصفحه‌ای':'Create Multi-page PDF',
+'ترکیب فایل‌ها و دریافت PDF':'Combine Files and Download PDF','طراحی و توسعه: مصیب خانی':'Designed and developed by: Mosayeb Khani'
+};
+let english=false;
+function translateTree(root){
+const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+while(node=walker.nextNode()){const key=node.nodeValue.trim();if(!key)continue;if(english&&translations[key])node.nodeValue=node.nodeValue.replace(key,translations[key]);else if(!english){const original=Object.keys(translations).find(k=>translations[k]===key);if(original)node.nodeValue=node.nodeValue.replace(key,original);}}
+root.querySelectorAll&&root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{['placeholder','aria-label','title'].forEach(attr=>{const val=el.getAttribute(attr);if(!val)return;if(english&&translations[val])el.setAttribute(attr,translations[val]);else if(!english){const original=Object.keys(translations).find(k=>translations[k]===val);if(original)el.setAttribute(attr,original);}})});
+}
+window.setAppLanguage=function(lang){
+english=lang==='en';document.documentElement.lang=english?'en':'fa';document.documentElement.dir=english?'ltr':'rtl';
+document.body.style.fontFamily=english?'Arial, sans-serif':'Vazirmatn,Tahoma,sans-serif';
+translateTree(document.body);
+const btn=document.getElementById('languageToggle');if(btn)btn.textContent=english?'🌐 فارسی':'🌐 English';
+};
+document.addEventListener('DOMContentLoaded',()=>{
+const btn=document.getElementById('languageToggle');if(btn)btn.addEventListener('click',()=>window.setAppLanguage(english?'fa':'en'));
+const observer=new MutationObserver(records=>{if(!english)return;records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE){const k=n.nodeValue.trim();if(translations[k])n.nodeValue=n.nodeValue.replace(k,translations[k]);}else if(n.nodeType===Node.ELEMENT_NODE)translateTree(n);}));});
+observer.observe(document.body,{childList:true,subtree:true});
+});
+})();
+</script>
 </script></body></html>
