@@ -68,7 +68,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="layout"><div class="content"><main>
 <section class="hero"><div><small style="color:#dce8ff;font-size:11px">نسخه وب پیشرفته · PWA</small><h1 id="heroTitle">مدیریت هوشمند اسناد</h1><p id="heroDescription">ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.</p></div><div class="hero-mark" aria-hidden="true">PDF</div></section>
 <section id="dashboardPanel" class="dashboard-panel">
-<div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۰ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۰ ابزار</span></div>
+<div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۱ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۱ ابزار</span></div>
 <label class="dashboard-search"><span aria-hidden="true">⌕</span><input id="dashboardSearch" type="search" placeholder="جست‌وجوی ابزار؛ مثلاً فشرده‌سازی یا اسکن…" autocomplete="off" aria-label="جست‌وجوی ابزارها"><kbd>جست‌وجو</kbd></label>
 <div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
 <div class="dashboard-menu">
@@ -80,8 +80,9 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
 <button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
 <button data-open-target="7"><span>✎</span><strong>افزودن متن به PDF</strong><small>درج متن فارسی یا انگلیسی روی یک صفحه یا همه صفحات</small></button>
-<button data-open-target="8"><span>▦</span><strong>چاپ و ساخت PDF پیشرفته</strong><small>چندصفحه‌ای در یک برگ، ترکیب اسناد، حذف تکراری و تغییر اندازه</small></button>
-<button data-open-target="9"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
+<button data-open-target="8"><span>▤</span><strong>چاپ چند صفحه در یک برگ</strong><small>چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4</small></button>
+<button data-open-target="9"><span>▧</span><strong>ساخت PDF از چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
+<button data-open-target="10"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
 </div></section>
 <div class="grid">
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
@@ -111,28 +112,15 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="row"><label for="pdfOverlayPage">صفحه مقصد</label><select id="pdfOverlayPage"><option value="all">تمام صفحات</option></select><label for="pdfOverlaySize">اندازه متن</label><input id="pdfOverlaySize" type="number" min="10" max="48" value="18" style="width:76px;padding:9px;border:1px solid #dbe3ef;border-radius:9px"></div>
 <div class="row"><label for="pdfOverlayPosition">محل درج</label><select id="pdfOverlayPosition"><option value="bottom-center">پایین وسط</option><option value="bottom-right">پایین راست</option><option value="top-center">بالا وسط</option><option value="top-right">بالا راست</option><option value="center">وسط صفحه</option></select><label for="pdfOverlayColor">رنگ متن</label><input id="pdfOverlayColor" type="color" value="#17233d" style="width:48px;height:40px"></div>
 <button class="btn" id="applyPdfText">درج متن و دریافت PDF</button><div class="status" id="pdfTextStatus"></div></section>
-<section class="card full"><h2>۹. ابزارهای پیشرفته PDF</h2>
-<h3 style="font-size:15px;margin:12px 0">چاپ چند صفحه در یک برگ</h3>
+<section class="card full"><h2>۹. چاپ چند صفحه در یک برگ</h2>
 <p class="muted">صفحات PDF را در چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4 قرار دهید. خروجی یک PDF جدید است.</p>
 <div class="row"><label for="nupPdfFile">فایل PDF</label><input class="file" id="nupPdfFile" type="file" accept="application/pdf"></div>
 <div class="row"><label for="nupCount">تعداد صفحه در هر برگ</label><select id="nupCount"><option value="2">۲ صفحه</option><option value="4" selected>۴ صفحه</option><option value="6">۶ صفحه</option><option value="8">۸ صفحه</option></select><button class="btn" id="makeNup">ساخت PDF چندصفحه‌ای</button></div><div class="status" id="nupStatus"></div>
-<div class="divider"></div>
-<h3 style="font-size:15px;margin:12px 0">ساخت PDF از چند سند و تصویر</h3>
+</section>
+<section class="card full"><h2>۱۰. ساخت PDF از چند سند و تصویر</h2>
 <p class="muted">چند فایل PDF و تصویر JPG، PNG یا WebP را به ترتیب انتخاب در یک PDF واحد ترکیب کنید. فایل‌های Word و Excel را ابتدا به PDF تبدیل کنید.</p>
 <input class="file" id="combineDocsFiles" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple>
 <div class="row"><button class="btn" id="combineDocs">ترکیب فایل‌ها و دریافت PDF</button></div><div class="status" id="combineDocsStatus"></div>
-<div class="divider"></div>
-<h3 style="font-size:15px;margin:12px 0">تشخیص و حذف صفحات تکراری</h3>
-<p class="muted">صفحات با مقایسه تصویری شناسایی می‌شوند. صفحات مشابه با اطمینان بالا، پس از تأیید شما حذف خواهند شد. برای حفظ نسخه اول، نسخه‌های بعدی تکراری حذف می‌شوند.</p>
-<input class="file" id="duplicatesPdfFile" type="file" accept="application/pdf">
-<div class="row"><button class="btn" id="removeDuplicatePages">شناسایی و حذف صفحات تکراری</button></div><div class="status" id="duplicatesStatus"></div>
-<div class="divider"></div>
-<h3 style="font-size:15px;margin:12px 0">تنظیم اندازه صفحات PDF</h3>
-<p class="muted">صفحات را به A4، A5، Letter یا اندازه دلخواه تبدیل کنید. محتوا متناسب با صفحه جدید کوچک یا بزرگ می‌شود و نسبت تصویر حفظ خواهد شد.</p>
-<input class="file" id="resizePdfFile" type="file" accept="application/pdf">
-<p class="muted">پس از انتخاب فایل، پیش‌نمایش تمام صفحات نمایش داده می‌شود. اندازه هر صفحه را مستقل انتخاب کنید.</p>
-<div id="resizePageList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0"></div>
-<div class="row"><button class="btn" id="resizePdf" disabled>اعمال اندازه‌ها و دریافت PDF</button></div><div class="status" id="resizeStatus"></div>
 </section>
 <section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ابزار افزودن متن به PDF، متن را به‌صورت لایه روی صفحات درج می‌کند و ویرایش مستقیم متن اصلی PDF را انجام نمی‌دهد.</p></section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
@@ -421,7 +409,6 @@ $('numberPages').onclick=async()=>{const b=$('numberPages');b.disabled=true;try{
  }catch(e){status('pdfToolsStatus','خطا: '+e.message)}finally{b.disabled=false}};
 
 
-$('resizePageSize').addEventListener('change',()=>{$('customPageSize').hidden=$('resizePageSize').value!=='CUSTOM';});
 $('makeNup').onclick=async()=>{
  const b=$('makeNup');b.disabled=true;
  try{
@@ -460,134 +447,6 @@ $('combineDocs').onclick=async()=>{
   status('combineDocsStatus',files.length+' فایل با مجموع '+done+' صفحه/تصویر ترکیب شد.');
  }catch(e){status('combineDocsStatus','خطا: '+e.message)}finally{b.disabled=false}
 };
-function hashDistance(a,b){let d=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])d++;return d;}
-async function pageVisualHash(doc,n){
- const page=await doc.getPage(n),vp=page.getViewport({scale:1}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
- canvas.width=64;canvas.height=64;
- const scale=Math.min(64/vp.width,64/vp.height),v=page.getViewport({scale});
- const temp=document.createElement('canvas');temp.width=Math.max(1,Math.ceil(v.width));temp.height=Math.max(1,Math.ceil(v.height));
- await page.render({canvasContext:temp.getContext('2d',{willReadFrequently:true}),viewport:v,background:'#fff'}).promise;
- ctx.fillStyle='#fff';ctx.fillRect(0,0,64,64);ctx.drawImage(temp,(64-temp.width)/2,(64-temp.height)/2);
- const data=ctx.getImageData(0,0,64,64).data,values=[];
- for(let gy=0;gy<8;gy++)for(let gx=0;gx<8;gx++){let sum=0,count=0;for(let y=gy*8;y<(gy+1)*8;y++)for(let x=gx*8;x<(gx+1)*8;x++){const k=(y*64+x)*4;sum+=.299*data[k]+.587*data[k+1]+.114*data[k+2];count++;}values.push(sum/count);}
- const avg=values.reduce((a,b)=>a+b,0)/values.length;temp.width=0;canvas.width=0;page.cleanup();return values.map(v=>v>=avg?1:0);
-}
-$('removeDuplicatePages').onclick=async()=>{
- const b=$('removeDuplicatePages');b.disabled=true;let doc=null;
- try{
-  const f=$('duplicatesPdfFile').files[0];if(!f)throw Error('ابتدا فایل PDF را انتخاب کنید.');
-  if(!window.pdfjsLib)throw Error('کتابخانه PDF.js بارگذاری نشده است.');
-  const bytes=await f.arrayBuffer();doc=await pdfjsLib.getDocument({data:bytes}).promise;
-  const hashes=[],remove=new Set();
-  for(let n=1;n<=doc.numPages;n++){
-   status('duplicatesStatus','در حال بررسی صفحه '+n+' از '+doc.numPages+'…');
-   const h=await pageVisualHash(doc,n);let duplicate=false;
-   for(let j=0;j<hashes.length;j++)if(hashDistance(h,hashes[j])<=2){duplicate=true;break;}
-   if(duplicate)remove.add(n-1);else hashes.push(h);
-  }
-  await doc.destroy();doc=null;
-  if(!remove.size){status('duplicatesStatus','صفحه تکراری با آستانه تشابه تصویری بالا پیدا نشد.');return;}
-  const confirmed=confirm(remove.size+' صفحه مشابه از '+f.name+' شناسایی شد. نسخه‌های تکراری حذف و اولین نسخه حفظ شود؟');
-  if(!confirmed){status('duplicatesStatus',remove.size+' صفحه مشابه شناسایی شد؛ تغییری در فایل ایجاد نشد.');return;}
-  const src=await PDFLib.PDFDocument.load(bytes),out=await PDFLib.PDFDocument.create(),keep=src.getPageIndices().filter(i=>!remove.has(i));
-  if(!keep.length)throw Error('هیچ صفحه‌ای برای نگهداری باقی نمی‌ماند.');
-  (await out.copyPages(src,keep)).forEach(p=>out.addPage(p));
-  save(new Blob([await out.save()],{type:'application/pdf'}),f.name.replace(/\.pdf$/i,'')+'-duplicates-removed.pdf');
-  status('duplicatesStatus',remove.size+' صفحه تکراری حذف شد؛ '+keep.length+' صفحه باقی ماند. تشخیص بر پایه شباهت تصویری است و ممکن است صفحات بسیار مشابه را نیز تکراری تشخیص دهد.');
- }catch(e){status('duplicatesStatus','خطا: '+e.message)}finally{if(doc)try{await doc.destroy()}catch(e){}b.disabled=false}
-};
-let resizePageSettings=[];
-$('resizePdfFile').addEventListener('change',async()=>{
- const file=$('resizePdfFile').files[0];
- resizePageSettings=[];
- $('resizePageList').innerHTML='';
- $('resizePdf').disabled=true;
- if(!file){status('resizeStatus','');return;}
- try{
-  if(!window.pdfjsLib)throw Error('کتابخانه نمایش PDF در دسترس نیست.');
-  const bytes=await file.arrayBuffer();
-  const doc=await pdfjsLib.getDocument({data:bytes}).promise;
-  for(let i=1;i<=doc.numPages;i++){
-   const page=await doc.getPage(i);
-   const original=page.getViewport({scale:1});
-   const scale=Math.min(1.2,180/original.width,210/original.height);
-   const viewport=page.getViewport({scale:scale});
-   const canvas=document.createElement('canvas');
-   canvas.width=Math.ceil(viewport.width);
-   canvas.height=Math.ceil(viewport.height);
-   await page.render({canvasContext:canvas.getContext('2d'),viewport:viewport}).promise;
-   const card=document.createElement('div');
-   card.className='card';
-   card.style.padding='10px';
-   const title=document.createElement('strong');
-   title.textContent='صفحه '+i;
-   title.style.display='block';
-   title.style.marginBottom='8px';
-   canvas.style.cssText='display:block;max-width:100%;height:145px;object-fit:contain;margin:0 auto 10px';
-   const select=document.createElement('select');
-   select.dataset.page=String(i-1);
-   select.style.cssText='width:100%;padding:8px;border:1px solid #dbe3ef;border-radius:8px;font:inherit';
-   const choices=[['A4','A4'],['A5','A5'],['LETTER','Letter'],['ORIGINAL','اندازه اصلی'],['CUSTOM','اندازه دلخواه']];
-   choices.forEach(function(choice){const option=document.createElement('option');option.value=choice[0];option.textContent=choice[1];select.appendChild(option);});
-   const custom=document.createElement('div');
-   custom.style.cssText='display:none;gap:6px;margin-top:8px';
-   custom.innerHTML='<input type="number" min="30" max="1000" value="210" placeholder="عرض mm" style="width:50%;padding:7px"><input type="number" min="30" max="1000" value="297" placeholder="ارتفاع mm" style="width:50%;padding:7px">';
-   const info=document.createElement('small');
-   info.textContent='اندازه فعلی: '+(original.width*25.4/72).toFixed(1)+' × '+(original.height*25.4/72).toFixed(1)+' میلی‌متر';
-   info.style.cssText='display:block;color:#748198;font-size:10px;margin-top:7px';
-   card.appendChild(title);card.appendChild(canvas);card.appendChild(select);card.appendChild(custom);card.appendChild(info);
-   $('resizePageList').appendChild(card);
-   resizePageSettings.push({size:'A4',width:210,height:297,originalWidth:original.width,originalHeight:original.height});
-   select.addEventListener('change',function(){
-    const index=Number(select.dataset.page);
-    resizePageSettings[index].size=select.value;
-    custom.style.display=select.value==='CUSTOM'?'flex':'none';
-   });
-   custom.querySelectorAll('input').forEach(function(input,index){
-    input.addEventListener('input',function(){const key=index===0?'width':'height';resizePageSettings[Number(select.dataset.page)][key]=Number(input.value);});
-   });
-   page.cleanup();
-  }
-  await doc.destroy();
-  $('resizePdf').disabled=false;
-  status('resizeStatus',doc.numPages+' صفحه آماده تنظیم است. تنظیم هر صفحه مستقل است.');
- }catch(error){status('resizeStatus','خطا در نمایش صفحات: '+error.message);}
-});
-$('resizePdf').onclick=async()=>{
- const button=$('resizePdf');button.disabled=true;
- try{
-  pdfLib();
-  const file=$('resizePdfFile').files[0];
-  if(!file)throw Error('ابتدا فایل PDF را انتخاب کنید.');
-  const bytes=await file.arrayBuffer();
-  const source=await PDFLib.PDFDocument.load(bytes);
-  const output=await PDFLib.PDFDocument.create();
-  if(resizePageSettings.length!==source.getPageCount())throw Error('فایل را دوباره انتخاب کنید تا پیش‌نمایش صفحات ساخته شود.');
-  for(let i=0;i<source.getPageCount();i++){
-   const cfg=resizePageSettings[i];
-   let width=cfg.originalWidth,height=cfg.originalHeight;
-   if(cfg.size==='A4'){width=595.28;height=841.89;}
-   if(cfg.size==='A5'){width=419.53;height=595.28;}
-   if(cfg.size==='LETTER'){width=612;height=792;}
-   if(cfg.size==='CUSTOM'){
-    width=cfg.width*72/25.4;height=cfg.height*72/25.4;
-    if(!Number.isFinite(width)||!Number.isFinite(height)||width<85||height<85||width>2835||height>2835)throw Error('ابعاد دلخواه صفحه '+(i+1)+' معتبر نیست.');
-   }
-   const embedded=await output.embedPdf(bytes,[i]);
-   const page=embedded[0];
-   const target=output.addPage([width,height]);
-   const scale=Math.min(width/page.width,height/page.height);
-   const drawWidth=page.width*scale,drawHeight=page.height*scale;
-   target.drawPage(page,{x:(width-drawWidth)/2,y:(height-drawHeight)/2,width:drawWidth,height:drawHeight});
-   status('resizeStatus','در حال تنظیم صفحه '+(i+1)+' از '+source.getPageCount()+'…');
-  }
-  const result=await output.save();
-  save(new Blob([result],{type:'application/pdf'}),file.name.replace(/\.pdf$/i,'')+'-resized.pdf');
-  status('resizeStatus','اندازه صفحات طبق تنظیمات جداگانه اعمال شد.');
- }catch(error){status('resizeStatus','خطا: '+(error.message||'عملیات ناموفق بود.'));}
- finally{button.disabled=false;}
-};
-
 const overlayFile=$('addTextPdfFile'),overlayPage=$('pdfOverlayPage');
 overlayFile.addEventListener('change',async()=>{
  overlayPage.innerHTML='<option value="all">تمام صفحات</option>';
