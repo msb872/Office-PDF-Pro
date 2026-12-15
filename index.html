@@ -17,7 +17,7 @@ button{font:inherit;cursor:pointer;min-height:43px}.btn{border:0;background:#245
 .pages{display:flex;gap:8px;overflow:auto;padding:8px 0}.page{min-width:88px;border:2px solid #dce5f3;border-radius:10px;padding:10px;text-align:center;background:#fff;font-size:11px}.page.selected{border-color:#2d66b7;background:#edf4ff}.page{min-width:112px;cursor:grab}.page canvas{display:block;width:88px;height:112px;object-fit:contain;margin:0 auto 6px;background:#f0f2f6}.page.dragging{opacity:.45}.page small{display:block;color:#748198}.status{font-size:12px;color:#2455a0;min-height:23px;margin-top:9px}.full{grid-column:1/-1}.about{font-size:12px;color:#66758d;line-height:2}footer{text-align:center;padding:24px;color:#8793a6;font-size:11px}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.hero h1{font-size:19px}header{padding:12px 15px}main{margin:14px auto}.full{grid-column:auto}}
 header{display:none!important}
-.layout{max-width:1180px;margin:10px auto;display:grid;direction:ltr;grid-template-columns:minmax(0,1fr) 235px;gap:24px;padding:0 10px;align-items:start}.content,.sidebar{direction:rtl}
+.layout{max-width:1180px;margin:10px auto;display:grid;direction:ltr;grid-template-columns:minmax(0,1fr) 235px;gap:24px;padding:0 10px;align-items:start}.content,.sidebar{direction:rtl}.lang-en .content,.lang-en .sidebar{direction:ltr}.lang-en .sidebar button{text-align:left}.lang-en .layout{direction:ltr}
 .sidebar{background:#fff;border:1px solid #e1e8f3;border-radius:18px;padding:12px;position:sticky;top:10px}
 .sidebar .nav-title{font-size:11px;color:#6b7890;padding:10px 12px 7px}
 .sidebar button{width:100%;display:flex;align-items:center;gap:10px;text-align:right;border:0;background:transparent;color:#425675;border-radius:11px;padding:10px 12px;min-height:44px;font-size:12px}
@@ -580,7 +580,7 @@ while(node=walker.nextNode()){const key=node.nodeValue.trim();if(!key)continue;i
 root.querySelectorAll&&root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{['placeholder','aria-label','title'].forEach(attr=>{const val=el.getAttribute(attr);if(!val)return;if(english&&translations[val])el.setAttribute(attr,translations[val]);else if(!english){const original=Object.keys(translations).find(k=>translations[k]===val);if(original)el.setAttribute(attr,original);}})});
 }
 window.setAppLanguage=function(lang){
-english=lang==='en';document.documentElement.lang=english?'en':'fa';document.documentElement.dir=english?'ltr':'rtl';
+english=lang==='en';document.body.classList.toggle('lang-en',english);document.documentElement.lang=english?'en':'fa';document.documentElement.dir=english?'ltr':'rtl';
 document.body.style.fontFamily=english?'Arial, sans-serif':'Vazirmatn,Tahoma,sans-serif';
 translateTree(document.body);
 const btn=document.getElementById('languageToggle');if(btn)btn.textContent=english?'🌐 فارسی':'🌐 English';
