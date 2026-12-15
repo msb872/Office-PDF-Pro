@@ -59,8 +59,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button class="btn" id="numberPages">افزودن شماره صفحات و دریافت PDF</button>
 <div class="status" id="pdfToolsStatus"></div>
 </section>
-<section class="card"><h2>۵. ساخت سند قابل باز شدن در Word</h2><textarea id="wordtext" placeholder="متن فارسی خود را وارد کنید…"></textarea><div class="row"><button class="btn" id="word">دریافت فایل Word</button><button class="btn secondary" id="copy">کپی متن</button></div><p class="muted">این خروجی سند HTML سازگار با Word است، نه ویرایشگر کامل DOCX.</p><div class="status" id="wordstatus"></div></section>
-<section class="card"><h2>۶. ادغام فایل‌های Word و تبدیل به PDF</h2>
+<section class="card"><h2>۵. ادغام فایل‌های Word و تبدیل به PDF</h2>
 <p class="muted">چند فایل Word با فرمت DOCX را انتخاب کنید تا محتوای آن‌ها به ترتیب انتخاب در یک سند واحد ادغام و سپس به PDF تبدیل شود. فایل‌های DOC قدیمی پشتیبانی نمی‌شوند.</p>
 <input class="file" id="wordMergeFiles" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
 <div id="wordMergeFileList" class="muted" style="margin:10px 0;white-space:pre-line">هنوز فایلی اضافه نشده است.</div>
@@ -76,8 +75,8 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <aside class="sidebar"><button class="btn secondary" id="install" hidden>نصب برنامه</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="0">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▧　PDF به تصویر</button><button data-target="3">▤　ابزارهای تکمیلی PDF</button>
-<button data-target="4">♧　ساخت فایل Word</button><button data-target="5">▤　ادغام Word و PDF</button><button data-target="6">▣　اسکن با دوربین</button>
-<button data-target="7">▢　اسکنر هوشمند</button><button data-target="8">ⓘ　درباره برنامه</button></aside></div>
+<button data-target="4">▤　ادغام Word و PDF</button><button data-target="5">▣　اسکن با دوربین</button>
+<button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">ⓘ　درباره برنامه</button></aside></div>
 <script>
 document.querySelectorAll('.grid>.card').forEach((el,i)=>{if(i===0)el.classList.add('active')});
 document.querySelectorAll('.sidebar button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=[...document.querySelectorAll('.grid>.card')];cards.forEach(c=>c.classList.remove('active'));const n=Number(btn.dataset.target);if(cards[n])cards[n].classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
@@ -185,8 +184,6 @@ $('pdfToImages').onclick=async()=>{
  }catch(e){status('pdfImageStatus','خطا: '+(e.message||'تبدیل انجام نشد.'));}
  finally{if(doc)try{await doc.destroy()}catch(e){}button.disabled=false;button.textContent='تبدیل همه صفحات به تصویر';}
 };
-$('word').onclick=()=>{const safe=$('wordtext').value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const html='<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma;direction:rtl;white-space:pre-wrap">'+safe+'</body></html>';save(new Blob([html],{type:'application/msword'}),'document.doc');status('wordstatus','سند Word-compatible دریافت شد.')};
-
 let wordMergeQueue=[];
 function renderWordMergeQueue(){
  const host=$('wordMergeFileList');
@@ -233,7 +230,6 @@ $('mergeWordPdf').onclick=async()=>{const btn=$('mergeWordPdf');btn.disabled=tru
  status('wordMergeStatus','هر '+files.length+' فایل در یک PDF ادغام شد و فایل خروجی دریافت شد.');
  }catch(e){status('wordMergeStatus','خطا: '+(e.message||'تبدیل انجام نشد.'))}finally{btn.disabled=false}};
 $('clearWordMerge').onclick=()=>{wordMergeQueue=[];$('wordMergeFiles').value='';$('wordMergePreview').innerHTML='';$('wordMergePreview').style.display='none';renderWordMergeQueue();status('wordMergeStatus','فهرست فایل‌ها پاک شد.')};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('wordtext').value);status('wordstatus','متن کپی شد.')}catch(e){status('wordstatus','کپی در این مرورگر مجاز نیست.')}};
 $('camera').onchange=()=>{const f=$('camera').files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$('scanInput').files=dt.files;$('scanInput').dispatchEvent(new Event('change'));status('camstatus','عکس دریافت شد؛ پیش‌نمایش و ابزارهای اصلاح در بخش اسکنر باز می‌شوند.');$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});};$('openScanner').onclick=()=>$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
