@@ -220,11 +220,11 @@ $('compressPdf').onclick=async()=>{
    if(outputBlob.size>=file.size){outputBlob=file;usedOriginal=true;}
   }
   await doc.destroy();doc=null;
-  const base=file.name.replace(/\\.pdf$/i,'')||'document',beforeSize=file.size,afterSize=outputBlob.size,diff=beforeSize-afterSize,percent=beforeSize?Math.abs(diff)/beforeSize*100:0;
+  const base=file.name.replace(/\.pdf$/i,'')||'document',beforeSize=file.size,afterSize=outputBlob.size,diff=beforeSize-afterSize,percent=beforeSize?Math.abs(diff)/beforeSize*100:0;
   save(outputBlob,base+'-compressed.pdf');
   let comparison=diff>0?'کاهش حجم: '+percent.toFixed(1)+'٪':diff<0?'حجم کمتر نشد؛ فایل اصلی بدون تغییر حفظ شد.':'حجم خروجی با فایل اصلی برابر است.';
   const detail=usedOriginal?' نسخه اصلی با همان کیفیت و بدون بازسازی صفحه‌ها ذخیره شد.':usedFallback?' برای کاهش حجم بیشتر، تنظیمات خودکار کم‌حجم‌تر استفاده شد.':' تنظیمات انتخابی اعمال شد.';
-  status('compressStatus','عملیات پایان یافت ('+total+' صفحه).\\nحجم قبل: '+fmtImgSize(beforeSize)+'\\nحجم بعد: '+fmtImgSize(afterSize)+'\\n'+comparison+detail);
+  status('compressStatus','عملیات پایان یافت ('+total+' صفحه).\nحجم قبل: '+fmtImgSize(beforeSize)+'\nحجم بعد: '+fmtImgSize(afterSize)+'\n'+comparison+detail);
  }catch(e){status('compressStatus','خطا: '+e.message)}finally{if(doc)try{await doc.destroy()}catch(e){}btn.disabled=false}
 };
 $('pdfToImages').onclick=async()=>{
