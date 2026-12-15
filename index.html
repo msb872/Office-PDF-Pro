@@ -63,7 +63,8 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-open-target="4"><span>▤</span><strong>ابزارهای تکمیلی PDF</strong><small>استخراج، تقسیم و شماره‌گذاری صفحات</small></button>
 <button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
 <button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
-<button data-open-target="7"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
+<button data-open-target="7"><span>✎</span><strong>افزودن متن به PDF</strong><small>درج متن فارسی یا انگلیسی روی یک صفحه یا همه صفحات</small></button>
+<button data-open-target="8"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
 </div></section>
 <div class="grid">
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
@@ -86,12 +87,19 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section class="card"><h2>۶. عکاسی از سند با دوربین</h2><input class="file" id="camera" type="file" accept="image/*" capture="environment"><p class="muted">پس از گرفتن عکس، تصویر به اسکنر هوشمند منتقل می‌شود. در آنجا می‌توانید گوشه‌ها را اصلاح، کادر را صاف، فیلتر رنگی اعمال و PDF بسازید.</p><div class="row"><button class="btn secondary" id="openScanner" type="button">رفتن به ابزار اصلاح و ذخیره</button></div><div class="status" id="camstatus">برای شروع، عکس سند را بگیرید.</div></section>
 
 <section class="card full"><h2>۷. اسکنر هوشمند مدارک</h2><p class="muted">عکس مدرک را با دوربین بگیرید یا از گالری انتخاب کنید. تشخیص چهار گوشه و اصلاح پرسپکتیو، فیلتر تصویر و خروجی PDF فراهم است.</p><input class="file" id="scanInput" type="file" accept="image/*" capture="environment"><div class="row"><button class="btn" id="autoScan">تشخیص گوشه‌ها و Crop هوشمند</button><button class="btn secondary" id="scanReset">تصویر اصلی</button><select id="scanFilter"><option value="color">رنگی</option><option value="gray">خاکستری</option><option value="bw">سیاه‌وسفید</option></select><button class="btn secondary" id="scanApply">اعمال فیلتر</button></div><canvas id="scanCanvas" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#eef2f8;border-radius:12px"></canvas><div class="row"><button class="btn" id="scanPdf">دریافت PDF اسکن</button></div><div class="status" id="scanStatus">تصویر مدرک را انتخاب کنید.</div></section>
-<section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ویرایش مستقیم متن داخل PDF و ویرایش کامل DOCX/XLSX/PPTX هنوز پیاده‌سازی نشده‌اند.</p></section>
+<section class="card full"><h2>۸. افزودن متن به PDF</h2>
+<p class="muted">متن فارسی یا انگلیسی را روی یک صفحه مشخص یا تمام صفحات درج کنید. متن به‌صورت لایه تصویری شفاف روی PDF قرار می‌گیرد و محتوای اصلی صفحه حذف نمی‌شود.</p>
+<label for="addTextPdfFile">انتخاب فایل PDF</label><input class="file" id="addTextPdfFile" type="file" accept="application/pdf">
+<div class="row" style="align-items:flex-start"><label for="pdfOverlayText" style="min-width:100%">متن موردنظر</label><textarea id="pdfOverlayText" placeholder="متن خود را اینجا بنویسید…" rows="4" style="min-height:100px"></textarea></div>
+<div class="row"><label for="pdfOverlayPage">صفحه مقصد</label><select id="pdfOverlayPage"><option value="all">تمام صفحات</option></select><label for="pdfOverlaySize">اندازه متن</label><input id="pdfOverlaySize" type="number" min="10" max="48" value="18" style="width:76px;padding:9px;border:1px solid #dbe3ef;border-radius:9px"></div>
+<div class="row"><label for="pdfOverlayPosition">محل درج</label><select id="pdfOverlayPosition"><option value="bottom-center">پایین وسط</option><option value="bottom-right">پایین راست</option><option value="top-center">بالا وسط</option><option value="top-right">بالا راست</option><option value="center">وسط صفحه</option></select><label for="pdfOverlayColor">رنگ متن</label><input id="pdfOverlayColor" type="color" value="#17233d" style="width:48px;height:40px"></div>
+<button class="btn" id="applyPdfText">درج متن و دریافت PDF</button><div class="status" id="pdfTextStatus"></div></section>
+<section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ابزار افزودن متن به PDF، متن را به‌صورت لایه روی صفحات درج می‌کند و ویرایش مستقیم متن اصلی PDF را انجام نمی‌دهد.</p></section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
-<aside class="sidebar"><button class="btn secondary" id="install" hidden>نصب برنامه</button><div class="nav-title">منوی اصلی</div>
+<aside class="sidebar"><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="dashboard">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
-<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">ⓘ　درباره برنامه</button></aside></div>
+<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">ⓘ　درباره برنامه</button></aside></div>
 <script>
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
 function showDashboard(){dashboardPanel.hidden=false;toolGrid.classList.add('dashboard-hidden');toolCards.forEach(c=>c.classList.remove('active'));document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.target==='dashboard'));window.scrollTo({top:0,behavior:'smooth'});}
@@ -255,7 +263,17 @@ $('pdfToImages').onclick=async()=>{
  finally{if(doc)try{await doc.destroy()}catch(e){}button.disabled=false;button.textContent='تبدیل همه صفحات به تصویر';}
 };
 $('camera').onchange=()=>{const f=$('camera').files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$('scanInput').files=dt.files;$('scanInput').dispatchEvent(new Event('change'));status('camstatus','عکس دریافت شد؛ پیش‌نمایش و ابزارهای اصلاح در بخش اسکنر باز می‌شوند.');$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});};$('openScanner').onclick=()=>$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});
-let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}};
+let installPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').textContent='نصب برنامه';});
+$('install').onclick=async()=>{
+ if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;installPrompt=null;$('install').textContent='نصب / راهنمای نصب';return;}
+ const ua=navigator.userAgent||'';
+ const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const isAndroid=/Android/i.test(ua);
+ const message=isIOS?'برای نصب در آیفون یا آیپد: دکمه Share (اشتراک‌گذاری) در Safari را بزنید، سپس Add to Home Screen (افزودن به صفحه اصلی) را انتخاب کنید.':'برای نصب: منوی مرورگر را باز کنید و گزینه Install app یا Add to Home screen را انتخاب کنید. در صورت نمایش‌ندادن گزینه، صفحه را با Chrome یا مرورگر به‌روز و از طریق HTTPS باز کنید.';
+ alert(message);
+};
+window.addEventListener('appinstalled',()=>{$('install').textContent='برنامه نصب شد';});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 let scanSource=null,scanOriginal=null;
@@ -351,4 +369,68 @@ $('numberPages').onclick=async()=>{const b=$('numberPages');b.disabled=true;try{
  });
  const bytes=await doc.save();save(new Blob([bytes],{type:'application/pdf'}),'numbered-pages.pdf');status('pdfToolsStatus','شماره صفحات اضافه شد. برای سازگاری، شماره‌ها با ارقام لاتین درج شده‌اند.');
  }catch(e){status('pdfToolsStatus','خطا: '+e.message)}finally{b.disabled=false}};
+
+const overlayFile=$('addTextPdfFile'),overlayPage=$('pdfOverlayPage');
+overlayFile.addEventListener('change',async()=>{
+ overlayPage.innerHTML='<option value="all">تمام صفحات</option>';
+ const file=overlayFile.files&&overlayFile.files[0];if(!file)return;
+ try{const doc=await PDFLib.PDFDocument.load(await file.arrayBuffer());for(let i=1;i<=doc.getPageCount();i++){const op=document.createElement('option');op.value=String(i-1);op.textContent='صفحه '+i;overlayPage.append(op);}status('pdfTextStatus','فایل آماده است؛ '+doc.getPageCount()+' صفحه شناسایی شد.');}
+ catch(e){status('pdfTextStatus','خواندن PDF ناموفق بود: '+e.message);}
+});
+function wrapOverlayText(ctx,text,maxWidth){
+ const lines=[];
+ for(const paragraph of text.replace(/\r/g,'').split('\n')){
+  if(!paragraph){lines.push('');continue;}
+  let line='';
+  for(const word of paragraph.split(/\s+/)){
+   const candidate=line?line+' '+word:word;
+   if(line&&ctx.measureText(candidate).width>maxWidth){lines.push(line);line=word;}
+   else line=candidate;
+  }
+  lines.push(line);
+ }
+ return lines;
+}
+$('applyPdfText').onclick=async()=>{
+ const button=$('applyPdfText');button.disabled=true;button.textContent='در حال درج متن…';
+ try{
+  if(!window.PDFLib)throw Error('کتابخانه PDF بارگذاری نشده است.');
+  const file=overlayFile.files&&overlayFile.files[0],textValue=$('pdfOverlayText').value.trim();
+  if(!file)throw Error('ابتدا فایل PDF را انتخاب کنید.');
+  if(!textValue)throw Error('متن موردنظر را وارد کنید.');
+  const fontSize=Math.max(10,Math.min(48,Number($('pdfOverlaySize').value)||18));
+  await document.fonts.ready;
+  const doc=await PDFLib.PDFDocument.load(await file.arrayBuffer());
+  const pages=doc.getPages(),chosen=overlayPage.value==='all'?pages.map((_,i)=>i):[Number(overlayPage.value)];
+  if(chosen.some(i=>!Number.isInteger(i)||i<0||i>=pages.length))throw Error('صفحه انتخاب‌شده معتبر نیست.');
+  const position=$('pdfOverlayPosition').value,color=$('pdfOverlayColor').value;
+  for(let n=0;n<chosen.length;n++){
+   const page=pages[chosen[n]],{width,height}=page.getSize(),scale=4,margin=24;
+   const maxWidth=Math.max(100,width*.84*scale),pad=10*scale,lineHeight=fontSize*1.5*scale;
+   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+   ctx.font=`600 ${fontSize*scale}px Vazirmatn, Tahoma, sans-serif`;
+   const lines=wrapOverlayText(ctx,textValue,maxWidth-2*pad);
+   canvas.width=Math.ceil(maxWidth);canvas.height=Math.ceil(lines.length*lineHeight+2*pad);
+   ctx.font=`600 ${fontSize*scale}px Vazirmatn, Tahoma, sans-serif`;
+   ctx.fillStyle=color;ctx.direction='rtl';
+   const align=position.endsWith('right')?'right':position.endsWith('center')||position==='center'?'center':'left';
+   ctx.textAlign=align;ctx.textBaseline='top';
+   const tx=align==='right'?canvas.width-pad:align==='center'?canvas.width/2:pad;
+   lines.forEach((line,i)=>ctx.fillText(line,tx,pad+i*lineHeight));
+   const png=await doc.embedPng(canvas.toDataURL('image/png'));
+   const w=canvas.width/scale*.75,h=canvas.height/scale*.75;
+   let x=margin,y=margin;
+   if(position.endsWith('right'))x=width-w-margin;
+   if(position.endsWith('center')||position==='center')x=(width-w)/2;
+   if(position==='top-center'||position==='top-right')y=height-h-margin;
+   if(position==='center')y=(height-h)/2;
+   page.drawImage(png,{x,y,width:w,height:h});
+   status('pdfTextStatus','در حال پردازش صفحه '+(n+1)+' از '+chosen.length+'…');
+  }
+  const bytes=await doc.save(),base=file.name.replace(/\.pdf$/i,'')||'document';
+  save(new Blob([bytes],{type:'application/pdf'}),base+'-with-text.pdf');
+  status('pdfTextStatus','متن روی '+chosen.length+' صفحه درج شد و فایل خروجی آماده دریافت است.');
+ }catch(e){status('pdfTextStatus','خطا: '+(e.message||'درج متن انجام نشد.'));}
+ finally{button.disabled=false;button.textContent='درج متن و دریافت PDF';}
+};
 </script></body></html>
