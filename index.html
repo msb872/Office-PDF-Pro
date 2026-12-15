@@ -38,6 +38,8 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 <div class="layout"><div class="content"><main>
@@ -58,17 +60,13 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="status" id="pdfToolsStatus"></div>
 </section>
 <section class="card"><h2>۵. ساخت سند قابل باز شدن در Word</h2><textarea id="wordtext" placeholder="متن فارسی خود را وارد کنید…"></textarea><div class="row"><button class="btn" id="word">دریافت فایل Word</button><button class="btn secondary" id="copy">کپی متن</button></div><p class="muted">این خروجی سند HTML سازگار با Word است، نه ویرایشگر کامل DOCX.</p><div class="status" id="wordstatus"></div></section>
-<section class="card"><h2>۶. ابزارهای تکمیلی Office</h2>
-<p class="muted">ابزارهای سبک و آفلاین برای آماده‌سازی فایل‌های متنی و جدولی سازگار با Microsoft Office. برای خروجی صفحه‌گسترده، داده‌ها را از Excel یا هر جدول دیگری کپی کنید؛ ستون‌ها را با Tab و ردیف‌ها را با Enter جدا کنید.</p>
-<h2>ساخت فایل جدولی قابل باز شدن در Excel</h2>
-<label for="officeTable" class="muted">داده‌های جدولی (هر ردیف در یک خط و هر ستون با Tab جدا شود)</label>
-<textarea id="officeTable" placeholder="نام کالا&#9;تعداد&#9;قیمت&#10;محصول نمونه&#9;2&#9;150000"></textarea>
-<div class="row"><button class="btn" id="officeCsv">دریافت فایل سازگار با Excel (CSV)</button><button class="btn secondary" id="officeClear">پاک‌کردن جدول</button></div>
-<div class="divider"></div>
-<h2>راهنمای تبدیل فایل‌های Office</h2>
-<p class="muted">فایل‌های DOCX، XLSX و PPTX برای حفظ دقیق قالب‌بندی به موتور تبدیل تخصصی نیاز دارند. این نسخه کاملاً سمت مرورگر و بدون سرور پردازش می‌شود؛ بنابراین تبدیل مستقیم و دقیق این فرمت‌ها به PDF هنوز فعال نیست. فایل‌های CSV را می‌توانید مستقیماً در Excel باز کنید.</p>
-<div class="status" id="officeStatus"></div>
-</section>
+<section class="card"><h2>۶. ادغام فایل‌های Word و تبدیل به PDF</h2>
+<p class="muted">چند فایل Word با فرمت DOCX را انتخاب کنید تا محتوای آن‌ها به ترتیب انتخاب در یک سند واحد ادغام و سپس به PDF تبدیل شود. فایل‌های DOC قدیمی پشتیبانی نمی‌شوند.</p>
+<input class="file" id="wordMergeFiles" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
+<div class="row"><button class="btn" id="mergeWordPdf">ادغام فایل‌ها و دریافت PDF</button><button class="btn secondary" id="clearWordMerge">پاک‌کردن انتخاب</button></div>
+<p class="muted">تبدیل در مرورگر انجام می‌شود. ممکن است برخی فونت‌ها، چیدمان‌های پیچیده، سربرگ‌ها یا پاورقی‌های Word دقیقاً مشابه نسخه اصلی نمایش داده نشوند. برای بارگذاری کتابخانه‌ها اتصال اینترنت لازم است.</p>
+<div id="wordMergePreview" style="display:none;background:#fff;border:1px solid #dce5f3;border-radius:10px;padding:18px;margin-top:12px;direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;line-height:1.9;overflow-wrap:anywhere"></div>
+<div class="status" id="wordMergeStatus"></div></section>
 <section class="card"><h2>۶. عکاسی از سند با دوربین</h2><input class="file" id="camera" type="file" accept="image/*" capture="environment"><p class="muted">پس از گرفتن عکس، تصویر به اسکنر هوشمند منتقل می‌شود. در آنجا می‌توانید گوشه‌ها را اصلاح، کادر را صاف، فیلتر رنگی اعمال و PDF بسازید.</p><div class="row"><button class="btn secondary" id="openScanner" type="button">رفتن به ابزار اصلاح و ذخیره</button></div><div class="status" id="camstatus">برای شروع، عکس سند را بگیرید.</div></section>
 
 <section class="card full"><h2>۷. اسکنر هوشمند مدارک</h2><p class="muted">عکس مدرک را با دوربین بگیرید یا از گالری انتخاب کنید. تشخیص چهار گوشه و اصلاح پرسپکتیو، فیلتر تصویر و خروجی PDF فراهم است.</p><input class="file" id="scanInput" type="file" accept="image/*" capture="environment"><div class="row"><button class="btn" id="autoScan">تشخیص گوشه‌ها و Crop هوشمند</button><button class="btn secondary" id="scanReset">تصویر اصلی</button><select id="scanFilter"><option value="color">رنگی</option><option value="gray">خاکستری</option><option value="bw">سیاه‌وسفید</option></select><button class="btn secondary" id="scanApply">اعمال فیلتر</button></div><canvas id="scanCanvas" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#eef2f8;border-radius:12px"></canvas><div class="row"><button class="btn" id="scanPdf">دریافت PDF اسکن</button></div><div class="status" id="scanStatus">تصویر مدرک را انتخاب کنید.</div></section>
@@ -77,7 +75,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <aside class="sidebar"><button class="btn secondary" id="install" hidden>نصب برنامه</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="0">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▧　PDF به تصویر</button><button data-target="3">▤　ابزارهای تکمیلی PDF</button>
-<button data-target="4">♧　ساخت فایل Word</button><button data-target="5">▧　ابزارهای تکمیلی Office</button><button data-target="6">▣　اسکن با دوربین</button>
+<button data-target="4">♧　ساخت فایل Word</button><button data-target="5">▤　ادغام Word و PDF</button><button data-target="6">▣　اسکن با دوربین</button>
 <button data-target="7">▢　اسکنر هوشمند</button><button data-target="8">ⓘ　درباره برنامه</button></aside></div>
 <script>
 document.querySelectorAll('.grid>.card').forEach((el,i)=>{if(i===0)el.classList.add('active')});
@@ -187,7 +185,27 @@ $('pdfToImages').onclick=async()=>{
  finally{if(doc)try{await doc.destroy()}catch(e){}button.disabled=false;button.textContent='تبدیل همه صفحات به تصویر';}
 };
 $('word').onclick=()=>{const safe=$('wordtext').value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const html='<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma;direction:rtl;white-space:pre-wrap">'+safe+'</body></html>';save(new Blob([html],{type:'application/msword'}),'document.doc');status('wordstatus','سند Word-compatible دریافت شد.')};
-$('officeCsv').onclick=()=>{try{const raw=$('officeTable').value.trim();if(!raw)throw Error('ابتدا داده‌های جدول را وارد یا در این قسمت جای‌گذاری کنید.');const csv=raw.split(/\r?\n/).map(line=>line.split('\t').map(cell=>'"'+cell.replace(/"/g,'""')+'"').join(',')).join('\r\n');save(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),'office-table.csv');status('officeStatus','فایل CSV با کدگذاری UTF-8 آماده شد و در Excel قابل باز کردن است.');}catch(e){status('officeStatus','خطا: '+e.message)}};$('officeClear').onclick=()=>{$('officeTable').value='';status('officeStatus','جدول پاک شد.')};
+
+$('mergeWordPdf').onclick=async()=>{const btn=$('mergeWordPdf');btn.disabled=true;try{
+ const files=[...$('wordMergeFiles').files];if(!files.length)throw Error('یک یا چند فایل DOCX انتخاب کنید.');
+ if(!window.mammoth)throw Error('کتابخانه خواندن Word بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
+ if(typeof window.html2pdf!=='function')throw Error('کتابخانه ساخت PDF بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
+ const preview=$('wordMergePreview');preview.innerHTML='';preview.style.display='block';
+ for(let i=0;i<files.length;i++){
+  const f=files[i];if(!/\.docx$/i.test(f.name))throw Error('فرمت '+f.name+' پشتیبانی نمی‌شود؛ فقط DOCX قابل استفاده است.');
+  status('wordMergeStatus','در حال خواندن فایل '+(i+1)+' از '+files.length+': '+f.name);
+  const buffer=await f.arrayBuffer(),result=await mammoth.convertToHtml({arrayBuffer:buffer});
+  const section=document.createElement('section');section.className='word-merged-section';section.innerHTML=result.value;
+  if(i>0){const pageBreak=document.createElement('div');pageBreak.style.cssText='page-break-before:always;break-before:page;height:1px';preview.append(pageBreak)}
+  const heading=document.createElement('h2');heading.textContent=f.name;heading.style.cssText='font-size:14px;color:#2455a0;border-bottom:1px solid #dce5f3;padding-bottom:8px;margin:0 0 14px';
+  preview.append(heading,section);
+ }
+ status('wordMergeStatus','محتوای '+files.length+' فایل آماده شد؛ در حال ساخت PDF…');
+ const opt={margin:[12,12,14,12],filename:'merged-word-documents.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}};
+ await html2pdf().set(opt).from(preview).save();
+ status('wordMergeStatus','ادغام و تبدیل انجام شد. فایل PDF دریافت شد. پیش‌نمایش نیز در همین صفحه باقی ماند.');
+ }catch(e){status('wordMergeStatus','خطا: '+(e.message||'تبدیل انجام نشد.'))}finally{btn.disabled=false}};
+$('clearWordMerge').onclick=()=>{$('wordMergeFiles').value='';$('wordMergePreview').innerHTML='';$('wordMergePreview').style.display='none';status('wordMergeStatus','فایل‌های انتخاب‌شده پاک شدند.')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('wordtext').value);status('wordstatus','متن کپی شد.')}catch(e){status('wordstatus','کپی در این مرورگر مجاز نیست.')}};
 $('camera').onchange=()=>{const f=$('camera').files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$('scanInput').files=dt.files;$('scanInput').dispatchEvent(new Event('change'));status('camstatus','عکس دریافت شد؛ پیش‌نمایش و ابزارهای اصلاح در بخش اسکنر باز می‌شوند.');$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});};$('openScanner').onclick=()=>$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}};
