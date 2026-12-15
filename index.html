@@ -31,7 +31,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 .grid>.card{display:none;min-height:330px;padding:24px;border-radius:18px}
 .grid>.card.active{display:block}
 .card h2{font-size:18px;margin-bottom:18px}
-.file{padding:16px;text-align:center;background:#f5f8ff;border-color:#9bb4e6}.img-preview{border:1px solid #e1e8f3;border-radius:12px;padding:10px;background:#fbfcff;min-width:0}.img-preview img{width:100%;height:130px;object-fit:contain;display:block;background:#f0f3f8;border-radius:8px}.img-preview .img-name{font-size:11px;color:#52627d;overflow-wrap:anywhere;margin:7px 0}.img-preview input[type=range]{width:100%;accent-color:#2455a0;min-height:28px}.img-preview .img-quality-label{font-size:11px;color:#2455a0;display:flex;justify-content:space-between}
+.file{padding:16px;text-align:center;background:#f5f8ff;border-color:#9bb4e6}.img-preview{cursor:grab;border:1px solid #e1e8f3;border-radius:12px;padding:10px;background:#fbfcff;min-width:0}.img-preview.dragging{opacity:.45;border:2px dashed #2455a0}.img-preview img{width:100%;height:130px;object-fit:contain;display:block;background:#f0f3f8;border-radius:8px}.img-preview .img-name{font-size:11px;color:#52627d;overflow-wrap:anywhere;margin:7px 0}.img-preview input[type=range]{width:100%;accent-color:#2455a0;min-height:28px}.img-preview .img-quality-label{font-size:11px;color:#2455a0;display:flex;justify-content:space-between}
 @media(max-width:760px){.layout{grid-template-columns:1fr;gap:12px;margin:8px auto}.sidebar{position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}.sidebar .nav-title{display:none}.sidebar button{width:auto;min-width:max-content;white-space:nowrap}.hero{padding:20px;min-height:130px}.hero:after{width:54px;height:54px;font-size:27px}.grid>.card{padding:17px;min-height:280px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -98,27 +98,16 @@ $('up').onclick=()=>move(-1);$('down').onclick=()=>move(1);
 $('rotate').onclick=async()=>{if(!pdfDoc)return status('pdfstatus','ابتدا PDF بارگذاری کنید.');const p=pdfDoc.getPages()[selected];p.setRotation(PDFLib.degrees((p.getRotation().angle+90)%360));currentPdfBytes=await pdfDoc.save();refresh();status('pdfstatus','چرخش صفحه اعمال شد.')};
 $('export').onclick=async()=>{try{if(!pdfDoc)throw Error('ابتدا PDF بارگذاری کنید.');save(new Blob([await pdfDoc.save()],{type:'application/pdf'}),'edited.pdf');status('pdfstatus','فایل خروجی ساخته شد.')}catch(e){status('pdfstatus',e.message)}};
 $('merge').onclick=async()=>{try{pdfLib();const fs=[...$('pdfs').files];if(fs.length<2)throw Error('برای ادغام حداقل دو PDF انتخاب کنید.');const out=await PDFLib.PDFDocument.create();for(const f of fs){const d=await PDFLib.PDFDocument.load(await f.arrayBuffer());(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p))}save(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');status('pdfstatus','ادغام انجام شد.')}catch(e){status('pdfstatus',e.message)}};
-const imageQualities=new Map();
-$('imgs').addEventListener('change',()=>{
- const host=$('imgPreviewList');host.innerHTML='';imageQualities.clear();
- [...$('imgs').files].forEach((file,index)=>{
-  const card=document.createElement('div');card.className='img-preview';
-  const img=document.createElement('img'),url=URL.createObjectURL(file);img.src=url;img.alt=file.name;img.onload=()=>URL.revokeObjectURL(url);
-  const name=document.createElement('div');name.className='img-name';name.textContent=file.name;
-  const label=document.createElement('div');label.className='img-quality-label';
-  const caption=document.createElement('span');caption.textContent='فشرده‌سازی این تصویر';
-  const value=document.createElement('strong');value.textContent='۸۰٪';label.append(caption,value);
-  const slider=document.createElement('input');slider.type='range';slider.min='40';slider.max='100';slider.step='5';slider.value='80';slider.setAttribute('aria-label','کیفیت فشرده‌سازی '+file.name);
-  imageQualities.set(index,.8);
-  slider.addEventListener('input',()=>{const q=Number(slider.value)/100;imageQualities.set(index,q);value.textContent=slider.value+'٪'});
-  card.append(img,name,label,slider);host.append(card);
- });
- status('imgstatus',$('imgs').files.length+' تصویر انتخاب شد. کیفیت هر تصویر را جداگانه با نوار زیر آن تنظیم کنید.');
-});
+const imageQualities=new Map();let imageOrder=[];
+const fmtImgSize=n=>n<1024?n+' بایت':n<1048576?(n/1024).toFixed(1)+' کیلوبایت':(n/1048576).toFixed(2)+' مگابایت';
+async function updateImgEstimate(file,card){const out=card.querySelector('.img-size-after');out.textContent='حجم پس از فشرده‌سازی: در حال محاسبه…';try{const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const x=new Image();x.onload=()=>ok(x);x.onerror=no;x.src=url});const max=Number($('imgMaxWidth').value),scale=max?Math.min(1,max/im.naturalWidth):1,c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));c.getContext('2d',{alpha:false}).drawImage(im,0,0,c.width,c.height);const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',Number(card.dataset.quality)));out.textContent='حجم پس از فشرده‌سازی: '+(blob?fmtImgSize(blob.size):'نامشخص');c.width=0;c.height=0}finally{URL.revokeObjectURL(url)}}catch{out.textContent='حجم پس از فشرده‌سازی: نامشخص'}}
+function refreshImgOrder(){const cards=[...$('imgPreviewList').children];imageOrder=cards.map(c=>c._file);imageQualities.clear();cards.forEach((card,i)=>{card.dataset.index=i;imageQualities.set(i,Number(card.dataset.quality));card.querySelector('.img-name').textContent=(i+1)+'. '+card._file.name})}
+$('imgs').addEventListener('change',()=>{const host=$('imgPreviewList');host.innerHTML='';imageQualities.clear();imageOrder=[...$('imgs').files];imageOrder.forEach((file,index)=>{const card=document.createElement('div');card.className='img-preview';card.draggable=true;card.dataset.index=index;card.dataset.quality='.8';card._file=file;const img=document.createElement('img'),url=URL.createObjectURL(file);img.src=url;img.alt=file.name;img.onload=()=>URL.revokeObjectURL(url);const name=document.createElement('div');name.className='img-name';name.textContent=(index+1)+'. '+file.name;const sizes=document.createElement('div');sizes.style.cssText='font-size:11px;line-height:1.8;color:#52627d';const before=document.createElement('div');before.textContent='حجم اصلی: '+fmtImgSize(file.size);const after=document.createElement('div');after.className='img-size-after';sizes.append(before,after);const label=document.createElement('div');label.className='img-quality-label';const caption=document.createElement('span');caption.textContent='کیفیت فشرده‌سازی';const value=document.createElement('strong');value.textContent='۸۰٪';label.append(caption,value);const slider=document.createElement('input');slider.type='range';slider.min='40';slider.max='100';slider.step='5';slider.value='80';slider.setAttribute('aria-label','کیفیت فشرده‌سازی '+file.name);imageQualities.set(index,.8);slider.addEventListener('input',()=>{card.dataset.quality=String(Number(slider.value)/100);value.textContent=slider.value+'٪';imageQualities.set(Number(card.dataset.index),Number(card.dataset.quality));updateImgEstimate(file,card)});card.append(img,name,sizes,label,slider);card.addEventListener('dragstart',e=>{card.classList.add('dragging');e.dataTransfer.setData('text/plain','');window._dragImgCard=card});card.addEventListener('dragend',()=>{card.classList.remove('dragging');refreshImgOrder()});card.addEventListener('dragover',e=>{e.preventDefault();const dragging=window._dragImgCard;if(!dragging||dragging===card)return;const r=card.getBoundingClientRect();card.parentNode.insertBefore(dragging,e.clientY>r.top+r.height/2?card.nextSibling:card)});host.append(card);updateImgEstimate(file,card)});status('imgstatus',imageOrder.length+' تصویر انتخاب شد. برای تغییر ترتیب، کارت‌ها را بکشید و جابه‌جا کنید.')});
+$('imgMaxWidth').addEventListener('change',()=>[...$('imgPreviewList').children].forEach(card=>updateImgEstimate(card._file,card)));
 $('imgpdf').onclick=async()=>{
  const btn=$('imgpdf');btn.disabled=true;let out=null;
  try{
-  pdfLib();const fs=[...$('imgs').files];if(!fs.length)throw Error('تصویر انتخاب کنید.');
+  pdfLib();const fs=[...imageOrder];if(!fs.length)throw Error('تصویر انتخاب کنید.');
   out=await PDFLib.PDFDocument.create();const quality=Number($('imgQuality').value),maxW=Number($('imgMaxWidth').value);
   for(let i=0;i<fs.length;i++){
    status('imgstatus','در حال بهینه‌سازی تصویر '+(i+1)+' از '+fs.length+' با کیفیت '+Math.round((imageQualities.has(i)?imageQualities.get(i):quality)*100)+'٪…');
