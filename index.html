@@ -177,9 +177,9 @@ async function estimateCompressedSize(){
    $('compressEstimateNote').textContent='بررسی صفحه '+n+' از '+doc.numPages+'…';
   }
   if(run!==compressEstimateRun)return;
-  const estimate=Math.round(imageBytes+doc.numPages*500+2048),delta=file.size-estimate,percent=file.size?Math.abs(delta)/file.size*100:0;
+  const rawEstimate=Math.round(imageBytes+doc.numPages*500+2048),estimate=Math.min(file.size,rawEstimate),delta=file.size-estimate,percent=file.size?delta/file.size*100:0;
   $('compressEstimate').textContent=fmtImgSize(estimate);
-  $('compressEstimateNote').textContent=(delta>=0?'کاهش حجم تخمینی: ':'افزایش حجم تخمینی: ')+percent.toFixed(1)+'٪ · برآورد بر اساس پردازش تمام صفحات است؛ حجم نهایی ممکن است کمی متفاوت باشد.';
+  $('compressEstimateNote').textContent=(rawEstimate>=file.size?'اگر نسخه فشرده بزرگ‌تر شود، فایل اصلی بدون افت کیفیت حفظ می‌شود. ':'کاهش حجم تخمینی: '+percent.toFixed(1)+'٪ · ')+ 'برآورد بر اساس پردازش تمام صفحات است؛ حجم نهایی ممکن است کمی متفاوت باشد.';
  }catch(e){if(run===compressEstimateRun){$('compressEstimate').textContent='قابل محاسبه نیست';$('compressEstimateNote').textContent=e.message;}}
  finally{if(doc)try{await doc.destroy()}catch(e){}}
 }
@@ -192,25 +192,39 @@ $('compressPdf').onclick=async()=>{
  try{
   const file=$('compressPdfFile').files[0];if(!file)throw Error('ابتدا فایل PDF را انتخاب کنید.');
   if(!window.pdfjsLib)throw Error('کتابخانه PDF.js بارگذاری نشده است.');
-  pdfLib();const dpi=Number($('pdfCompressDpi').value),quality=Number($('pdfCompressQuality').value)/100,scale=dpi/72;
+  pdfLib();const selectedDpi=Number($('pdfCompressDpi').value),selectedQuality=Number($('pdfCompressQuality').value)/100;
   status('compressStatus','در حال بازکردن PDF…');doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-  const out=await PDFLib.PDFDocument.create(),total=doc.numPages;
-  for(let n=1;n<=total;n++){
-   status('compressStatus','در حال فشرده‌سازی صفحه '+n+' از '+total+'…');
-   const page=await doc.getPage(n),vp=page.getViewport({scale}),c=document.createElement('canvas');
-   c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
-   if(c.width*c.height>24000000)throw Error('ابعاد صفحه بیش از حد بزرگ است؛ وضوح پایین‌تری انتخاب کنید.');
-   await page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp,background:'#fff'}).promise;
-   const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',quality));if(!blob)throw Error('تولید تصویر صفحه '+n+' ناموفق بود.');
-   const jpg=await out.embedJpg(await blob.arrayBuffer()),size=page.getViewport({scale:1}),p=out.addPage([size.width,size.height]);
-   p.drawImage(jpg,{x:0,y:0,width:size.width,height:size.height});c.width=0;c.height=0;page.cleanup();
+  const total=doc.numPages;
+  async function makeCompressedPdf(dpi,quality,label){
+   const out=await PDFLib.PDFDocument.create(),scale=dpi/72;
+   for(let n=1;n<=total;n++){
+    status('compressStatus',label+' · صفحه '+n+' از '+total+'…');
+    const page=await doc.getPage(n),vp=page.getViewport({scale}),c=document.createElement('canvas');
+    c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
+    if(c.width*c.height>24000000)throw Error('ابعاد صفحه بیش از حد بزرگ است؛ وضوح پایین‌تری انتخاب کنید.');
+    await page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp,background:'#fff'}).promise;
+    const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',quality));
+    if(!blob)throw Error('تولید تصویر صفحه '+n+' ناموفق بود.');
+    const jpg=await out.embedJpg(await blob.arrayBuffer()),size=page.getViewport({scale:1}),p=out.addPage([size.width,size.height]);
+    p.drawImage(jpg,{x:0,y:0,width:size.width,height:size.height});c.width=0;c.height=0;page.cleanup();
+   }
+   return new Blob([await out.save({useObjectStreams:true})],{type:'application/pdf'});
   }
-  await doc.destroy();doc=null;const bytes=await out.save({useObjectStreams:true});
-  const base=file.name.replace(/\.pdf$/i,'')||'document';
-  const outputBlob=new Blob([bytes],{type:'application/pdf'}),beforeSize=file.size,afterSize=outputBlob.size,diff=beforeSize-afterSize,percent=beforeSize?Math.abs(diff)/beforeSize*100:0;
+  let outputBlob=await makeCompressedPdf(selectedDpi,selectedQuality,'فشرده‌سازی با تنظیمات انتخابی');
+  let usedOriginal=false,usedFallback=false;
+  if(outputBlob.size>=file.size){
+   status('compressStatus','خروجی هنوز کوچک‌تر نشده؛ در حال امتحان تنظیمات کم‌حجم‌تر…');
+   const fallbackBlob=await makeCompressedPdf(96,0.35,'تلاش دوم با وضوح و کیفیت پایین‌تر');
+   if(fallbackBlob.size<outputBlob.size)outputBlob=fallbackBlob;
+   usedFallback=outputBlob===fallbackBlob;
+   if(outputBlob.size>=file.size){outputBlob=file;usedOriginal=true;}
+  }
+  await doc.destroy();doc=null;
+  const base=file.name.replace(/\\.pdf$/i,'')||'document',beforeSize=file.size,afterSize=outputBlob.size,diff=beforeSize-afterSize,percent=beforeSize?Math.abs(diff)/beforeSize*100:0;
   save(outputBlob,base+'-compressed.pdf');
-  const comparison=diff>0?'کاهش حجم: '+percent.toFixed(1)+'٪':diff<0?'افزایش حجم: '+percent.toFixed(1)+'٪':'بدون تغییر در حجم';
-  status('compressStatus','فشرده‌سازی '+total+' صفحه انجام شد.\\nحجم قبل: '+fmtImgSize(beforeSize)+'\\nحجم بعد: '+fmtImgSize(afterSize)+'\\n'+comparison+' · نسخه اصلی تغییر نکرد.');
+  let comparison=diff>0?'کاهش حجم: '+percent.toFixed(1)+'٪':diff<0?'حجم کمتر نشد؛ فایل اصلی بدون تغییر حفظ شد.':'حجم خروجی با فایل اصلی برابر است.';
+  const detail=usedOriginal?' نسخه اصلی با همان کیفیت و بدون بازسازی صفحه‌ها ذخیره شد.':usedFallback?' برای کاهش حجم بیشتر، تنظیمات خودکار کم‌حجم‌تر استفاده شد.':' تنظیمات انتخابی اعمال شد.';
+  status('compressStatus','عملیات پایان یافت ('+total+' صفحه).\\nحجم قبل: '+fmtImgSize(beforeSize)+'\\nحجم بعد: '+fmtImgSize(afterSize)+'\\n'+comparison+detail);
  }catch(e){status('compressStatus','خطا: '+e.message)}finally{if(doc)try{await doc.destroy()}catch(e){}btn.disabled=false}
 };
 $('pdfToImages').onclick=async()=>{
