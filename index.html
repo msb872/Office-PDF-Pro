@@ -66,12 +66,12 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ویرایش مستقیم متن داخل PDF و ویرایش کامل DOCX/XLSX/PPTX هنوز پیاده‌سازی نشده‌اند.</p></section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
 <aside class="sidebar"><button class="btn secondary" id="install" hidden>نصب برنامه</button><div class="nav-title">منوی اصلی</div>
-<button class="active" data-target="0">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
+<button class="active" data-target="all">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
 <button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">ⓘ　درباره برنامه</button></aside></div>
 <script>
 document.querySelectorAll('.grid>.card').forEach((el,i)=>{if(i===0)el.classList.add('active')});
-document.querySelectorAll('.sidebar button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=[...document.querySelectorAll('.grid>.card')];cards.forEach(c=>c.classList.remove('active'));const n=Number(btn.dataset.target);if(cards[n])cards[n].classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
+document.querySelectorAll('.sidebar button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=[...document.querySelectorAll('.grid>.card')];cards.forEach(c=>c.classList.remove('active'));if(btn.dataset.target==='all'){cards.forEach(c=>c.classList.add('active'));}else{const n=Number(btn.dataset.target);if(cards[n])cards[n].classList.add('active');}window.scrollTo({top:0,behavior:'smooth'})}));
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=id=>document.getElementById(id);let pdfDoc=null,selected=0,dragFrom=-1,currentPdfBytes=null;
 function status(id,msg){$(id).textContent=msg}
