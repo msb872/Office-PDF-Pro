@@ -38,17 +38,17 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 <div class="layout"><div class="content"><main>
 <section class="hero"><div><small style="color:#dce8ff;font-size:11px">نسخه وب پیشرفته · PWA</small><h1>ادغام PDF</h1><p>فایل‌های PDF و تصاویر خود را ساده‌تر مدیریت کنید.</p></div></section>
 <div class="grid">
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
-<section class="card"><h2>۲. تبدیل تصویر به PDF</h2><input class="file" id="imgs" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="muted">تصاویر JPG، PNG و WebP را به PDF چندصفحه‌ای تبدیل کنید. پیش از درج، می‌توانید حجم تصاویر را کاهش دهید.</p><div class="row"><label for="imgQuality">کیفیت فشرده‌سازی تصویر</label><select id="imgQuality"><option value="0.92">زیاد، افت کم</option><option value="0.8" selected>متعادل، حجم کمتر</option><option value="0.65">فشرده‌سازی بیشتر</option></select></div><div class="row"><label for="imgMaxWidth">حداکثر عرض تصویر</label><select id="imgMaxWidth"><option value="0">بدون تغییر اندازه</option><option value="2400" selected>۲۴۰۰ پیکسل</option><option value="1600">۱۶۰۰ پیکسل</option><option value="1200">۱۲۰۰ پیکسل</option></select></div><div id="imgPreviewList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0"></div><button class="btn" id="imgpdf">ساخت PDF کم‌حجم از تصاویر</button><div class="status" id="imgstatus"></div><div class="divider"></div><h2>فشرده‌سازی PDF</h2><input class="file" id="compressPdfFile" type="file" accept="application/pdf"><p class="muted">صفحات PDF به تصویر JPEG تبدیل و در یک PDF جدید قرار می‌گیرند. این روش معمولاً حجم را کاهش می‌دهد، اما متن دیگر قابل انتخاب و جست‌وجو نیست و ممکن است جزئیات ریز کاهش یابد. فایل اصلی دست‌نخورده می‌ماند.</p><div class="row"><label for="pdfCompressDpi">وضوح صفحات</label><select id="pdfCompressDpi"><option value="96">۹۶ DPI، حجم بسیار کمتر</option><option value="120" selected>۱۲۰ DPI، متعادل</option><option value="160">۱۶۰ DPI، کیفیت بهتر</option><option value="200">۲۰۰ DPI، جزئیات بیشتر</option></select></div><div class="row"><label for="pdfCompressQuality">کیفیت JPEG</label><select id="pdfCompressQuality"><option value="0.55">۵۵٪، حجم کم</option><option value="0.7" selected>۷۰٪، متعادل</option><option value="0.82">۸۲٪، کیفیت بیشتر</option></select></div><button class="btn" id="compressPdf">فشرده‌سازی و دریافت PDF</button><div class="status" id="compressStatus"></div></section>
-<section class="card"><h2>۳. تبدیل PDF به تصویر</h2><input class="file" id="pdfToImageFile" type="file" accept="application/pdf"><p class="muted">هر صفحه با حفظ نسبت و ابعاد فیزیکی صفحه، به تصویر PNG بدون فشرده‌سازیِ اتلافی تبدیل می‌شود. وضوح خروجی را بر حسب DPI انتخاب کنید. توجه: تبدیل صفحه PDF به تصویر ذاتاً رستری‌سازی است؛ وضوح بالاتر جزئیات بیشتری حفظ می‌کند، اما حجم و مصرف حافظه را افزایش می‌دهد.</p><div class="row"><label for="pdfImageDpi" class="muted">وضوح خروجی:</label><select id="pdfImageDpi"><option value="300" selected>۳۰۰ DPI (پیشنهادی)</option><option value="450">۴۵۰ DPI</option><option value="600">۶۰۰ DPI (بسیار بالا)</option></select></div><button class="btn" id="pdfToImages">تبدیل همه صفحات به تصویر</button><div class="status" id="pdfImageStatus"></div></section>
-<section class="card"><h2>۴. ابزارهای تکمیلی PDF</h2>
+<section class="card"><h2>۲. تبدیل تصویر به PDF</h2><input class="file" id="imgs" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="muted">تصاویر JPG، PNG و WebP را به PDF چندصفحه‌ای تبدیل کنید. پیش از درج، می‌توانید حجم تصاویر را کاهش دهید.</p><div class="row"><label for="imgQuality">کیفیت فشرده‌سازی تصویر</label><select id="imgQuality"><option value="0.92">زیاد، افت کم</option><option value="0.8" selected>متعادل، حجم کمتر</option><option value="0.65">فشرده‌سازی بیشتر</option></select></div><div class="row"><label for="imgMaxWidth">حداکثر عرض تصویر</label><select id="imgMaxWidth"><option value="0">بدون تغییر اندازه</option><option value="2400" selected>۲۴۰۰ پیکسل</option><option value="1600">۱۶۰۰ پیکسل</option><option value="1200">۱۲۰۰ پیکسل</option></select></div><div id="imgPreviewList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0"></div><button class="btn" id="imgpdf">ساخت PDF کم‌حجم از تصاویر</button><div class="status" id="imgstatus"></div></section>
+<section class="card"><h2>۳. فشرده‌سازی PDF</h2>
+<input class="file" id="compressPdfFile" type="file" accept="application/pdf"><p class="muted">صفحات PDF به تصویر JPEG تبدیل و در یک PDF جدید قرار می‌گیرند. این روش معمولاً حجم را کاهش می‌دهد، اما متن دیگر قابل انتخاب و جست‌وجو نیست و ممکن است جزئیات ریز کاهش یابد. فایل اصلی دست‌نخورده می‌ماند.</p><div class="row"><label for="pdfCompressDpi">وضوح صفحات</label><select id="pdfCompressDpi"><option value="96">۹۶ DPI، حجم بسیار کمتر</option><option value="120" selected>۱۲۰ DPI، متعادل</option><option value="160">۱۶۰ DPI، کیفیت بهتر</option><option value="200">۲۰۰ DPI، جزئیات بیشتر</option></select></div><div class="row"><label for="pdfCompressQuality">کیفیت JPEG</label><select id="pdfCompressQuality"><option value="0.55">۵۵٪، حجم کم</option><option value="0.7" selected>۷۰٪، متعادل</option><option value="0.82">۸۲٪، کیفیت بیشتر</option></select></div><button class="btn" id="compressPdf">فشرده‌سازی و دریافت PDF</button><div class="status" id="compressStatus"></div></section>
+<section class="card"><h2>۴. تبدیل PDF به تصویر</h2><input class="file" id="pdfToImageFile" type="file" accept="application/pdf"><p class="muted">هر صفحه با حفظ نسبت و ابعاد فیزیکی صفحه، به تصویر PNG بدون فشرده‌سازیِ اتلافی تبدیل می‌شود. وضوح خروجی را بر حسب DPI انتخاب کنید. توجه: تبدیل صفحه PDF به تصویر ذاتاً رستری‌سازی است؛ وضوح بالاتر جزئیات بیشتری حفظ می‌کند، اما حجم و مصرف حافظه را افزایش می‌دهد.</p><div class="row"><label for="pdfImageDpi" class="muted">وضوح خروجی:</label><select id="pdfImageDpi"><option value="300" selected>۳۰۰ DPI (پیشنهادی)</option><option value="450">۴۵۰ DPI</option><option value="600">۶۰۰ DPI (بسیار بالا)</option></select></div><button class="btn" id="pdfToImages">تبدیل همه صفحات به تصویر</button><div class="status" id="pdfImageStatus"></div></section>
+<section class="card"><h2>۵. ابزارهای تکمیلی PDF</h2>
 <p class="muted">ابزارهای کاربردی برای جدا کردن صفحات، استخراج بازه دلخواه و شماره‌گذاری صفحات PDF. فایل اصلی شما تغییر نمی‌کند.</p>
 <input class="file" id="pdfToolsFile" type="file" accept="application/pdf">
 <div class="row"><label for="pdfRange">بازه صفحات (مثلاً 1-3,5,8-10)</label><input id="pdfRange" type="text" placeholder="1-3,5" style="flex:1;min-width:150px;padding:10px;border:1px solid #dbe3ef;border-radius:9px"></div>
@@ -59,14 +59,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button class="btn" id="numberPages">افزودن شماره صفحات و دریافت PDF</button>
 <div class="status" id="pdfToolsStatus"></div>
 </section>
-<section class="card"><h2>۵. ادغام فایل‌های Word و تبدیل به PDF</h2>
-<p class="muted">چند فایل Word با فرمت DOCX را انتخاب کنید تا محتوای آن‌ها به ترتیب انتخاب در یک سند واحد ادغام و سپس به PDF تبدیل شود. فایل‌های DOC قدیمی پشتیبانی نمی‌شوند.</p>
-<input class="file" id="wordMergeFiles" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
-<div id="wordMergeFileList" class="muted" style="margin:10px 0;white-space:pre-line">هنوز فایلی اضافه نشده است.</div>
-<div class="row"><button class="btn" id="mergeWordPdf">ادغام فایل‌ها و دریافت PDF</button><button class="btn secondary" id="clearWordMerge">پاک‌کردن انتخاب</button></div>
-<p class="muted">تبدیل در مرورگر انجام می‌شود. ممکن است برخی فونت‌ها، چیدمان‌های پیچیده، سربرگ‌ها یا پاورقی‌های Word دقیقاً مشابه نسخه اصلی نمایش داده نشوند. برای بارگذاری کتابخانه‌ها اتصال اینترنت لازم است.</p>
-<div id="wordMergePreview" style="display:none;background:#fff;border:1px solid #dce5f3;border-radius:10px;padding:18px;margin-top:12px;direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;line-height:1.9;overflow-wrap:anywhere"></div>
-<div class="status" id="wordMergeStatus"></div></section>
+
 <section class="card"><h2>۶. عکاسی از سند با دوربین</h2><input class="file" id="camera" type="file" accept="image/*" capture="environment"><p class="muted">پس از گرفتن عکس، تصویر به اسکنر هوشمند منتقل می‌شود. در آنجا می‌توانید گوشه‌ها را اصلاح، کادر را صاف، فیلتر رنگی اعمال و PDF بسازید.</p><div class="row"><button class="btn secondary" id="openScanner" type="button">رفتن به ابزار اصلاح و ذخیره</button></div><div class="status" id="camstatus">برای شروع، عکس سند را بگیرید.</div></section>
 
 <section class="card full"><h2>۷. اسکنر هوشمند مدارک</h2><p class="muted">عکس مدرک را با دوربین بگیرید یا از گالری انتخاب کنید. تشخیص چهار گوشه و اصلاح پرسپکتیو، فیلتر تصویر و خروجی PDF فراهم است.</p><input class="file" id="scanInput" type="file" accept="image/*" capture="environment"><div class="row"><button class="btn" id="autoScan">تشخیص گوشه‌ها و Crop هوشمند</button><button class="btn secondary" id="scanReset">تصویر اصلی</button><select id="scanFilter"><option value="color">رنگی</option><option value="gray">خاکستری</option><option value="bw">سیاه‌وسفید</option></select><button class="btn secondary" id="scanApply">اعمال فیلتر</button></div><canvas id="scanCanvas" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#eef2f8;border-radius:12px"></canvas><div class="row"><button class="btn" id="scanPdf">دریافت PDF اسکن</button></div><div class="status" id="scanStatus">تصویر مدرک را انتخاب کنید.</div></section>
@@ -74,9 +67,8 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
 <aside class="sidebar"><button class="btn secondary" id="install" hidden>نصب برنامه</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="0">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
-<button data-target="1">▧　تصویر به PDF</button><button data-target="2">▧　PDF به تصویر</button><button data-target="3">▤　ابزارهای تکمیلی PDF</button>
-<button data-target="4">▤　ادغام Word و PDF</button><button data-target="5">▣　اسکن با دوربین</button>
-<button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">ⓘ　درباره برنامه</button></aside></div>
+<button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
+<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">ⓘ　درباره برنامه</button></aside></div>
 <script>
 document.querySelectorAll('.grid>.card').forEach((el,i)=>{if(i===0)el.classList.add('active')});
 document.querySelectorAll('.sidebar button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=[...document.querySelectorAll('.grid>.card')];cards.forEach(c=>c.classList.remove('active'));const n=Number(btn.dataset.target);if(cards[n])cards[n].classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
@@ -184,117 +176,6 @@ $('pdfToImages').onclick=async()=>{
  }catch(e){status('pdfImageStatus','خطا: '+(e.message||'تبدیل انجام نشد.'));}
  finally{if(doc)try{await doc.destroy()}catch(e){}button.disabled=false;button.textContent='تبدیل همه صفحات به تصویر';}
 };
-let wordMergeQueue=[];
-function renderWordMergeQueue(){
- const host=$('wordMergeFileList');
- if(!wordMergeQueue.length){host.textContent='هنوز فایلی اضافه نشده است.';return;}
- host.innerHTML='';
- wordMergeQueue.forEach((f,i)=>{
-  const line=document.createElement('div');line.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #edf1f7';
-  const name=document.createElement('span');name.textContent=(i+1)+'. '+f.name+' ('+(f.size/1024/1024).toFixed(2)+' MB)';
-  const remove=document.createElement('button');remove.type='button';remove.className='btn danger';remove.style.cssText='min-height:30px;padding:3px 9px';remove.textContent='حذف';
-  remove.onclick=()=>{wordMergeQueue.splice(i,1);renderWordMergeQueue();status('wordMergeStatus','فایل از فهرست حذف شد.');};
-  line.append(name,remove);host.append(line);
- });
-}
-$('wordMergeFiles').addEventListener('change',e=>{
- const incoming=[...e.target.files];
- let added=0;
- for(const f of incoming){
-  if(!/\.docx$/i.test(f.name)){status('wordMergeStatus','فایل '+f.name+' نادیده گرفته شد؛ فقط DOCX پشتیبانی می‌شود.');continue;}
-  wordMergeQueue.push(f);added++;
- }
- renderWordMergeQueue();
- if(added)status('wordMergeStatus',added+' فایل اضافه شد؛ مجموع فایل‌ها: '+wordMergeQueue.length+'. برای افزودن فایل‌های بیشتر دوباره انتخاب کنید.');
- e.target.value='';
-});
-$('mergeWordPdf').onclick=async()=>{
- const btn=$('mergeWordPdf');btn.disabled=true;btn.textContent='در حال تبدیل…';
- try{
-  const files=[...wordMergeQueue];if(!files.length)throw Error('یک یا چند فایل DOCX انتخاب کنید.');
-  if(!window.mammoth)throw Error('کتابخانه خواندن Word بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
-  if(typeof window.html2pdf!=='function')throw Error('کتابخانه ساخت PDF بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
-  if(!window.PDFLib)throw Error('کتابخانه ادغام PDF بارگذاری نشده است؛ صفحه را تازه‌سازی کنید.');
-  const preview=$('wordMergePreview');preview.innerHTML='';preview.style.display='block';
-  preview.textContent='تبدیل مرحله‌ای فعال است؛ برای جلوگیری از صفحه سفید، سندهای طولانی بخش‌بندی می‌شوند.';
-  const merged=await PDFLib.PDFDocument.create();
-  let totalChunks=0,doneChunks=0;
-  const MAX_CHARS=4200,MAX_NODES=10;
-  function splitTable(table){
-   const rows=[...table.querySelectorAll(':scope > tbody > tr, :scope > tr')];
-   if(rows.length<=12)return [table.cloneNode(true)];
-   const parts=[];
-   for(let i=0;i<rows.length;i+=12){
-    const t=table.cloneNode(false);
-    const body=document.createElement('tbody');
-    rows.slice(i,i+12).forEach(row=>body.append(row.cloneNode(true)));
-    t.append(body);parts.push(t);
-   }
-   return parts;
-  }
-  function makeChunks(html){
-   const root=document.createElement('div');root.innerHTML=html;
-   const nodes=[];
-   [...root.children].forEach(node=>{
-    if(node.tagName==='TABLE')nodes.push(...splitTable(node));
-    else if((node.textContent||'').length>MAX_CHARS&&node.tagName==='P'){
-     const words=(node.textContent||'').split(/\\s+/);let part='';
-     for(const word of words){
-      if(part.length+word.length+1>MAX_CHARS&&part){const p=document.createElement('p');p.textContent=part;nodes.push(p);part='';}
-      part+=(part?' ':'')+word;
-     }
-     if(part){const p=document.createElement('p');p.textContent=part;nodes.push(p);}
-    }else nodes.push(node.cloneNode(true));
-   });
-   const chunks=[];let current=[],length=0;
-   for(const node of nodes){
-    const n=(node.textContent||'').length;
-    if(current.length&&(length+n>MAX_CHARS||current.length>=MAX_NODES)){chunks.push(current);current=[];length=0;}
-    current.push(node);length+=n;
-   }
-   if(current.length)chunks.push(current);
-   return chunks.length?chunks:[[]];
-  }
-  for(let i=0;i<files.length;i++){
-   const f=files[i];
-   status('wordMergeStatus','در حال خواندن فایل '+(i+1)+' از '+files.length+': '+f.name);
-   const result=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});
-   if(!result.value||!result.value.trim())throw Error('محتوای فایل '+f.name+' خالی یا غیرقابل‌خواندن است.');
-   const chunks=makeChunks(result.value);totalChunks+=chunks.length;
-   for(let j=0;j<chunks.length;j++){
-    doneChunks++;
-    status('wordMergeStatus','در حال تبدیل '+f.name+'، بخش '+(j+1)+' از '+chunks.length+'؛ مجموع پیشرفت '+doneChunks+' از '+totalChunks+' بخش');
-    const page=document.createElement('div');
-    page.style.cssText='width:794px;min-height:100px;padding:38px 42px;background:#fff;color:#111;direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;font-size:13px;line-height:1.85;overflow-wrap:anywhere';
-    if(j===0){
-     const h=document.createElement('h2');h.textContent=f.name;
-     h.style.cssText='font-size:15px;color:#2455a0;border-bottom:1px solid #dce5f3;padding-bottom:8px;margin:0 0 16px';
-     page.append(h);
-    }
-    chunks[j].forEach(node=>page.append(node.cloneNode(true)));
-    page.querySelectorAll('img').forEach(img=>{img.style.maxWidth='100%';img.style.height='auto'});
-    preview.innerHTML='';preview.append(page);
-    document.body.append(page);
-    try{
-     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-     const opt={margin:[10,10,12,10],image:{type:'jpeg',quality:.9},html2canvas:{scale:1.35,useCORS:true,backgroundColor:'#ffffff',logging:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}};
-     const pdfBytes=await html2pdf().set(opt).from(page).outputPdf('arraybuffer');
-     const partPdf=await PDFLib.PDFDocument.load(pdfBytes);
-     const copied=await merged.copyPages(partPdf,partPdf.getPageIndices());
-     copied.forEach(p=>merged.addPage(p));
-     partPdf.destroy&&partPdf.destroy();
-    }finally{page.remove()}
-   }
-  }
-  if(!merged.getPageCount())throw Error('هیچ صفحه‌ای از فایل‌های Word تولید نشد.');
-  status('wordMergeStatus','همه بخش‌ها تبدیل شدند؛ در حال ذخیره PDF نهایی…');
-  const bytes=await merged.save({useObjectStreams:true});
-  save(new Blob([bytes],{type:'application/pdf'}),'merged-word-documents.pdf');
-  status('wordMergeStatus','تبدیل '+files.length+' فایل Word در '+doneChunks+' بخش انجام شد. اگر سندی بسیار پیچیده است، ممکن است بخشی از قالب‌بندی اصلی Word متفاوت باشد.');
- }catch(e){status('wordMergeStatus','خطا: '+(e.message||'تبدیل انجام نشد.'))}
- finally{btn.disabled=false;btn.textContent='ادغام فایل‌ها و دریافت PDF'}
-};
-$('clearWordMerge').onclick=()=>{wordMergeQueue=[];$('wordMergeFiles').value='';$('wordMergePreview').innerHTML='';$('wordMergePreview').style.display='none';renderWordMergeQueue();status('wordMergeStatus','فهرست فایل‌ها پاک شد.')};
 $('camera').onchange=()=>{const f=$('camera').files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$('scanInput').files=dt.files;$('scanInput').dispatchEvent(new Event('change'));status('camstatus','عکس دریافت شد؛ پیش‌نمایش و ابزارهای اصلاح در بخش اسکنر باز می‌شوند.');$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});};$('openScanner').onclick=()=>$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
