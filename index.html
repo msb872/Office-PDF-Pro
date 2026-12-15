@@ -34,16 +34,30 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 .file{padding:16px;text-align:center;background:#f5f8ff;border-color:#9bb4e6}.img-preview{cursor:grab;border:1px solid #e1e8f3;border-radius:12px;padding:10px;background:#fbfcff;min-width:0}.img-preview.dragging{opacity:.45;border:2px dashed #2455a0}.img-preview img{width:100%;height:130px;object-fit:contain;display:block;background:#f0f3f8;border-radius:8px}.img-preview .img-name{font-size:11px;color:#52627d;overflow-wrap:anywhere;margin:7px 0}.img-preview input[type=range]{width:100%;accent-color:#2455a0;min-height:28px}.img-preview .img-quality-label{font-size:11px;color:#2455a0;display:flex;justify-content:space-between}
 @media(max-width:760px){.layout{grid-template-columns:1fr;gap:12px;margin:8px auto}.sidebar{position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}.sidebar .nav-title{display:none}.sidebar button{width:auto;min-width:max-content;white-space:nowrap}.hero{padding:20px;min-height:130px}.hero:after{width:54px;height:54px;font-size:27px}.grid>.card{padding:17px;min-height:280px}}
 
-.dashboard-panel{background:#fff;border:1px solid #e1e8f3;border-radius:18px;padding:22px;margin-bottom:16px}
-.dashboard-panel h2{font-size:19px;margin:0 0 5px}
-.dashboard-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.dashboard-menu button{background:#f7f9fe;border:1px solid #e1e8f3;border-radius:14px;padding:16px;text-align:right;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:115px;color:#243b60}
-.dashboard-menu button:hover{border-color:#8eaddd;background:#edf3ff}
-.dashboard-menu button span{font-size:22px;color:#2455a0}
-.dashboard-menu button strong{font-size:13px}
-.dashboard-menu button small{font-size:11px;color:#748198;line-height:1.7}
+.dashboard-panel{background:#fff;border:1px solid #e1e8f3;border-radius:22px;padding:clamp(16px,2.4vw,28px);margin-bottom:18px;box-shadow:0 12px 32px #18355b0a}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dashboard-panel h2{font-size:20px;margin:0 0 4px;color:#172d50}
+.dashboard-heading .muted{margin:0}
+.dashboard-count{white-space:nowrap;border-radius:999px;background:#edf3ff;color:#2455a0;font-size:11px;font-weight:700;padding:7px 11px}
+.dashboard-search{display:flex;align-items:center;gap:10px;margin:20px 0 18px;padding:0 14px;min-height:50px;border:1px solid #dce5f2;border-radius:13px;background:#f8faff;color:#6b7b96}
+.dashboard-search:focus-within{border-color:#6e94d0;box-shadow:0 0 0 3px #2455a014}
+.dashboard-search>span{font-size:25px;line-height:1}
+.dashboard-search input{font:inherit;font-size:13px;flex:1;min-width:0;border:0;outline:0;background:transparent;color:#17233d}
+.dashboard-search input::placeholder{color:#93a0b4}
+.dashboard-search kbd{font:inherit;font-size:10px;color:#7b8ba4;background:#fff;border:1px solid #e2e8f1;border-radius:6px;padding:4px 7px}
+.dashboard-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:0}
+.dashboard-menu button{position:relative;background:linear-gradient(145deg,#fff,#f8faff);border:1px solid #e3eaf4;border-radius:16px;padding:17px;text-align:right;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:5px;min-height:105px;color:#243b60;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.dashboard-menu button:hover{border-color:#9bb6df;background:#f5f8ff;box-shadow:0 9px 22px #18355b0c;transform:translateY(-2px)}
+.dashboard-menu button:focus-visible{outline:3px solid #8eaddd;outline-offset:2px}
+.dashboard-menu button span{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#edf3ff;color:#2455a0;font-size:23px}
+.dashboard-menu button strong{font-size:12px;line-height:1.7;align-self:end}
+.dashboard-menu button small{font-size:10px;color:#748198;line-height:1.7;align-self:start}
+.dashboard-empty{padding:24px;text-align:center;border:1px dashed #d4dfef;border-radius:13px;color:#748198;font-size:12px}
 .grid.dashboard-hidden{display:none!important}
-@media(max-width:520px){.dashboard-menu{grid-template-columns:1fr}.dashboard-menu button{min-height:90px}}
+.hero .hero-mark{width:76px;height:76px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:20px;background:#ffffff16;font-size:22px;font-weight:800;letter-spacing:1px;order:-1}
+.hero:after{display:none}
+@media(max-width:900px){.dashboard-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dashboard-panel{padding:15px;border-radius:17px}.dashboard-menu{grid-template-columns:1fr;gap:9px}.dashboard-menu button{min-height:82px;padding:13px}.dashboard-search{margin:16px 0 13px}.dashboard-search kbd{display:none}.dashboard-heading .muted{font-size:11px}.hero .hero-mark{width:54px;height:54px;font-size:17px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -52,9 +66,11 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 </head>
 <body>
 <div class="layout"><div class="content"><main>
-<section class="hero"><div><small style="color:#dce8ff;font-size:11px">نسخه وب پیشرفته · PWA</small><h1>ادغام PDF</h1><p>فایل‌های PDF و تصاویر خود را ساده‌تر مدیریت کنید.</p></div></section>
+<section class="hero"><div><small style="color:#dce8ff;font-size:11px">نسخه وب پیشرفته · PWA</small><h1 id="heroTitle">مدیریت هوشمند اسناد</h1><p id="heroDescription">ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.</p></div><div class="hero-mark" aria-hidden="true">PDF</div></section>
 <section id="dashboardPanel" class="dashboard-panel">
-<h2>همه ابزارها</h2><p class="muted">برای ورود به هر ابزار، روی گزینه موردنظر کلیک کنید.</p>
+<div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۹ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۹ ابزار</span></div>
+<label class="dashboard-search"><span aria-hidden="true">⌕</span><input id="dashboardSearch" type="search" placeholder="جست‌وجوی ابزار؛ مثلاً فشرده‌سازی یا اسکن…" autocomplete="off" aria-label="جست‌وجوی ابزارها"><kbd>جست‌وجو</kbd></label>
+<div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
 <div class="dashboard-menu">
 <button data-open-target="0"><span>▣</span><strong>ادغام و مدیریت صفحات PDF</strong><small>ترکیب فایل‌ها، جابه‌جایی و حذف صفحات</small></button>
 <button data-open-target="1"><span>▧</span><strong>تبدیل تصویر به PDF</strong><small>ساخت PDF از تصاویر و کاهش حجم</small></button>
@@ -102,9 +118,18 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">ⓘ　درباره برنامه</button></aside></div>
 <script>
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
-function showDashboard(){dashboardPanel.hidden=false;toolGrid.classList.add('dashboard-hidden');toolCards.forEach(c=>c.classList.remove('active'));document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.target==='dashboard'));window.scrollTo({top:0,behavior:'smooth'});}
-function showTool(n){dashboardPanel.hidden=true;toolGrid.classList.remove('dashboard-hidden');toolCards.forEach(c=>c.classList.remove('active'));if(toolCards[n])toolCards[n].classList.add('active');document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.target===String(n)));window.scrollTo({top:0,behavior:'smooth'});}
+function showDashboard(){dashboardPanel.hidden=false;toolGrid.classList.add('dashboard-hidden');toolCards.forEach(c=>c.classList.remove('active'));document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.target==='dashboard'));$('heroTitle').textContent='مدیریت هوشمند اسناد';$('heroDescription').textContent='ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.';window.scrollTo({top:0,behavior:'smooth'});}
+function showTool(n){dashboardPanel.hidden=true;toolGrid.classList.remove('dashboard-hidden');toolCards.forEach(c=>c.classList.remove('active'));if(toolCards[n]){toolCards[n].classList.add('active');const heading=toolCards[n].querySelector('h2');$('heroTitle').textContent=heading?heading.textContent.replace(/^\\d+\\.\\s*/, ''):'ابزار PDF';$('heroDescription').textContent='برای بازگشت و انتخاب ابزار دیگر، گزینه داشبورد را بزنید.';}document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.target===String(n)));window.scrollTo({top:0,behavior:'smooth'});}
 showDashboard();
+
+const dashboardSearch=$('dashboardSearch'),dashboardButtons=[...document.querySelectorAll('.dashboard-menu button')];
+dashboardSearch.addEventListener('input',()=>{
+ const q=dashboardSearch.value.trim().toLocaleLowerCase();
+ let visible=0;
+ dashboardButtons.forEach(btn=>{const match=btn.textContent.toLocaleLowerCase().includes(q);btn.hidden=!match;if(match)visible++;});
+ $('dashboardEmpty').hidden=visible!==0;
+});
+
 document.querySelectorAll('.sidebar button[data-target]').forEach(btn=>{btn.addEventListener('click',()=>{if(btn.dataset.target==='dashboard'){showDashboard();}else{showTool(Number(btn.dataset.target));}});});
 document.querySelectorAll('.dashboard-menu button[data-open-target]').forEach(btn=>{btn.addEventListener('click',()=>showTool(Number(btn.dataset.openTarget)));});
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
