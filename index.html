@@ -418,7 +418,7 @@ $('applyPdfText').onclick=async()=>{
    const tx=align==='right'?canvas.width-pad:align==='center'?canvas.width/2:pad;
    lines.forEach((line,i)=>ctx.fillText(line,tx,pad+i*lineHeight));
    const png=await doc.embedPng(canvas.toDataURL('image/png'));
-   const w=canvas.width/scale*.75,h=canvas.height/scale*.75;
+   const w=canvas.width/scale,h=canvas.height/scale;
    let x=margin,y=margin;
    if(position.endsWith('right'))x=width-w-margin;
    if(position.endsWith('center')||position==='center')x=(width-w)/2;
