@@ -117,6 +117,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
 <button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">ⓘ　درباره برنامه</button></aside></div>
 <script>
+const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
 function showDashboard(){dashboardPanel.hidden=false;toolGrid.classList.add('dashboard-hidden');toolCards.forEach(c=>c.classList.remove('active'));document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.target==='dashboard'));$('heroTitle').textContent='مدیریت هوشمند اسناد';$('heroDescription').textContent='ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.';window.scrollTo({top:0,behavior:'smooth'});}
 function showTool(n){dashboardPanel.hidden=true;toolGrid.classList.remove('dashboard-hidden');toolCards.forEach(c=>c.classList.remove('active'));if(toolCards[n]){toolCards[n].classList.add('active');const heading=toolCards[n].querySelector('h2');$('heroTitle').textContent=heading?heading.textContent.replace(/^\\d+\\.\\s*/, ''):'ابزار PDF';$('heroDescription').textContent='برای بازگشت و انتخاب ابزار دیگر، گزینه داشبورد را بزنید.';}document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.target===String(n)));window.scrollTo({top:0,behavior:'smooth'});}
@@ -133,7 +134,7 @@ dashboardSearch.addEventListener('input',()=>{
 document.querySelectorAll('.sidebar button[data-target]').forEach(btn=>{btn.addEventListener('click',()=>{if(btn.dataset.target==='dashboard'){showDashboard();}else{showTool(Number(btn.dataset.target));}});});
 document.querySelectorAll('.dashboard-menu button[data-open-target]').forEach(btn=>{btn.addEventListener('click',()=>showTool(Number(btn.dataset.openTarget)));});
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const $=id=>document.getElementById(id);let pdfDoc=null,selected=0,dragFrom=-1,currentPdfBytes=null;
+let pdfDoc=null,selected=0,dragFrom=-1,currentPdfBytes=null;
 function status(id,msg){$(id).textContent=msg}
 function save(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function pdfLib(){if(!window.PDFLib)throw Error('کتابخانه PDF بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.')}
