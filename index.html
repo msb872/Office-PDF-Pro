@@ -63,6 +63,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section class="card"><h2>۶. ادغام فایل‌های Word و تبدیل به PDF</h2>
 <p class="muted">چند فایل Word با فرمت DOCX را انتخاب کنید تا محتوای آن‌ها به ترتیب انتخاب در یک سند واحد ادغام و سپس به PDF تبدیل شود. فایل‌های DOC قدیمی پشتیبانی نمی‌شوند.</p>
 <input class="file" id="wordMergeFiles" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
+<div id="wordMergeFileList" class="muted" style="margin:10px 0;white-space:pre-line">هنوز فایلی اضافه نشده است.</div>
 <div class="row"><button class="btn" id="mergeWordPdf">ادغام فایل‌ها و دریافت PDF</button><button class="btn secondary" id="clearWordMerge">پاک‌کردن انتخاب</button></div>
 <p class="muted">تبدیل در مرورگر انجام می‌شود. ممکن است برخی فونت‌ها، چیدمان‌های پیچیده، سربرگ‌ها یا پاورقی‌های Word دقیقاً مشابه نسخه اصلی نمایش داده نشوند. برای بارگذاری کتابخانه‌ها اتصال اینترنت لازم است.</p>
 <div id="wordMergePreview" style="display:none;background:#fff;border:1px solid #dce5f3;border-radius:10px;padding:18px;margin-top:12px;direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;line-height:1.9;overflow-wrap:anywhere"></div>
@@ -186,13 +187,37 @@ $('pdfToImages').onclick=async()=>{
 };
 $('word').onclick=()=>{const safe=$('wordtext').value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const html='<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma;direction:rtl;white-space:pre-wrap">'+safe+'</body></html>';save(new Blob([html],{type:'application/msword'}),'document.doc');status('wordstatus','سند Word-compatible دریافت شد.')};
 
+let wordMergeQueue=[];
+function renderWordMergeQueue(){
+ const host=$('wordMergeFileList');
+ if(!wordMergeQueue.length){host.textContent='هنوز فایلی اضافه نشده است.';return;}
+ host.innerHTML='';
+ wordMergeQueue.forEach((f,i)=>{
+  const line=document.createElement('div');line.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #edf1f7';
+  const name=document.createElement('span');name.textContent=(i+1)+'. '+f.name+' ('+(f.size/1024/1024).toFixed(2)+' MB)';
+  const remove=document.createElement('button');remove.type='button';remove.className='btn danger';remove.style.cssText='min-height:30px;padding:3px 9px';remove.textContent='حذف';
+  remove.onclick=()=>{wordMergeQueue.splice(i,1);renderWordMergeQueue();status('wordMergeStatus','فایل از فهرست حذف شد.');};
+  line.append(name,remove);host.append(line);
+ });
+}
+$('wordMergeFiles').addEventListener('change',e=>{
+ const incoming=[...e.target.files];
+ let added=0;
+ for(const f of incoming){
+  if(!/\.docx$/i.test(f.name)){status('wordMergeStatus','فایل '+f.name+' نادیده گرفته شد؛ فقط DOCX پشتیبانی می‌شود.');continue;}
+  wordMergeQueue.push(f);added++;
+ }
+ renderWordMergeQueue();
+ if(added)status('wordMergeStatus',added+' فایل اضافه شد؛ مجموع فایل‌ها: '+wordMergeQueue.length+'. برای افزودن فایل‌های بیشتر دوباره انتخاب کنید.');
+ e.target.value='';
+});
 $('mergeWordPdf').onclick=async()=>{const btn=$('mergeWordPdf');btn.disabled=true;try{
- const files=[...$('wordMergeFiles').files];if(!files.length)throw Error('یک یا چند فایل DOCX انتخاب کنید.');
+ const files=[...wordMergeQueue];if(!files.length)throw Error('یک یا چند فایل DOCX انتخاب کنید.');
  if(!window.mammoth)throw Error('کتابخانه خواندن Word بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
  if(typeof window.html2pdf!=='function')throw Error('کتابخانه ساخت PDF بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
  const preview=$('wordMergePreview');preview.innerHTML='';preview.style.display='block';
  for(let i=0;i<files.length;i++){
-  const f=files[i];if(!/\.docx$/i.test(f.name))throw Error('فرمت '+f.name+' پشتیبانی نمی‌شود؛ فقط DOCX قابل استفاده است.');
+  const f=files[i];
   status('wordMergeStatus','در حال خواندن فایل '+(i+1)+' از '+files.length+': '+f.name);
   const buffer=await f.arrayBuffer(),result=await mammoth.convertToHtml({arrayBuffer:buffer});
   const section=document.createElement('section');section.className='word-merged-section';section.innerHTML=result.value;
@@ -200,12 +225,14 @@ $('mergeWordPdf').onclick=async()=>{const btn=$('mergeWordPdf');btn.disabled=tru
   const heading=document.createElement('h2');heading.textContent=f.name;heading.style.cssText='font-size:14px;color:#2455a0;border-bottom:1px solid #dce5f3;padding-bottom:8px;margin:0 0 14px';
   preview.append(heading,section);
  }
- status('wordMergeStatus','محتوای '+files.length+' فایل آماده شد؛ در حال ساخت PDF…');
+ if(preview.querySelectorAll('.word-merged-section').length!==files.length)throw Error('همه فایل‌ها به پیش‌نمایش اضافه نشدند؛ دوباره تلاش کنید.');
+ status('wordMergeStatus','محتوای هر '+files.length+' فایل آماده شد؛ در حال ساخت PDF…');
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
  const opt={margin:[12,12,14,12],filename:'merged-word-documents.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}};
  await html2pdf().set(opt).from(preview).save();
- status('wordMergeStatus','ادغام و تبدیل انجام شد. فایل PDF دریافت شد. پیش‌نمایش نیز در همین صفحه باقی ماند.');
+ status('wordMergeStatus','هر '+files.length+' فایل در یک PDF ادغام شد و فایل خروجی دریافت شد.');
  }catch(e){status('wordMergeStatus','خطا: '+(e.message||'تبدیل انجام نشد.'))}finally{btn.disabled=false}};
-$('clearWordMerge').onclick=()=>{$('wordMergeFiles').value='';$('wordMergePreview').innerHTML='';$('wordMergePreview').style.display='none';status('wordMergeStatus','فایل‌های انتخاب‌شده پاک شدند.')};
+$('clearWordMerge').onclick=()=>{wordMergeQueue=[];$('wordMergeFiles').value='';$('wordMergePreview').innerHTML='';$('wordMergePreview').style.display='none';renderWordMergeQueue();status('wordMergeStatus','فهرست فایل‌ها پاک شد.')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('wordtext').value);status('wordstatus','متن کپی شد.')}catch(e){status('wordstatus','کپی در این مرورگر مجاز نیست.')}};
 $('camera').onchange=()=>{const f=$('camera').files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$('scanInput').files=dt.files;$('scanInput').dispatchEvent(new Event('change'));status('camstatus','عکس دریافت شد؛ پیش‌نمایش و ابزارهای اصلاح در بخش اسکنر باز می‌شوند.');$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});};$('openScanner').onclick=()=>$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}};
