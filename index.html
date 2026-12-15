@@ -33,6 +33,17 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 .card h2{font-size:18px;margin-bottom:18px}
 .file{padding:16px;text-align:center;background:#f5f8ff;border-color:#9bb4e6}.img-preview{cursor:grab;border:1px solid #e1e8f3;border-radius:12px;padding:10px;background:#fbfcff;min-width:0}.img-preview.dragging{opacity:.45;border:2px dashed #2455a0}.img-preview img{width:100%;height:130px;object-fit:contain;display:block;background:#f0f3f8;border-radius:8px}.img-preview .img-name{font-size:11px;color:#52627d;overflow-wrap:anywhere;margin:7px 0}.img-preview input[type=range]{width:100%;accent-color:#2455a0;min-height:28px}.img-preview .img-quality-label{font-size:11px;color:#2455a0;display:flex;justify-content:space-between}
 @media(max-width:760px){.layout{grid-template-columns:1fr;gap:12px;margin:8px auto}.sidebar{position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}.sidebar .nav-title{display:none}.sidebar button{width:auto;min-width:max-content;white-space:nowrap}.hero{padding:20px;min-height:130px}.hero:after{width:54px;height:54px;font-size:27px}.grid>.card{padding:17px;min-height:280px}}
+
+.dashboard-panel{background:#fff;border:1px solid #e1e8f3;border-radius:18px;padding:22px;margin-bottom:16px}
+.dashboard-panel h2{font-size:19px;margin:0 0 5px}
+.dashboard-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.dashboard-menu button{background:#f7f9fe;border:1px solid #e1e8f3;border-radius:14px;padding:16px;text-align:right;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:115px;color:#243b60}
+.dashboard-menu button:hover{border-color:#8eaddd;background:#edf3ff}
+.dashboard-menu button span{font-size:22px;color:#2455a0}
+.dashboard-menu button strong{font-size:13px}
+.dashboard-menu button small{font-size:11px;color:#748198;line-height:1.7}
+.grid.dashboard-hidden{display:none!important}
+@media(max-width:520px){.dashboard-menu{grid-template-columns:1fr}.dashboard-menu button{min-height:90px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -42,6 +53,18 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <body>
 <div class="layout"><div class="content"><main>
 <section class="hero"><div><small style="color:#dce8ff;font-size:11px">نسخه وب پیشرفته · PWA</small><h1>ادغام PDF</h1><p>فایل‌های PDF و تصاویر خود را ساده‌تر مدیریت کنید.</p></div></section>
+<section id="dashboardPanel" class="dashboard-panel">
+<h2>همه ابزارها</h2><p class="muted">برای ورود به هر ابزار، روی گزینه موردنظر کلیک کنید.</p>
+<div class="dashboard-menu">
+<button data-open-target="0"><span>▣</span><strong>ادغام و مدیریت صفحات PDF</strong><small>ترکیب فایل‌ها، جابه‌جایی و حذف صفحات</small></button>
+<button data-open-target="1"><span>▧</span><strong>تبدیل تصویر به PDF</strong><small>ساخت PDF از تصاویر و کاهش حجم</small></button>
+<button data-open-target="2"><span>▤</span><strong>فشرده‌سازی PDF</strong><small>کاهش حجم و تنظیم کیفیت خروجی</small></button>
+<button data-open-target="3"><span>▧</span><strong>تبدیل PDF به تصویر</strong><small>استخراج صفحات به‌صورت تصویر</small></button>
+<button data-open-target="4"><span>▤</span><strong>ابزارهای تکمیلی PDF</strong><small>استخراج، تقسیم و شماره‌گذاری صفحات</small></button>
+<button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
+<button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
+<button data-open-target="7"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
+</div></section>
 <div class="grid">
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
 <section class="card"><h2>۲. تبدیل تصویر به PDF</h2><input class="file" id="imgs" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="muted">تصاویر JPG، PNG و WebP را به PDF چندصفحه‌ای تبدیل کنید. پیش از درج، می‌توانید حجم تصاویر را کاهش دهید.</p><div class="row"><label for="imgQuality">کیفیت فشرده‌سازی تصویر</label><select id="imgQuality"><option value="0.92">زیاد، افت کم</option><option value="0.8" selected>متعادل، حجم کمتر</option><option value="0.65">فشرده‌سازی بیشتر</option></select></div><div class="row"><label for="imgMaxWidth">حداکثر عرض تصویر</label><select id="imgMaxWidth"><option value="0">بدون تغییر اندازه</option><option value="2400" selected>۲۴۰۰ پیکسل</option><option value="1600">۱۶۰۰ پیکسل</option><option value="1200">۱۲۰۰ پیکسل</option></select></div><div id="imgPreviewList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0"></div><button class="btn" id="imgpdf">ساخت PDF کم‌حجم از تصاویر</button><div class="status" id="imgstatus"></div></section>
@@ -66,12 +89,16 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ویرایش مستقیم متن داخل PDF و ویرایش کامل DOCX/XLSX/PPTX هنوز پیاده‌سازی نشده‌اند.</p></section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
 <aside class="sidebar"><button class="btn secondary" id="install" hidden>نصب برنامه</button><div class="nav-title">منوی اصلی</div>
-<button class="active" data-target="all">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
+<button class="active" data-target="dashboard">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
 <button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">ⓘ　درباره برنامه</button></aside></div>
 <script>
-document.querySelectorAll('.grid>.card').forEach((el,i)=>{if(i===0)el.classList.add('active')});
-document.querySelectorAll('.sidebar button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=[...document.querySelectorAll('.grid>.card')];cards.forEach(c=>c.classList.remove('active'));if(btn.dataset.target==='all'){cards.forEach(c=>c.classList.add('active'));}else{const n=Number(btn.dataset.target);if(cards[n])cards[n].classList.add('active');}window.scrollTo({top:0,behavior:'smooth'})}));
+const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
+function showDashboard(){dashboardPanel.hidden=false;toolGrid.classList.add('dashboard-hidden');toolCards.forEach(c=>c.classList.remove('active'));document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.target==='dashboard'));window.scrollTo({top:0,behavior:'smooth'});}
+function showTool(n){dashboardPanel.hidden=true;toolGrid.classList.remove('dashboard-hidden');toolCards.forEach(c=>c.classList.remove('active'));if(toolCards[n])toolCards[n].classList.add('active');document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.target===String(n)));window.scrollTo({top:0,behavior:'smooth'});}
+showDashboard();
+document.querySelectorAll('.sidebar button[data-target]').forEach(btn=>{btn.addEventListener('click',()=>{if(btn.dataset.target==='dashboard'){showDashboard();}else{showTool(Number(btn.dataset.target));}});});
+document.querySelectorAll('.dashboard-menu button[data-open-target]').forEach(btn=>{btn.addEventListener('click',()=>showTool(Number(btn.dataset.openTarget)));});
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=id=>document.getElementById(id);let pdfDoc=null,selected=0,dragFrom=-1,currentPdfBytes=null;
 function status(id,msg){$(id).textContent=msg}
