@@ -497,17 +497,44 @@ $('removeDuplicatePages').onclick=async()=>{
  }catch(e){status('duplicatesStatus','خطا: '+e.message)}finally{if(doc)try{await doc.destroy()}catch(e){}b.disabled=false}
 };
 $('resizePdf').onclick=async()=>{
- const b=$('resizePdf');b.disabled=true;
+ const button=$('resizePdf');
+ button.disabled=true;
  try{
-  pdfLib();const f=$('resizePdfFile').files[0];if(!f)throw Error('ابتدا فایل PDF را انتخاب کنید.');
-  const sizes={A4:[595.28,841.89],A5:[419.53,595.28],LETTER:[612,792]};let [w,h]=sizes[$('resizePageSize').value]||[0,0];
-  if($('resizePageSize').value==='CUSTOM'){w=Number($('customPageWidth').value)*72/25.4;h=Number($('customPageHeight').value)*72/25.4;if(w<85||h<85||w>2835||h>2835)throw Error('ابعاد دلخواه باید بین ۳۰ تا ۱۰۰۰ میلی‌متر باشد.');}
-  if($('resizeOrientation').value==='landscape'&&h>w||$('resizeOrientation').value==='portrait'&&w>h)[w,h]=[h,w];
-  const bytes=await f.arrayBuffer(),src=await PDFLib.PDFDocument.load(bytes),out=await PDFLib.PDFDocument.create(),embedded=await out.embedPdf(bytes,src.getPageIndices());
-  embedded.forEach((page,i)=>{const p=out.addPage([w,h]),scale=Math.min(w/page.width,h/page.height),dw=page.width*scale,dh=page.height*scale;p.drawPage(page,{x:(w-dw)/2,y:(h-dh)/2,width:dw,height:dh});status('resizeStatus','در حال تغییر اندازه صفحه '+(i+1)+' از '+embedded.length+'…');});
-  save(new Blob([await out.save()],{type:'application/pdf}),f.name.replace(/\.pdf$/i,'')+'-resized.pdf');
-  status('resizeStatus',embedded.length+' صفحه به اندازه انتخاب‌شده تبدیل شد. محتوای اصلی با حفظ نسبت تصویر در مرکز صفحه قرار گرفت.');
- }catch(e){status('resizeStatus','خطا: '+e.message)}finally{b.disabled=false}
+  pdfLib();
+  const file=$('resizePdfFile').files[0];
+  if(!file)throw Error('ابتدا فایل PDF را انتخاب کنید.');
+  const preset=$('resizePageSize').value;
+  let width=595.28,height=841.89;
+  if(preset==='A5'){width=419.53;height=595.28;}
+  else if(preset==='LETTER'){width=612;height=792;}
+  else if(preset==='CUSTOM'){
+   width=Number($('customPageWidth').value)*72/25.4;
+   height=Number($('customPageHeight').value)*72/25.4;
+   if(width<85||height<85||width>2835||height>2835)throw Error('ابعاد دلخواه باید بین ۳۰ تا ۱۰۰۰ میلی‌متر باشد.');
+  }
+  const orientation=$('resizeOrientation').value;
+  if((orientation==='landscape'&&height>width)||(orientation==='portrait'&&width>height)){
+   const oldWidth=width;width=height;height=oldWidth;
+  }
+  const sourceBytes=await file.arrayBuffer();
+  const source=await PDFLib.PDFDocument.load(sourceBytes);
+  const output=await PDFLib.PDFDocument.create();
+  const embeddedPages=await output.embedPdf(sourceBytes,source.getPageIndices());
+  embeddedPages.forEach((page,index)=>{
+   const target=output.addPage([width,height]);
+   const scale=Math.min(width/page.width,height/page.height);
+   const drawWidth=page.width*scale,drawHeight=page.height*scale;
+   target.drawPage(page,{x:(width-drawWidth)/2,y:(height-drawHeight)/2,width:drawWidth,height:drawHeight});
+   status('resizeStatus','در حال تغییر اندازه صفحه '+(index+1)+' از '+embeddedPages.length+'…');
+  });
+  const result=await output.save();
+  save(new Blob([result],{type:'application/pdf'}),file.name.replace(/\.pdf$/i,'')+'-resized.pdf');
+  status('resizeStatus',embeddedPages.length+' صفحه به اندازه انتخاب‌شده تبدیل شد. محتوای اصلی با حفظ نسبت تصویر در مرکز صفحه قرار گرفت.');
+ }catch(error){
+  status('resizeStatus','خطا: '+(error.message||'تغییر اندازه انجام نشد.'));
+ }finally{
+  button.disabled=false;
+ }
 };
 
 const overlayFile=$('addTextPdfFile'),overlayPage=$('pdfOverlayPage');
