@@ -58,6 +58,17 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="status" id="pdfToolsStatus"></div>
 </section>
 <section class="card"><h2>۵. ساخت سند قابل باز شدن در Word</h2><textarea id="wordtext" placeholder="متن فارسی خود را وارد کنید…"></textarea><div class="row"><button class="btn" id="word">دریافت فایل Word</button><button class="btn secondary" id="copy">کپی متن</button></div><p class="muted">این خروجی سند HTML سازگار با Word است، نه ویرایشگر کامل DOCX.</p><div class="status" id="wordstatus"></div></section>
+<section class="card"><h2>۶. ابزارهای تکمیلی Office</h2>
+<p class="muted">ابزارهای سبک و آفلاین برای آماده‌سازی فایل‌های متنی و جدولی سازگار با Microsoft Office. برای خروجی صفحه‌گسترده، داده‌ها را از Excel یا هر جدول دیگری کپی کنید؛ ستون‌ها را با Tab و ردیف‌ها را با Enter جدا کنید.</p>
+<h2>ساخت فایل جدولی قابل باز شدن در Excel</h2>
+<label for="officeTable" class="muted">داده‌های جدولی (هر ردیف در یک خط و هر ستون با Tab جدا شود)</label>
+<textarea id="officeTable" placeholder="نام کالا&#9;تعداد&#9;قیمت&#10;محصول نمونه&#9;2&#9;150000"></textarea>
+<div class="row"><button class="btn" id="officeCsv">دریافت فایل سازگار با Excel (CSV)</button><button class="btn secondary" id="officeClear">پاک‌کردن جدول</button></div>
+<div class="divider"></div>
+<h2>راهنمای تبدیل فایل‌های Office</h2>
+<p class="muted">فایل‌های DOCX، XLSX و PPTX برای حفظ دقیق قالب‌بندی به موتور تبدیل تخصصی نیاز دارند. این نسخه کاملاً سمت مرورگر و بدون سرور پردازش می‌شود؛ بنابراین تبدیل مستقیم و دقیق این فرمت‌ها به PDF هنوز فعال نیست. فایل‌های CSV را می‌توانید مستقیماً در Excel باز کنید.</p>
+<div class="status" id="officeStatus"></div>
+</section>
 <section class="card"><h2>۶. عکاسی از سند با دوربین</h2><input class="file" id="camera" type="file" accept="image/*" capture="environment"><p class="muted">پس از گرفتن عکس، تصویر به اسکنر هوشمند منتقل می‌شود. در آنجا می‌توانید گوشه‌ها را اصلاح، کادر را صاف، فیلتر رنگی اعمال و PDF بسازید.</p><div class="row"><button class="btn secondary" id="openScanner" type="button">رفتن به ابزار اصلاح و ذخیره</button></div><div class="status" id="camstatus">برای شروع، عکس سند را بگیرید.</div></section>
 
 <section class="card full"><h2>۷. اسکنر هوشمند مدارک</h2><p class="muted">عکس مدرک را با دوربین بگیرید یا از گالری انتخاب کنید. تشخیص چهار گوشه و اصلاح پرسپکتیو، فیلتر تصویر و خروجی PDF فراهم است.</p><input class="file" id="scanInput" type="file" accept="image/*" capture="environment"><div class="row"><button class="btn" id="autoScan">تشخیص گوشه‌ها و Crop هوشمند</button><button class="btn secondary" id="scanReset">تصویر اصلی</button><select id="scanFilter"><option value="color">رنگی</option><option value="gray">خاکستری</option><option value="bw">سیاه‌وسفید</option></select><button class="btn secondary" id="scanApply">اعمال فیلتر</button></div><canvas id="scanCanvas" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#eef2f8;border-radius:12px"></canvas><div class="row"><button class="btn" id="scanPdf">دریافت PDF اسکن</button></div><div class="status" id="scanStatus">تصویر مدرک را انتخاب کنید.</div></section>
@@ -66,8 +77,8 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <aside class="sidebar"><button class="btn secondary" id="install" hidden>نصب برنامه</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="0">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▧　PDF به تصویر</button><button data-target="3">▤　ابزارهای تکمیلی PDF</button>
-<button data-target="4">♧　ساخت فایل Word</button><button data-target="5">▣　اسکن با دوربین</button>
-<button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">ⓘ　درباره برنامه</button></aside></div>
+<button data-target="4">♧　ساخت فایل Word</button><button data-target="5">▧　ابزارهای تکمیلی Office</button><button data-target="6">▣　اسکن با دوربین</button>
+<button data-target="7">▢　اسکنر هوشمند</button><button data-target="8">ⓘ　درباره برنامه</button></aside></div>
 <script>
 document.querySelectorAll('.grid>.card').forEach((el,i)=>{if(i===0)el.classList.add('active')});
 document.querySelectorAll('.sidebar button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=[...document.querySelectorAll('.grid>.card')];cards.forEach(c=>c.classList.remove('active'));const n=Number(btn.dataset.target);if(cards[n])cards[n].classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
