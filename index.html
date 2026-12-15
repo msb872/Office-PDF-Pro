@@ -145,7 +145,7 @@ $('compressPdf').onclick=async()=>{
    p.drawImage(jpg,{x:0,y:0,width:size.width,height:size.height});c.width=0;c.height=0;page.cleanup();
   }
   await doc.destroy();doc=null;const bytes=await out.save({useObjectStreams:true});
-  const base=file.name.replace(/\.pdf$/i,'')||'document';save(new Blob([bytes],{type:'application/pdf'}),base+'-compressed.pdf');
+  const base=file.name.replace(/\.pdf$/i,'')||'document';
   const outputBlob=new Blob([bytes],{type:'application/pdf'}),beforeSize=file.size,afterSize=outputBlob.size,diff=beforeSize-afterSize,percent=beforeSize?Math.abs(diff)/beforeSize*100:0;
   save(outputBlob,base+'-compressed.pdf');
   const comparison=diff>0?'کاهش حجم: '+percent.toFixed(1)+'٪':diff<0?'افزایش حجم: '+percent.toFixed(1)+'٪':'بدون تغییر در حجم';
