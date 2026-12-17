@@ -119,7 +119,15 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="row"><label for="pdfOverlayPage">صفحه مقصد</label><select id="pdfOverlayPage"><option value="all">تمام صفحات</option></select><label for="pdfOverlaySize">اندازه متن</label><input id="pdfOverlaySize" type="number" min="10" max="48" value="18" style="width:76px;padding:9px;border:1px solid #dbe3ef;border-radius:9px"></div>
 <div class="row"><label for="pdfOverlayPosition">محل درج</label><select id="pdfOverlayPosition"><option value="bottom-center">پایین وسط</option><option value="bottom-right">پایین راست</option><option value="top-center">بالا وسط</option><option value="top-right">بالا راست</option><option value="center">وسط صفحه</option></select><label for="pdfOverlayColor">رنگ متن</label><input id="pdfOverlayColor" type="color" value="#17233d" style="width:48px;height:40px"></div>
 <button class="btn" id="applyPdfText">درج متن و دریافت PDF</button><div class="status" id="pdfTextStatus"></div></section>
-<section class="card full"><h2>۱۳. افزودن و ترسیم شکل روی PDF</h2><p class="muted">روی صفحه PDF مستطیل، دایره، خط یا فلش رسم کنید. می‌توانید رنگ، ضخامت خط، رنگ داخل شکل، صفحه مقصد و اندازه و محل شکل را تنظیم کنید. شکل‌ها به‌صورت عناصر گرافیکی روی PDF قرار می‌گیرند.</p><label for="shapePdfFile">انتخاب فایل PDF</label><input class="file" id="shapePdfFile" type="file" accept="application/pdf"><div class="row"><label for="shapeType">نوع شکل</label><select id="shapeType"><option value="rect">مستطیل</option><option value="circle">دایره / بیضی</option><option value="line">خط</option><option value="arrow">فلش</option></select><label for="shapePage">صفحه مقصد</label><select id="shapePage"><option value="all">تمام صفحات</option></select></div><div class="row"><label for="shapeX">فاصله از چپ (%)</label><input id="shapeX" type="number" min="0" max="100" value="15" style="width:76px;padding:8px"><label for="shapeY">فاصله از بالا (%)</label><input id="shapeY" type="number" min="0" max="100" value="20" style="width:76px;padding:8px"></div><div class="row"><label for="shapeW">عرض (%)</label><input id="shapeW" type="number" min="1" max="100" value="35" style="width:76px;padding:8px"><label for="shapeH">ارتفاع (%)</label><input id="shapeH" type="number" min="1" max="100" value="20" style="width:76px;padding:8px"><label for="shapeStrokeWidth">ضخامت</label><input id="shapeStrokeWidth" type="number" min="0.5" max="20" step="0.5" value="2" style="width:70px;padding:8px"></div><div class="row"><label for="shapeStroke">رنگ خط</label><input id="shapeStroke" type="color" value="#e53935" style="width:48px;height:40px"><label for="shapeFill">رنگ داخل</label><input id="shapeFill" type="color" value="#ffeb3b" style="width:48px;height:40px"><label><input id="shapeUseFill" type="checkbox"> پر کردن شکل</label></div><button class="btn" id="applyPdfShape">ترسیم شکل و دریافت PDF</button><div class="status" id="shapeStatus">ابتدا فایل PDF را انتخاب کنید.</div></section>
+<section class="card full"><h2>۱۳. افزودن و ترسیم شکل روی PDF</h2>
+<p class="muted">ابتدا فایل را بارگذاری کنید تا پیش‌نمایش صفحه نمایش داده شود. سپس نوع شکل را انتخاب کنید و با ماوس یا لمس، روی خود صفحه بکشید تا شکل دقیقاً در همان محل قرار بگیرد. امکان تنظیم دستی موقعیت و ابعاد نیز وجود دارد.</p>
+<label for="shapePdfFile">انتخاب فایل PDF</label><input class="file" id="shapePdfFile" type="file" accept="application/pdf">
+<div id="shapePreviewPanel" style="display:none;margin:14px 0"><div class="row" style="justify-content:space-between"><strong>پیش‌نمایش صفحه و محل ترسیم</strong><span class="muted" id="shapePreviewHint">برای ترسیم، روی صفحه بکشید.</span></div><div id="shapeCanvasWrap" style="position:relative;width:100%;max-width:850px;margin:0 auto;background:#e9edf4;border:1px solid #d5deeb;border-radius:10px;overflow:hidden;touch-action:none"><canvas id="shapePdfCanvas" style="display:block;width:100%;height:auto"></canvas><canvas id="shapeDrawCanvas" aria-label="محل ترسیم شکل روی صفحه PDF" style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none"></canvas></div></div>
+<div class="row"><label for="shapeType">نوع شکل</label><select id="shapeType"><option value="rect">مستطیل</option><option value="circle">دایره / بیضی</option><option value="line">خط</option><option value="arrow">فلش</option></select><label for="shapePage">صفحه مقصد</label><select id="shapePage"><option value="all">تمام صفحات</option></select></div>
+<div class="row"><label for="shapeX">فاصله از چپ (%)</label><input id="shapeX" type="number" min="0" max="100" value="15" style="width:76px;padding:8px"><label for="shapeY">فاصله از بالا (%)</label><input id="shapeY" type="number" min="0" max="100" value="20" style="width:76px;padding:8px"></div>
+<div class="row"><label for="shapeW">عرض (%)</label><input id="shapeW" type="number" min="1" max="100" value="35" style="width:76px;padding:8px"><label for="shapeH">ارتفاع (%)</label><input id="shapeH" type="number" min="1" max="100" value="20" style="width:76px;padding:8px"><label for="shapeStrokeWidth">ضخامت</label><input id="shapeStrokeWidth" type="number" min="0.5" max="20" step="0.5" value="2" style="width:70px;padding:8px"></div>
+<div class="row"><label for="shapeStroke">رنگ خط</label><input id="shapeStroke" type="color" value="#e53935" style="width:48px;height:40px"><label for="shapeFill">رنگ داخل</label><input id="shapeFill" type="color" value="#ffeb3b" style="width:48px;height:40px"><label><input id="shapeUseFill" type="checkbox"> پر کردن شکل</label></div>
+<button class="btn" id="applyPdfShape">ترسیم شکل و دریافت PDF</button><div class="status" id="shapeStatus">ابتدا فایل PDF را انتخاب کنید تا پیش‌نمایش نمایش داده شود.</div></section>
 <section class="card full"><h2>۹. چاپ چند صفحه در یک برگ</h2>
 <p class="muted">فایل‌های PDF، Word (DOCX)، متن ساده (TXT) و تصاویر JPG، PNG یا WebP را به برگه‌های A4 تبدیل و با چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ آماده چاپ کنید. فایل Word و متن پیش از چیدمان به PDF تبدیل می‌شوند.</p>
 <div class="row"><label for="nupPdfFile">انتخاب فایل (PDF، DOCX، TXT یا تصویر)</label><input class="file" id="nupPdfFile" type="file" accept="application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.txt,text/plain,image/jpeg,image/png,image/webp"></div>
@@ -526,41 +534,51 @@ $('smartRecommend').onclick=()=>{
 
 
 const shapeFile=$('shapePdfFile');
+let shapePdfJsDoc=null,shapeDragging=false,shapeDragStart=null,shapeDragCurrent=null;
+const shapePdfCanvas=$('shapePdfCanvas'),shapeDrawCanvas=$('shapeDrawCanvas'),shapePdfCtx=shapePdfCanvas.getContext('2d'),shapeDrawCtx=shapeDrawCanvas.getContext('2d');
+function shapeColor(hex){const v=hex.replace('#','');return{r:parseInt(v.slice(0,2),16)/255,g:parseInt(v.slice(2,4),16)/255,b:parseInt(v.slice(4,6),16)/255};}
+function shapeDrawPreview(){
+ if(!shapeDrawCanvas.width||!shapeDrawCanvas.height)return;
+ const ctx=shapeDrawCtx,W=shapeDrawCanvas.width,H=shapeDrawCanvas.height;ctx.clearRect(0,0,W,H);
+ const x=Number($('shapeX').value)||0,y=Number($('shapeY').value)||0,w=Number($('shapeW').value)||0,h=Number($('shapeH').value)||0,x1=x/100*W,y1=y/100*H,x2=(x+w)/100*W,y2=(y+h)/100*H,type=$('shapeType').value;
+ ctx.save();ctx.strokeStyle=$('shapeStroke').value;ctx.fillStyle=$('shapeFill').value;ctx.lineWidth=Math.max(1,Number($('shapeStrokeWidth').value)||2)*W/Math.max(1,shapePdfCanvas.width);ctx.setLineDash([6,4]);ctx.beginPath();
+ if(type==='rect')ctx.rect(x1,y1,x2-x1,y2-y1);else if(type==='circle')ctx.ellipse((x1+x2)/2,(y1+y2)/2,Math.abs(x2-x1)/2,Math.abs(y2-y1)/2,0,0,Math.PI*2);else{ctx.moveTo(x1,(y1+y2)/2);ctx.lineTo(x2,(y1+y2)/2);if(type==='arrow'){const head=Math.max(8,Math.min(22,(x2-x1)*.18));ctx.moveTo(x2-head,(y1+y2)/2-head*.55);ctx.lineTo(x2,(y1+y2)/2);ctx.lineTo(x2-head,(y1+y2)/2+head*.55);}}
+ if(type==='rect'||type==='circle'){if($('shapeUseFill').checked){ctx.globalAlpha=.22;ctx.fill();ctx.globalAlpha=1;}ctx.stroke();}else ctx.stroke();ctx.restore();
+}
+async function renderShapePreview(pageNo){
+ if(!shapePdfJsDoc)return;
+ try{const page=await shapePdfJsDoc.getPage(pageNo),base=page.getViewport({scale:1}),maxWidth=Math.min(850,Math.max(280,$('shapeCanvasWrap').clientWidth||850)),viewport=page.getViewport({scale:Math.min(1.7,maxWidth/base.width)}),dpr=Math.min(2,window.devicePixelRatio||1);
+ shapePdfCanvas.width=Math.round(viewport.width*dpr);shapePdfCanvas.height=Math.round(viewport.height*dpr);shapeDrawCanvas.width=shapePdfCanvas.width;shapeDrawCanvas.height=shapePdfCanvas.height;
+ await page.render({canvasContext:shapePdfCtx,viewport,transform:dpr===1?null:[dpr,0,0,dpr,0,0]}).promise;shapeDrawPreview();$('shapePreviewPanel').style.display='block';$('shapePreviewHint').textContent='صفحه '+pageNo+' از '+shapePdfJsDoc.numPages+'؛ برای رسم، روی صفحه بکشید.';
+ }catch(e){status('shapeStatus','نمایش صفحه ناموفق بود: '+e.message);}
+}
 shapeFile.addEventListener('change',async()=>{
- $('shapePage').innerHTML='<option value="all">تمام صفحات</option>';
- const f=shapeFile.files&&shapeFile.files[0];if(!f)return;
- try{const d=await PDFLib.PDFDocument.load(await f.arrayBuffer());for(let i=1;i<=d.getPageCount();i++){const o=document.createElement('option');o.value=String(i-1);o.textContent='صفحه '+i;$('shapePage').append(o);}status('shapeStatus','فایل آماده است؛ '+d.getPageCount()+' صفحه شناسایی شد.');}
- catch(e){status('shapeStatus','خواندن PDF ناموفق بود: '+e.message);}
+ $('shapePage').innerHTML='<option value="all">تمام صفحات</option>';shapePdfJsDoc=null;$('shapePreviewPanel').style.display='none';const f=shapeFile.files&&shapeFile.files[0];if(!f)return;
+ try{const bytes=await f.arrayBuffer(),d=await PDFLib.PDFDocument.load(bytes);for(let i=1;i<=d.getPageCount();i++){const o=document.createElement('option');o.value=String(i-1);o.textContent='صفحه '+i;$('shapePage').append(o);}
+ if(!window.pdfjsLib)throw Error('کتابخانه پیش‌نمایش PDF بارگذاری نشده است.');shapePdfJsDoc=await pdfjsLib.getDocument({data:new Uint8Array(bytes.slice(0))}).promise;$('shapePage').value='0';await renderShapePreview(1);status('shapeStatus','فایل آماده است؛ صفحه را در پیش‌نمایش لمس کنید و شکل را بکشید.');
+ }catch(e){status('shapeStatus','خواندن یا نمایش PDF ناموفق بود: '+e.message);}
 });
-function hexRgb(hex){const v=hex.replace('#','');return{r:parseInt(v.slice(0,2),16)/255,g:parseInt(v.slice(2,4),16)/255,b:parseInt(v.slice(4,6),16)/255};}
+$('shapePage').addEventListener('change',async()=>{const v=$('shapePage').value;if(v!=='all'&&shapePdfJsDoc)await renderShapePreview(Number(v)+1);});
+function shapePointerPoint(e){const r=shapeDrawCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y:Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))};}
+function shapeSetFromDrag(a,b){const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),w=Math.max(.5,Math.abs(b.x-a.x)),h=Math.max(.5,Math.abs(b.y-a.y));$('shapeX').value=x.toFixed(1);$('shapeY').value=y.toFixed(1);$('shapeW').value=Math.min(w,100-x).toFixed(1);$('shapeH').value=Math.min(h,100-y).toFixed(1);shapeDrawPreview();}
+shapeDrawCanvas.addEventListener('pointerdown',e=>{if(!shapePdfJsDoc)return;e.preventDefault();shapeDragging=true;shapeDragStart=shapePointerPoint(e);shapeDragCurrent=shapeDragStart;shapeDrawCanvas.setPointerCapture(e.pointerId);shapeSetFromDrag(shapeDragStart,shapeDragCurrent);});
+shapeDrawCanvas.addEventListener('pointermove',e=>{if(!shapeDragging)return;e.preventDefault();shapeDragCurrent=shapePointerPoint(e);shapeSetFromDrag(shapeDragStart,shapeDragCurrent);});
+function finishShapeDrag(e){if(!shapeDragging)return;shapeDragging=false;if(e&&shapeDrawCanvas.hasPointerCapture(e.pointerId))shapeDrawCanvas.releasePointerCapture(e.pointerId);if(shapeDragStart&&shapeDragCurrent)shapeSetFromDrag(shapeDragStart,shapeDragCurrent);shapeDragStart=null;shapeDragCurrent=null;}
+shapeDrawCanvas.addEventListener('pointerup',finishShapeDrag);shapeDrawCanvas.addEventListener('pointercancel',finishShapeDrag);
+['shapeX','shapeY','shapeW','shapeH','shapeType','shapeStroke','shapeFill','shapeStrokeWidth','shapeUseFill'].forEach(id=>$(id).addEventListener('input',shapeDrawPreview));
 $('applyPdfShape').onclick=async()=>{
  const b=$('applyPdfShape');b.disabled=true;
- try{
-  pdfLib();const f=shapeFile.files&&shapeFile.files[0];if(!f)throw Error('ابتدا فایل PDF را انتخاب کنید.');
-  const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer()),pages=doc.getPages(),chosen=$('shapePage').value==='all'?pages.map((_,i)=>i):[Number($('shapePage').value)];
-  const xPct=Math.max(0,Math.min(100,Number($('shapeX').value)||0)),yPct=Math.max(0,Math.min(100,Number($('shapeY').value)||0)),wPct=Math.max(1,Math.min(100,Number($('shapeW').value)||1)),hPct=Math.max(1,Math.min(100,Number($('shapeH').value)||1));
-  const sw=Math.max(.5,Math.min(20,Number($('shapeStrokeWidth').value)||2)),stroke=hexRgb($('shapeStroke').value),fill=hexRgb($('shapeFill').value),useFill=$('shapeUseFill').checked,type=$('shapeType').value;
-  for(const idx of chosen){
-   const p=pages[idx],{width:W,height:H}=p.getSize(),x=Math.min(W,W*xPct/100),y=Math.max(0,H-H*yPct/100-H*hPct/100),w=Math.min(W-x,W*wPct/100),h=Math.min(H-y,H*hPct/100);
-   const options={x,y,width:w,height:h,borderColor:PDFLib.rgb(stroke.r,stroke.g,stroke.b),borderWidth:sw,opacity:1,borderOpacity:1};
-   if(useFill){options.color=PDFLib.rgb(fill.r,fill.g,fill.b);options.opacity=.28;}
-   if(type==='rect')p.drawRectangle(options);
-   else if(type==='circle')p.drawEllipse({...options,x:x+w/2,y:y+h/2,xScale:w/2,yScale:h/2});
-   else if(type==='line')p.drawLine({start:{x,y:y+h/2},end:{x:x+w,y:y+h/2},thickness:sw,color:PDFLib.rgb(stroke.r,stroke.g,stroke.b)});
-   else if(type==='arrow'){
-    const c=PDFLib.rgb(stroke.r,stroke.g,stroke.b),sx=x,sy=y+h/2,ex=x+w,ey=y+h/2,head=Math.min(18,Math.max(8,w*.18)),angle=Math.PI/6;
-    p.drawLine({start:{x:sx,y:sy},end:{x:ex,y:ey},thickness:sw,color:c});
-    p.drawLine({start:{x:ex,y:ey},end:{x:ex-head*Math.cos(angle),y:ey+head*Math.sin(angle)},thickness:sw,color:c});
-    p.drawLine({start:{x:ex,y:ey},end:{x:ex-head*Math.cos(angle),y:ey-head*Math.sin(angle)},thickness:sw,color:c});
-   }
-   status('shapeStatus','در حال ترسیم روی صفحه '+(idx+1)+' از '+chosen.length+'…');
-  }
-  const base=f.name.replace(/\.pdf$/i,'')||'document';save(new Blob([await doc.save()],{type:'application/pdf'}),base+'-with-shapes.pdf');
-  status('shapeStatus','شکل روی '+chosen.length+' صفحه درج شد و فایل خروجی آماده دریافت است.');
- }catch(e){status('shapeStatus','خطا: '+(e.message||'ترسیم شکل انجام نشد.'))}
- finally{b.disabled=false}
+ try{pdfLib();const f=shapeFile.files&&shapeFile.files[0];if(!f)throw Error('ابتدا فایل PDF را انتخاب کنید.');
+ const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer()),pages=doc.getPages(),chosen=$('shapePage').value==='all'?pages.map((_,i)=>i):[Number($('shapePage').value)];
+ if(chosen.some(i=>!Number.isInteger(i)||i<0||i>=pages.length))throw Error('صفحه مقصد معتبر نیست.');
+ const xPct=Math.max(0,Math.min(100,Number($('shapeX').value)||0)),yPct=Math.max(0,Math.min(100,Number($('shapeY').value)||0)),wPct=Math.max(1,Math.min(100-xPct,Number($('shapeW').value)||1)),hPct=Math.max(1,Math.min(100-yPct,Number($('shapeH').value)||1)),sw=Math.max(.5,Math.min(20,Number($('shapeStrokeWidth').value)||2)),stroke=shapeColor($('shapeStroke').value),fill=shapeColor($('shapeFill').value),useFill=$('shapeUseFill').checked,type=$('shapeType').value;
+ for(const idx of chosen){const p=pages[idx],{width:W,height:H}=p.getSize(),x=W*xPct/100,y=H-H*yPct/100-H*hPct/100,w=W*wPct/100,h=H*hPct/100,options={x,y,width:w,height:h,borderColor:PDFLib.rgb(stroke.r,stroke.g,stroke.b),borderWidth:sw,borderOpacity:1};
+ if(useFill){options.color=PDFLib.rgb(fill.r,fill.g,fill.b);options.opacity=.22;}
+ if(type==='rect')p.drawRectangle(options);else if(type==='circle')p.drawEllipse({...options,x:x+w/2,y:y+h/2,xScale:w/2,yScale:h/2});else if(type==='line')p.drawLine({start:{x,y:y+h/2},end:{x:x+w,y:y+h/2},thickness:sw,color:PDFLib.rgb(stroke.r,stroke.g,stroke.b)});else if(type==='arrow'){const c=PDFLib.rgb(stroke.r,stroke.g,stroke.b),ex=x+w,ey=y+h/2,head=Math.min(18,Math.max(8,w*.18)),angle=Math.PI/6;p.drawLine({start:{x,y:ey},end:{x:ex,y:ey},thickness:sw,color:c});p.drawLine({start:{x:ex,y:ey},end:{x:ex-head*Math.cos(angle),y:ey+head*Math.sin(angle)},thickness:sw,color:c});p.drawLine({start:{x:ex,y:ey},end:{x:ex-head*Math.cos(angle),y:ey-head*Math.sin(angle)},thickness:sw,color:c});}
+ status('shapeStatus','در حال ترسیم روی صفحه '+(idx+1)+' از '+chosen.length+'…');}
+ const base=f.name.replace(/\.pdf$/i,'')||'document';save(new Blob([await doc.save()],{type:'application/pdf'}),base+'-with-shapes.pdf');status('shapeStatus','شکل روی '+chosen.length+' صفحه درج شد و فایل خروجی آماده دریافت است.');
+ }catch(e){status('shapeStatus','خطا: '+(e.message||'ترسیم شکل انجام نشد.'));}finally{b.disabled=false;}
 };
-
 const overlayFile=$('addTextPdfFile'),overlayPage=$('pdfOverlayPage');
 overlayFile.addEventListener('change',async()=>{
  overlayPage.innerHTML='<option value="all">تمام صفحات</option>';
