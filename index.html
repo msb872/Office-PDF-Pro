@@ -58,6 +58,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 .hero:after{display:none}
 @media(max-width:900px){.dashboard-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.dashboard-panel{padding:15px;border-radius:17px}.dashboard-menu{grid-template-columns:1fr;gap:9px}.dashboard-menu button{min-height:82px;padding:13px}.dashboard-search{margin:16px 0 13px}.dashboard-search kbd{display:none}.dashboard-heading .muted{font-size:11px}.hero .hero-mark{width:54px;height:54px;font-size:17px}}
+.guide-block{background:#f8faff;border:1px solid #e3eaf4;border-radius:13px;padding:15px;margin:12px 0}.guide-block h3{font-size:14px;color:#234b85;margin:0 0 8px}.guide-block ul,.guide-block ol{margin:0;padding-right:22px;color:#52627d;font-size:12px;line-height:2.1}.lang-en .guide-block ul,.lang-en .guide-block ol{padding-right:0;padding-left:22px}.guide-block p{margin:0}
 .nup-preview-cell{min-width:0;min-height:0;border:1px solid #d9e0ea;border-radius:3px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#9aa6b8;font-size:13px}.nup-preview-cell canvas{width:100%;height:100%;object-fit:contain;display:block}.nup-preview-cell span{font-size:11px;color:#8b97a9}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -70,9 +71,9 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 </head>
 <body>
 <div class="layout"><div class="content"><main>
-<section class="hero"><div><small style="color:#dce8ff;font-size:11px">نسخه وب پیشرفته · PWA</small><h1 id="heroTitle">مدیریت هوشمند اسناد</h1><p id="heroDescription">ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.</p></div><div class="hero-mark" aria-hidden="true">PDF</div></section>
+<section class="hero"><div><h1 id="heroTitle">مدیریت هوشمند اسناد</h1><p id="heroDescription">ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.</p></div><div class="hero-mark" aria-hidden="true">PDF</div></section>
 <section id="dashboardPanel" class="dashboard-panel">
-<div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۱ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۱ ابزار</span></div>
+<div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۲ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۲ ابزار</span></div>
 <label class="dashboard-search"><span aria-hidden="true">⌕</span><input id="dashboardSearch" type="search" placeholder="جست‌وجوی ابزار؛ مثلاً فشرده‌سازی یا اسکن…" autocomplete="off" aria-label="جست‌وجوی ابزارها"><kbd>جست‌وجو</kbd></label>
 <div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
 <div class="dashboard-menu">
@@ -87,6 +88,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-open-target="8"><span>▤</span><strong>چاپ چند صفحه در یک برگ</strong><small>چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4</small></button>
 <button data-open-target="9"><span>▧</span><strong>ساخت PDF از چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
 <button data-open-target="10"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
+<button data-open-target="11"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
 </div></section>
 <div class="grid">
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
@@ -136,11 +138,16 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="row"><button class="btn" id="combineDocs">ترکیب فایل‌ها و دریافت PDF</button></div><div class="status" id="combineDocsStatus"></div>
 </section>
 <section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ابزار افزودن متن به PDF، متن را به‌صورت لایه روی صفحات درج می‌کند و ویرایش مستقیم متن اصلی PDF را انجام نمی‌دهد.</p></section>
+<section class="card full"><h2>۱۲. راهنمای استفاده از برنامه</h2><p class="muted">این راهنما برای آشنایی سریع با ابزارهاست. از منوی سمت راست یا کارت‌های صفحه اصلی، ابزار موردنظر را باز کنید.</p>
+<div class="guide-block"><h3>شروع کار</h3><ol><li>ابزار موردنظر را از داشبورد انتخاب کنید.</li><li>فایل یا تصاویر را از دستگاه انتخاب کنید.</li><li>تنظیمات دلخواه را انجام دهید و در صورت وجود، پیش‌نمایش را بررسی کنید.</li><li>دکمه پردازش یا ساخت خروجی را بزنید و فایل نهایی را ذخیره کنید.</li></ol></div>
+<div class="guide-block"><h3>راهنمای ابزارها</h3><ul><li><b>مدیریت صفحات PDF:</b> یک یا چند PDF بارگذاری کنید؛ صفحه‌ها را انتخاب، جابه‌جا، بچرخانید یا حذف کنید و خروجی بگیرید.</li><li><b>تبدیل تصویر به PDF:</b> تصاویر JPG، PNG یا WebP را انتخاب کنید؛ ترتیب و کیفیت آن‌ها را تنظیم و PDF بسازید.</li><li><b>فشرده‌سازی PDF:</b> فایل را انتخاب کنید، وضوح و کیفیت را تعیین کنید و حجم فایل اصلی و برآورد خروجی را مقایسه کنید.</li><li><b>تبدیل PDF به تصویر:</b> وضوح ۳۰۰، ۴۵۰ یا ۶۰۰ DPI را انتخاب کنید؛ صفحات به‌صورت تصاویر PNG در فایل ZIP دریافت می‌شوند.</li><li><b>ابزارهای تکمیلی PDF:</b> بازه صفحات را برای استخراج وارد کنید، PDF را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.</li><li><b>اسکن با دوربین و اسکنر هوشمند:</b> از سند عکس بگیرید یا تصویر را بارگذاری کنید؛ در صورت امکان گوشه‌ها را اصلاح و خروجی PDF تهیه کنید.</li><li><b>افزودن متن به PDF:</b> متن، اندازه، رنگ، صفحه مقصد و محل درج را انتخاب کنید. متن به‌صورت لایه تصویری اضافه می‌شود.</li><li><b>چاپ چند صفحه در یک برگ:</b> فایل PDF، Word (DOCX)، TXT یا تصویر را انتخاب کنید؛ تعداد صفحات در هر برگ و جهت کاغذ را تنظیم و PDF آماده چاپ بسازید.</li><li><b>ساخت PDF از چند سند و تصویر:</b> چند فایل PDF و تصویر را با ترتیب انتخاب‌شده در یک PDF ترکیب کنید.</li></ul></div>
+<div class="guide-block"><h3>نکات مهم</h3><ul><li>برای بهترین نتیجه، از فایل‌های سالم و بدون رمز عبور استفاده کنید.</li><li>فشرده‌سازی شدید یا وضوح پایین ممکن است خوانایی نوشته‌ها و جزئیات تصاویر را کاهش دهد.</li><li>در فشرده‌سازی PDF، صفحات به تصویر تبدیل می‌شوند؛ بنابراین متن خروجی قابل جست‌وجو یا انتخاب نخواهد بود.</li><li>درج متن روی PDF نیز به‌صورت لایه تصویری است و متن اصلی سند را ویرایش نمی‌کند.</li><li>برای فایل‌های بزرگ، حافظه آزاد و قدرت دستگاه اهمیت دارد؛ بهتر است سایر زبانه‌های سنگین مرورگر را ببندید.</li><li>فایل خروجی را پس از دریافت باز کنید و صفحات آن را پیش از چاپ بررسی کنید.</li></ul></div>
+<div class="guide-block"><h3>پیشنهاد برای استفاده بهتر</h3><p class="muted">نام فایل‌ها را پیش از پردازش مرتب کنید، صفحات را در پیش‌نمایش کنترل کنید و برای اسناد مهم، نسخه اصلی را جداگانه نگه دارید. اگر نتیجه مطلوب نبود، تنظیمات کیفیت یا وضوح را تغییر دهید و دوباره خروجی بگیرید.</p></div></section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
 <aside class="sidebar"><button class="btn secondary" id="languageToggle" type="button" style="justify-content:center">🌐 English</button><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="dashboard">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
-<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">▤　چاپ چند صفحه در یک برگ</button><button data-target="9">▧　ساخت PDF از چند سند و تصویر</button><button data-target="10">ⓘ　درباره برنامه</button></aside></div>
+<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">▤　چاپ چند صفحه در یک برگ</button><button data-target="9">▧　ساخت PDF از چند سند و تصویر</button><button data-target="10">ⓘ　درباره برنامه</button><button data-target="11">❔　راهنمای استفاده</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
@@ -556,8 +563,27 @@ $('applyPdfText').onclick=async()=>{
 
 (function(){
 const translations={
+'فایل خروجی را پس از دریافت باز کنید و صفحات آن را پیش از چاپ بررسی کنید.':'Open the output file and review its pages before printing.',
+'برای فایل‌های بزرگ، حافظه آزاد و قدرت دستگاه اهمیت دارد؛ بهتر است سایر زبانه‌های سنگین مرورگر را ببندید.':'Large files require sufficient device memory and processing power; close other demanding browser tabs.',
+'درج متن روی PDF نیز به‌صورت لایه تصویری است و متن اصلی سند را ویرایش نمی‌کند.':'Text added to a PDF is an image overlay and does not edit the document\'s original text.',
+'در فشرده‌سازی PDF، صفحات به تصویر تبدیل می‌شوند؛ بنابراین متن خروجی قابل جست‌وجو یا انتخاب نخواهد بود.':'PDF compression rasterizes pages, so output text cannot be searched or selected.',
+'فشرده‌سازی شدید یا وضوح پایین ممکن است خوانایی نوشته‌ها و جزئیات تصاویر را کاهش دهد.':'Heavy compression or low resolution may reduce text readability and image detail.',
+'برای بهترین نتیجه، از فایل‌های سالم و بدون رمز عبور استفاده کنید.':'For best results, use valid files without password protection.',
+'نام فایل‌ها را پیش از پردازش مرتب کنید، صفحات را در پیش‌نمایش کنترل کنید و برای اسناد مهم، نسخه اصلی را جداگانه نگه دارید. اگر نتیجه مطلوب نبود، تنظیمات کیفیت یا وضوح را تغییر دهید و دوباره خروجی بگیرید.':'Organize file names before processing, review pages in the preview, and keep a separate original copy of important documents. If the result is not satisfactory, adjust quality or resolution and try again.',
+'پیشنهاد برای استفاده بهتر':'Tips for Better Results',
+'نکات مهم':'Important Notes',
+'راهنمای ابزارها':'Tool Guide',
+'دکمه پردازش یا ساخت خروجی را بزنید و فایل نهایی را ذخیره کنید.':'Run the tool and save the resulting file.',
+'تنظیمات دلخواه را انجام دهید و در صورت وجود، پیش‌نمایش را بررسی کنید.':'Adjust the settings and review the preview if available.',
+'فایل یا تصاویر را از دستگاه انتخاب کنید.':'Select files or images from your device.',
+'ابزار موردنظر را از داشبورد انتخاب کنید.':'Choose a tool from the dashboard.',
+'شروع کار':'Getting Started',
+'این راهنما برای آشنایی سریع با ابزارهاست. از منوی سمت راست یا کارت‌های صفحه اصلی، ابزار موردنظر را باز کنید.':'Use this guide to get familiar with the tools. Open a tool from the sidebar or dashboard cards.',
+'۱۲. راهنمای استفاده از برنامه':'12. User Guide',
+'آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی':'Step-by-step tool instructions and useful tips',
+'راهنمای استفاده':'User Guide',
 'نسخه وب پیشرفته · PWA':'Advanced Web Version · PWA','مدیریت هوشمند اسناد':'Smart Document Management','ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.':'Find the tool you need and open it with one click.',
-'همه ابزارها':'All Tools','۱۱ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'11 tools to manage, convert and edit documents','۱۱ ابزار':'11 tools',
+'همه ابزارها':'All Tools','۱۱ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'11 tools to manage, convert and edit documents','۱۱ ابزار':'11 tools','۱۲ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'12 tools to manage, convert and edit documents','۱۲ ابزار':'12 tools',
 'جست‌وجوی ابزار؛ مثلاً فشرده‌سازی یا اسکن…':'Search tools, e.g. compress or scan…','جست‌وجو':'Search','جست‌وجوی ابزارها':'Search tools','ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.':'No tools found. Try another search.',
 'ادغام و مدیریت صفحات PDF':'Merge & Manage PDF Pages','ترکیب فایل‌ها، جابه‌جایی و حذف صفحات':'Merge files, reorder and delete pages','تبدیل تصویر به PDF':'Image to PDF','ساخت PDF از تصاویر و کاهش حجم':'Create PDFs from images and reduce file size','فشرده‌سازی PDF':'Compress PDF','کاهش حجم و تنظیم کیفیت خروجی':'Reduce file size and adjust output quality','تبدیل PDF به تصویر':'PDF to Images','استخراج صفحات به‌صورت تصویر':'Export pages as images','ابزارهای تکمیلی PDF':'Additional PDF Tools','استخراج، تقسیم و شماره‌گذاری صفحات':'Extract, split and number pages','اسکن با دوربین':'Scan with Camera','گرفتن عکس از سند با دوربین':'Capture a document with your camera','اسکنر هوشمند':'Smart Scanner','اصلاح گوشه‌ها و ساخت PDF اسکن':'Correct corners and create a scanned PDF','افزودن متن به PDF':'Add Text to PDF','درج متن فارسی یا انگلیسی روی یک صفحه یا همه صفحات':'Add text to one or all pages','چاپ چند صفحه در یک برگ':'Multiple Pages per Sheet','چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4':'Arrange 2, 4, 6 or 8 pages on each A4 sheet','ساخت PDF از چند سند و تصویر':'Create PDF from Multiple Files','ترکیب چند فایل PDF و تصویر در یک سند':'Combine PDF and image files into one document','درباره برنامه':'About',
 'منوی اصلی':'Main Menu','داشبورد':'Dashboard','⌂　داشبورد':'⌂　Dashboard','▣　ادغام PDF':'▣　Merge PDF','▧　تصویر به PDF':'▧　Image to PDF','▤　فشرده‌سازی PDF':'▤　Compress PDF','▧　PDF به تصویر':'▧　PDF to Images','▤　ابزارهای تکمیلی PDF':'▤　Additional PDF Tools','▣　اسکن با دوربین':'▣　Scan with Camera','▢　اسکنر هوشمند':'▢　Smart Scanner','✎　افزودن متن به PDF':'✎　Add Text to PDF','▤　چاپ چند صفحه در یک برگ':'▤　Multiple Pages per Sheet','▧　ساخت PDF از چند سند و تصویر':'▧　Create PDF from Multiple Files','ⓘ　درباره برنامه':'ⓘ　About','ادغام PDF':'Merge PDF','تصویر به PDF':'Image to PDF','PDF به تصویر':'PDF to Images','نصب / راهنمای نصب':'Install / Installation Help',
