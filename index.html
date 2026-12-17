@@ -85,11 +85,11 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
 <button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
 <button data-open-target="7"><span>✎</span><strong>افزودن متن به PDF</strong><small>درج متن فارسی یا انگلیسی روی یک صفحه یا همه صفحات</small></button>
-<button data-open-target="8"><span>▤</span><strong>چاپ چند صفحه در یک برگ</strong><small>چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4</small></button>
-<button data-open-target="9"><span>▧</span><strong>ساخت PDF از چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
-<button data-open-target="10"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
-<button data-open-target="11"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
-<button data-open-target="12"><span>◇</span><strong>ترسیم شکل روی PDF</strong><small>رسم مستطیل، دایره، خط و فلش</small></button>
+<button data-open-target="9"><span>▤</span><strong>چاپ چند صفحه در یک برگ</strong><small>چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4</small></button>
+<button data-open-target="10"><span>▧</span><strong>ساخت PDF از چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
+<button data-open-target="11"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
+<button data-open-target="12"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
+<button data-open-target="8"><span>◇</span><strong>ترسیم شکل روی PDF</strong><small>رسم مستطیل، دایره، خط و فلش</small></button>
 </div></section>
 <div class="grid">
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
@@ -149,7 +149,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <aside class="sidebar"><button class="btn secondary" id="languageToggle" type="button" style="justify-content:center">🌐 English</button><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="dashboard">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
-<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">▤　چاپ چند صفحه در یک برگ</button><button data-target="9">▧　ساخت PDF از چند سند و تصویر</button><button data-target="10">ⓘ　درباره برنامه</button><button data-target="11">❔　راهنمای استفاده</button><button data-target="12">◇　ترسیم شکل روی PDF</button></aside></div>
+<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="9">▤　چاپ چند صفحه در یک برگ</button><button data-target="10">▧　ساخت PDF از چند سند و تصویر</button><button data-target="11">ⓘ　درباره برنامه</button><button data-target="12">❔　راهنمای استفاده</button><button data-target="8">◇　ترسیم شکل روی PDF</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
@@ -508,10 +508,10 @@ $('smartRecommend').onclick=()=>{
  convert:{tool:1,title:'تبدیل تصویر به PDF',detail:type==='docx'||type==='txt'?'برای Word و TXT از ابزار چاپ چند صفحه در یک برگ استفاده کنید تا ابتدا به PDF تبدیل شوند.':'برای تبدیل تصاویر به PDF از این ابزار استفاده کنید.',types:['image','docx','txt']},
  compress:{tool:2,title:'فشرده‌سازی PDF',detail:'وضوح و کیفیت را تنظیم کنید؛ توجه داشته باشید که متن خروجی تصویری و غیرقابل جست‌وجو می‌شود.',types:['pdf']},
  image:{tool:3,title:'تبدیل PDF به تصویر',detail:'صفحات PDF را با وضوح دلخواه به تصاویر PNG تبدیل کنید.',types:['pdf']},
- print:{tool:8,title:'چاپ چند صفحه در یک برگ',detail:'PDF، DOCX، TXT یا تصویر را انتخاب و چیدمان ۲، ۴، ۶ یا ۸ صفحه را تنظیم کنید.',types:['pdf','docx','txt','image']},
- annotate:{tool:12,title:'ترسیم شکل روی PDF',detail:'برای رسم مستطیل، دایره، خط و فلش روی PDF این ابزار را باز کنید؛ برای افزودن نوشته از ابزار افزودن متن استفاده کنید.',types:['pdf']},
+ print:{tool:9,title:'چاپ چند صفحه در یک برگ',detail:'PDF، DOCX، TXT یا تصویر را انتخاب و چیدمان ۲، ۴، ۶ یا ۸ صفحه را تنظیم کنید.',types:['pdf','docx','txt','image']},
+ annotate:{tool:8,title:'ترسیم شکل روی PDF',detail:'برای رسم مستطیل، دایره، خط و فلش روی PDF این ابزار را باز کنید؛ برای افزودن نوشته از ابزار افزودن متن استفاده کنید.',types:['pdf']},
  scan:{tool:6,title:'اسکنر هوشمند',detail:'تصویر سند را بارگذاری کنید تا گوشه‌ها اصلاح و خروجی PDF ساخته شود.',types:['image','unknown']},
- merge:{tool:9,title:'ساخت PDF از چند سند و تصویر',detail:'چند فایل PDF و تصویر را به ترتیب دلخواه در یک PDF ترکیب کنید.',types:['pdf','image']},
+ merge:{tool:10,title:'ساخت PDF از چند سند و تصویر',detail:'چند فایل PDF و تصویر را به ترتیب دلخواه در یک PDF ترکیب کنید.',types:['pdf','image']},
  extract:{tool:4,title:'ابزارهای تکمیلی PDF',detail:'بازه صفحات را استخراج کنید، فایل را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.',types:['pdf']}
  };
  let r=routes[goal];
