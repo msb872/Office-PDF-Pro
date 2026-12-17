@@ -58,7 +58,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 .hero:after{display:none}
 @media(max-width:900px){.dashboard-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.dashboard-panel{padding:15px;border-radius:17px}.dashboard-menu{grid-template-columns:1fr;gap:9px}.dashboard-menu button{min-height:82px;padding:13px}.dashboard-search{margin:16px 0 13px}.dashboard-search kbd{display:none}.dashboard-heading .muted{font-size:11px}.hero .hero-mark{width:54px;height:54px;font-size:17px}}
-.guide-block{background:#f8faff;border:1px solid #e3eaf4;border-radius:13px;padding:15px;margin:12px 0}.guide-block h3{font-size:14px;color:#234b85;margin:0 0 8px}.guide-block ul,.guide-block ol{margin:0;padding-right:22px;color:#52627d;font-size:12px;line-height:2.1}.lang-en .guide-block ul,.lang-en .guide-block ol{padding-right:0;padding-left:22px}.guide-block p{margin:0}
+.smart-guide{background:#f4f8ff;border:1px solid #dce7f7;border-radius:15px;padding:16px;margin:17px 0}.smart-guide h3{margin:0 0 5px;color:#234b85;font-size:15px}.smart-guide .row{align-items:center}.smart-guide select{font:inherit;padding:9px;border:1px solid #dbe3ef;border-radius:9px;min-height:42px;max-width:100%}.smart-guide #smartGuideResult{background:#fff;border-radius:10px;padding:10px;margin-top:8px;min-height:40px}.guide-block{background:#f8faff;border:1px solid #e3eaf4;border-radius:13px;padding:15px;margin:12px 0}.guide-block h3{font-size:14px;color:#234b85;margin:0 0 8px}.guide-block ul,.guide-block ol{margin:0;padding-right:22px;color:#52627d;font-size:12px;line-height:2.1}.lang-en .guide-block ul,.lang-en .guide-block ol{padding-right:0;padding-left:22px}.guide-block p{margin:0}
 .nup-preview-cell{min-width:0;min-height:0;border:1px solid #d9e0ea;border-radius:3px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#9aa6b8;font-size:13px}.nup-preview-cell canvas{width:100%;height:100%;object-fit:contain;display:block}.nup-preview-cell span{font-size:11px;color:#8b97a9}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -73,9 +73,9 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="layout"><div class="content"><main>
 <section class="hero"><div><h1 id="heroTitle">مدیریت هوشمند اسناد</h1><p id="heroDescription">ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.</p></div><div class="hero-mark" aria-hidden="true">PDF</div></section>
 <section id="dashboardPanel" class="dashboard-panel">
-<div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۲ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۲ ابزار</span></div>
+<div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۳ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۳ ابزار</span></div>
 <label class="dashboard-search"><span aria-hidden="true">⌕</span><input id="dashboardSearch" type="search" placeholder="جست‌وجوی ابزار؛ مثلاً فشرده‌سازی یا اسکن…" autocomplete="off" aria-label="جست‌وجوی ابزارها"><kbd>جست‌وجو</kbd></label>
-<div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
+<div class="smart-guide"><h3>راهنمای هوشمند انتخاب ابزار</h3><p class="muted">نوع فایل و کاری را که می‌خواهید انجام دهید انتخاب کنید تا ابزار مناسب پیشنهاد شود.</p><div class="row"><label for="smartFileType">نوع فایل</label><select id="smartFileType"><option value="pdf">PDF</option><option value="image">تصویر</option><option value="docx">Word (DOCX)</option><option value="txt">متن (TXT)</option><option value="unknown">مطمئن نیستم</option></select><label for="smartGoal">هدف شما</label><select id="smartGoal"><option value="edit">مدیریت یا مرتب‌سازی صفحات</option><option value="convert">تبدیل به PDF</option><option value="compress">کاهش حجم</option><option value="image">تبدیل صفحات به تصویر</option><option value="print">چاپ چند صفحه در یک برگ</option><option value="annotate">افزودن متن یا شکل</option><option value="scan">اسکن سند کاغذی</option><option value="merge">ترکیب چند فایل</option><option value="extract">استخراج یا تقسیم صفحات</option></select><button class="btn" id="smartRecommend">پیشنهاد ابزار</button></div><div id="smartGuideResult" class="muted" aria-live="polite">پس از انتخاب نوع فایل و هدف، پیشنهاد مناسب اینجا نمایش داده می‌شود.</div></div><div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
 <div class="dashboard-menu">
 <button data-open-target="0"><span>▣</span><strong>ادغام و مدیریت صفحات PDF</strong><small>ترکیب فایل‌ها، جابه‌جایی و حذف صفحات</small></button>
 <button data-open-target="1"><span>▧</span><strong>تبدیل تصویر به PDF</strong><small>ساخت PDF از تصاویر و کاهش حجم</small></button>
@@ -89,6 +89,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-open-target="9"><span>▧</span><strong>ساخت PDF از چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
 <button data-open-target="10"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
 <button data-open-target="11"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
+<button data-open-target="12"><span>◇</span><strong>ترسیم شکل روی PDF</strong><small>رسم مستطیل، دایره، خط و فلش</small></button>
 </div></section>
 <div class="grid">
 <section class="card"><h2>۱. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
@@ -118,6 +119,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="row"><label for="pdfOverlayPage">صفحه مقصد</label><select id="pdfOverlayPage"><option value="all">تمام صفحات</option></select><label for="pdfOverlaySize">اندازه متن</label><input id="pdfOverlaySize" type="number" min="10" max="48" value="18" style="width:76px;padding:9px;border:1px solid #dbe3ef;border-radius:9px"></div>
 <div class="row"><label for="pdfOverlayPosition">محل درج</label><select id="pdfOverlayPosition"><option value="bottom-center">پایین وسط</option><option value="bottom-right">پایین راست</option><option value="top-center">بالا وسط</option><option value="top-right">بالا راست</option><option value="center">وسط صفحه</option></select><label for="pdfOverlayColor">رنگ متن</label><input id="pdfOverlayColor" type="color" value="#17233d" style="width:48px;height:40px"></div>
 <button class="btn" id="applyPdfText">درج متن و دریافت PDF</button><div class="status" id="pdfTextStatus"></div></section>
+<section class="card full"><h2>۱۳. افزودن و ترسیم شکل روی PDF</h2><p class="muted">روی صفحه PDF مستطیل، دایره، خط یا فلش رسم کنید. می‌توانید رنگ، ضخامت خط، رنگ داخل شکل، صفحه مقصد و اندازه و محل شکل را تنظیم کنید. شکل‌ها به‌صورت عناصر گرافیکی روی PDF قرار می‌گیرند.</p><label for="shapePdfFile">انتخاب فایل PDF</label><input class="file" id="shapePdfFile" type="file" accept="application/pdf"><div class="row"><label for="shapeType">نوع شکل</label><select id="shapeType"><option value="rect">مستطیل</option><option value="circle">دایره / بیضی</option><option value="line">خط</option><option value="arrow">فلش</option></select><label for="shapePage">صفحه مقصد</label><select id="shapePage"><option value="all">تمام صفحات</option></select></div><div class="row"><label for="shapeX">فاصله از چپ (%)</label><input id="shapeX" type="number" min="0" max="100" value="15" style="width:76px;padding:8px"><label for="shapeY">فاصله از بالا (%)</label><input id="shapeY" type="number" min="0" max="100" value="20" style="width:76px;padding:8px"></div><div class="row"><label for="shapeW">عرض (%)</label><input id="shapeW" type="number" min="1" max="100" value="35" style="width:76px;padding:8px"><label for="shapeH">ارتفاع (%)</label><input id="shapeH" type="number" min="1" max="100" value="20" style="width:76px;padding:8px"><label for="shapeStrokeWidth">ضخامت</label><input id="shapeStrokeWidth" type="number" min="0.5" max="20" step="0.5" value="2" style="width:70px;padding:8px"></div><div class="row"><label for="shapeStroke">رنگ خط</label><input id="shapeStroke" type="color" value="#e53935" style="width:48px;height:40px"><label for="shapeFill">رنگ داخل</label><input id="shapeFill" type="color" value="#ffeb3b" style="width:48px;height:40px"><label><input id="shapeUseFill" type="checkbox"> پر کردن شکل</label></div><button class="btn" id="applyPdfShape">ترسیم شکل و دریافت PDF</button><div class="status" id="shapeStatus">ابتدا فایل PDF را انتخاب کنید.</div></section>
 <section class="card full"><h2>۹. چاپ چند صفحه در یک برگ</h2>
 <p class="muted">فایل‌های PDF، Word (DOCX)، متن ساده (TXT) و تصاویر JPG، PNG یا WebP را به برگه‌های A4 تبدیل و با چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ آماده چاپ کنید. فایل Word و متن پیش از چیدمان به PDF تبدیل می‌شوند.</p>
 <div class="row"><label for="nupPdfFile">انتخاب فایل (PDF، DOCX، TXT یا تصویر)</label><input class="file" id="nupPdfFile" type="file" accept="application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.txt,text/plain,image/jpeg,image/png,image/webp"></div>
@@ -140,14 +142,14 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ابزار افزودن متن به PDF، متن را به‌صورت لایه روی صفحات درج می‌کند و ویرایش مستقیم متن اصلی PDF را انجام نمی‌دهد.</p></section>
 <section class="card full"><h2>۱۲. راهنمای استفاده از برنامه</h2><p class="muted">این راهنما برای آشنایی سریع با ابزارهاست. از منوی سمت راست یا کارت‌های صفحه اصلی، ابزار موردنظر را باز کنید.</p>
 <div class="guide-block"><h3>شروع کار</h3><ol><li>ابزار موردنظر را از داشبورد انتخاب کنید.</li><li>فایل یا تصاویر را از دستگاه انتخاب کنید.</li><li>تنظیمات دلخواه را انجام دهید و در صورت وجود، پیش‌نمایش را بررسی کنید.</li><li>دکمه پردازش یا ساخت خروجی را بزنید و فایل نهایی را ذخیره کنید.</li></ol></div>
-<div class="guide-block"><h3>راهنمای ابزارها</h3><ul><li><b>مدیریت صفحات PDF:</b> یک یا چند PDF بارگذاری کنید؛ صفحه‌ها را انتخاب، جابه‌جا، بچرخانید یا حذف کنید و خروجی بگیرید.</li><li><b>تبدیل تصویر به PDF:</b> تصاویر JPG، PNG یا WebP را انتخاب کنید؛ ترتیب و کیفیت آن‌ها را تنظیم و PDF بسازید.</li><li><b>فشرده‌سازی PDF:</b> فایل را انتخاب کنید، وضوح و کیفیت را تعیین کنید و حجم فایل اصلی و برآورد خروجی را مقایسه کنید.</li><li><b>تبدیل PDF به تصویر:</b> وضوح ۳۰۰، ۴۵۰ یا ۶۰۰ DPI را انتخاب کنید؛ صفحات به‌صورت تصاویر PNG در فایل ZIP دریافت می‌شوند.</li><li><b>ابزارهای تکمیلی PDF:</b> بازه صفحات را برای استخراج وارد کنید، PDF را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.</li><li><b>اسکن با دوربین و اسکنر هوشمند:</b> از سند عکس بگیرید یا تصویر را بارگذاری کنید؛ در صورت امکان گوشه‌ها را اصلاح و خروجی PDF تهیه کنید.</li><li><b>افزودن متن به PDF:</b> متن، اندازه، رنگ، صفحه مقصد و محل درج را انتخاب کنید. متن به‌صورت لایه تصویری اضافه می‌شود.</li><li><b>چاپ چند صفحه در یک برگ:</b> فایل PDF، Word (DOCX)، TXT یا تصویر را انتخاب کنید؛ تعداد صفحات در هر برگ و جهت کاغذ را تنظیم و PDF آماده چاپ بسازید.</li><li><b>ساخت PDF از چند سند و تصویر:</b> چند فایل PDF و تصویر را با ترتیب انتخاب‌شده در یک PDF ترکیب کنید.</li></ul></div>
+<div class="guide-block"><h3>راهنمای ابزارها</h3><ul><li><b>مدیریت صفحات PDF:</b> یک یا چند PDF بارگذاری کنید؛ صفحه‌ها را انتخاب، جابه‌جا، بچرخانید یا حذف کنید و خروجی بگیرید.</li><li><b>تبدیل تصویر به PDF:</b> تصاویر JPG، PNG یا WebP را انتخاب کنید؛ ترتیب و کیفیت آن‌ها را تنظیم و PDF بسازید.</li><li><b>فشرده‌سازی PDF:</b> فایل را انتخاب کنید، وضوح و کیفیت را تعیین کنید و حجم فایل اصلی و برآورد خروجی را مقایسه کنید.</li><li><b>تبدیل PDF به تصویر:</b> وضوح ۳۰۰، ۴۵۰ یا ۶۰۰ DPI را انتخاب کنید؛ صفحات به‌صورت تصاویر PNG در فایل ZIP دریافت می‌شوند.</li><li><b>ابزارهای تکمیلی PDF:</b> بازه صفحات را برای استخراج وارد کنید، PDF را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.</li><li><b>اسکن با دوربین و اسکنر هوشمند:</b> از سند عکس بگیرید یا تصویر را بارگذاری کنید؛ در صورت امکان گوشه‌ها را اصلاح و خروجی PDF تهیه کنید.</li><li><b>افزودن متن به PDF:</b> متن، اندازه، رنگ، صفحه مقصد و محل درج را انتخاب کنید. متن به‌صورت لایه تصویری اضافه می‌شود.</li><li><b>ترسیم شکل روی PDF:</b> نوع شکل، صفحه مقصد، موقعیت و ابعاد را تعیین کنید و رنگ و ضخامت خطوط را تنظیم کنید.</li><li><b>چاپ چند صفحه در یک برگ:</b> فایل PDF، Word (DOCX)، TXT یا تصویر را انتخاب کنید؛ تعداد صفحات در هر برگ و جهت کاغذ را تنظیم و PDF آماده چاپ بسازید.</li><li><b>ساخت PDF از چند سند و تصویر:</b> چند فایل PDF و تصویر را با ترتیب انتخاب‌شده در یک PDF ترکیب کنید.</li></ul></div>
 <div class="guide-block"><h3>نکات مهم</h3><ul><li>برای بهترین نتیجه، از فایل‌های سالم و بدون رمز عبور استفاده کنید.</li><li>فشرده‌سازی شدید یا وضوح پایین ممکن است خوانایی نوشته‌ها و جزئیات تصاویر را کاهش دهد.</li><li>در فشرده‌سازی PDF، صفحات به تصویر تبدیل می‌شوند؛ بنابراین متن خروجی قابل جست‌وجو یا انتخاب نخواهد بود.</li><li>درج متن روی PDF نیز به‌صورت لایه تصویری است و متن اصلی سند را ویرایش نمی‌کند.</li><li>برای فایل‌های بزرگ، حافظه آزاد و قدرت دستگاه اهمیت دارد؛ بهتر است سایر زبانه‌های سنگین مرورگر را ببندید.</li><li>فایل خروجی را پس از دریافت باز کنید و صفحات آن را پیش از چاپ بررسی کنید.</li></ul></div>
 <div class="guide-block"><h3>پیشنهاد برای استفاده بهتر</h3><p class="muted">نام فایل‌ها را پیش از پردازش مرتب کنید، صفحات را در پیش‌نمایش کنترل کنید و برای اسناد مهم، نسخه اصلی را جداگانه نگه دارید. اگر نتیجه مطلوب نبود، تنظیمات کیفیت یا وضوح را تغییر دهید و دوباره خروجی بگیرید.</p></div></section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
 <aside class="sidebar"><button class="btn secondary" id="languageToggle" type="button" style="justify-content:center">🌐 English</button><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="dashboard">⌂　داشبورد</button><button data-target="0">▣　ادغام PDF</button>
 <button data-target="1">▧　تصویر به PDF</button><button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
-<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">▤　چاپ چند صفحه در یک برگ</button><button data-target="9">▧　ساخت PDF از چند سند و تصویر</button><button data-target="10">ⓘ　درباره برنامه</button><button data-target="11">❔　راهنمای استفاده</button></aside></div>
+<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button><button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">▤　چاپ چند صفحه در یک برگ</button><button data-target="9">▧　ساخت PDF از چند سند و تصویر</button><button data-target="10">ⓘ　درباره برنامه</button><button data-target="11">❔　راهنمای استفاده</button><button data-target="12">◇　ترسیم شکل روی PDF</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
@@ -497,6 +499,65 @@ $('combineDocs').onclick=async()=>{
   status('combineDocsStatus',files.length+' فایل با مجموع '+done+' صفحه/تصویر ترکیب شد.');
  }catch(e){status('combineDocsStatus','خطا: '+e.message)}finally{b.disabled=false}
 };
+
+// راهنمای هوشمند: پیشنهاد ابزار بر اساس نوع فایل و هدف
+$('smartRecommend').onclick=()=>{
+ const type=$('smartFileType').value,goal=$('smartGoal').value;
+ const routes={
+ edit:{tool:0,title:'مدیریت صفحات PDF',detail:'برای جابه‌جایی، چرخش، حذف یا ادغام صفحات PDF از مدیریت صفحات استفاده کنید.',types:['pdf']},
+ convert:{tool:1,title:'تبدیل تصویر به PDF',detail:type==='docx'||type==='txt'?'برای Word و TXT از ابزار چاپ چند صفحه در یک برگ استفاده کنید تا ابتدا به PDF تبدیل شوند.':'برای تبدیل تصاویر به PDF از این ابزار استفاده کنید.',types:['image','docx','txt']},
+ compress:{tool:2,title:'فشرده‌سازی PDF',detail:'وضوح و کیفیت را تنظیم کنید؛ توجه داشته باشید که متن خروجی تصویری و غیرقابل جست‌وجو می‌شود.',types:['pdf']},
+ image:{tool:3,title:'تبدیل PDF به تصویر',detail:'صفحات PDF را با وضوح دلخواه به تصاویر PNG تبدیل کنید.',types:['pdf']},
+ print:{tool:8,title:'چاپ چند صفحه در یک برگ',detail:'PDF، DOCX، TXT یا تصویر را انتخاب و چیدمان ۲، ۴، ۶ یا ۸ صفحه را تنظیم کنید.',types:['pdf','docx','txt','image']},
+ annotate:{tool:12,title:'ترسیم شکل روی PDF',detail:'برای رسم مستطیل، دایره، خط و فلش روی PDF این ابزار را باز کنید؛ برای افزودن نوشته از ابزار افزودن متن استفاده کنید.',types:['pdf']},
+ scan:{tool:6,title:'اسکنر هوشمند',detail:'تصویر سند را بارگذاری کنید تا گوشه‌ها اصلاح و خروجی PDF ساخته شود.',types:['image','unknown']},
+ merge:{tool:9,title:'ساخت PDF از چند سند و تصویر',detail:'چند فایل PDF و تصویر را به ترتیب دلخواه در یک PDF ترکیب کنید.',types:['pdf','image']},
+ extract:{tool:4,title:'ابزارهای تکمیلی PDF',detail:'بازه صفحات را استخراج کنید، فایل را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.',types:['pdf']}
+ };
+ let r=routes[goal];
+ if(type==='unknown'&&goal==='annotate')r={tool:7,title:'افزودن متن به PDF',detail:'ابتدا فایل PDF را آماده کنید؛ سپس می‌توانید متن یا شکل به آن اضافه کنید.'};
+ const typeName={pdf:'PDF',image:'تصویر',docx:'Word (DOCX)',txt:'TXT',unknown:'نامشخص'}[type];
+ $('smartGuideResult').innerHTML='<b>پیشنهاد: '+r.title+'</b><br>'+r.detail+'<br><button class="btn secondary" id="smartOpenTool" type="button">باز کردن ابزار پیشنهادی</button>';
+ $('smartOpenTool').onclick=()=>showTool(r.tool);
+};
+
+
+const shapeFile=$('shapePdfFile');
+shapeFile.addEventListener('change',async()=>{
+ $('shapePage').innerHTML='<option value="all">تمام صفحات</option>';
+ const f=shapeFile.files&&shapeFile.files[0];if(!f)return;
+ try{const d=await PDFLib.PDFDocument.load(await f.arrayBuffer());for(let i=1;i<=d.getPageCount();i++){const o=document.createElement('option');o.value=String(i-1);o.textContent='صفحه '+i;$('shapePage').append(o);}status('shapeStatus','فایل آماده است؛ '+d.getPageCount()+' صفحه شناسایی شد.');}
+ catch(e){status('shapeStatus','خواندن PDF ناموفق بود: '+e.message);}
+});
+function hexRgb(hex){const v=hex.replace('#','');return{r:parseInt(v.slice(0,2),16)/255,g:parseInt(v.slice(2,4),16)/255,b:parseInt(v.slice(4,6),16)/255};}
+$('applyPdfShape').onclick=async()=>{
+ const b=$('applyPdfShape');b.disabled=true;
+ try{
+  pdfLib();const f=shapeFile.files&&shapeFile.files[0];if(!f)throw Error('ابتدا فایل PDF را انتخاب کنید.');
+  const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer()),pages=doc.getPages(),chosen=$('shapePage').value==='all'?pages.map((_,i)=>i):[Number($('shapePage').value)];
+  const xPct=Math.max(0,Math.min(100,Number($('shapeX').value)||0)),yPct=Math.max(0,Math.min(100,Number($('shapeY').value)||0)),wPct=Math.max(1,Math.min(100,Number($('shapeW').value)||1)),hPct=Math.max(1,Math.min(100,Number($('shapeH').value)||1));
+  const sw=Math.max(.5,Math.min(20,Number($('shapeStrokeWidth').value)||2)),stroke=hexRgb($('shapeStroke').value),fill=hexRgb($('shapeFill').value),useFill=$('shapeUseFill').checked,type=$('shapeType').value;
+  for(const idx of chosen){
+   const p=pages[idx],{width:W,height:H}=p.getSize(),x=Math.min(W,W*xPct/100),y=Math.max(0,H-H*yPct/100-H*hPct/100),w=Math.min(W-x,W*wPct/100),h=Math.min(H-y,H*hPct/100);
+   const options={x,y,width:w,height:h,borderColor:PDFLib.rgb(stroke.r,stroke.g,stroke.b),borderWidth:sw,opacity:1,borderOpacity:1};
+   if(useFill){options.color=PDFLib.rgb(fill.r,fill.g,fill.b);options.opacity=.28;}
+   if(type==='rect')p.drawRectangle(options);
+   else if(type==='circle')p.drawEllipse({...options,x:x+w/2,y:y+h/2,xScale:w/2,yScale:h/2});
+   else if(type==='line')p.drawLine({start:{x,y:y+h/2},end:{x:x+w,y:y+h/2},thickness:sw,color:PDFLib.rgb(stroke.r,stroke.g,stroke.b)});
+   else if(type==='arrow'){
+    const c=PDFLib.rgb(stroke.r,stroke.g,stroke.b),sx=x,sy=y+h/2,ex=x+w,ey=y+h/2,head=Math.min(18,Math.max(8,w*.18)),angle=Math.PI/6;
+    p.drawLine({start:{x:sx,y:sy},end:{x:ex,y:ey},thickness:sw,color:c});
+    p.drawLine({start:{x:ex,y:ey},end:{x:ex-head*Math.cos(angle),y:ey+head*Math.sin(angle)},thickness:sw,color:c});
+    p.drawLine({start:{x:ex,y:ey},end:{x:ex-head*Math.cos(angle),y:ey-head*Math.sin(angle)},thickness:sw,color:c});
+   }
+   status('shapeStatus','در حال ترسیم روی صفحه '+(idx+1)+' از '+chosen.length+'…');
+  }
+  const base=f.name.replace(/\.pdf$/i,'')||'document';save(new Blob([await doc.save()],{type:'application/pdf'}),base+'-with-shapes.pdf');
+  status('shapeStatus','شکل روی '+chosen.length+' صفحه درج شد و فایل خروجی آماده دریافت است.');
+ }catch(e){status('shapeStatus','خطا: '+(e.message||'ترسیم شکل انجام نشد.'))}
+ finally{b.disabled=false}
+};
+
 const overlayFile=$('addTextPdfFile'),overlayPage=$('pdfOverlayPage');
 overlayFile.addEventListener('change',async()=>{
  overlayPage.innerHTML='<option value="all">تمام صفحات</option>';
@@ -563,6 +624,10 @@ $('applyPdfText').onclick=async()=>{
 
 (function(){
 const translations={
+'۱۳ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'13 tools to manage, convert and edit documents','۱۳ ابزار':'13 tools',
+'راهنمای هوشمند انتخاب ابزار':'Smart Tool Guide','نوع فایل و کاری را که می‌خواهید انجام دهید انتخاب کنید تا ابزار مناسب پیشنهاد شود.':'Choose your file type and goal to get a tool recommendation.','نوع فایل':'File type','هدف شما':'Your goal','پیشنهاد ابزار':'Recommend a tool','مطمئن نیستم':'Not sure','مدیریت یا مرتب‌سازی صفحات':'Manage or reorder pages','تبدیل به PDF':'Convert to PDF','کاهش حجم':'Reduce file size','تبدیل صفحات به تصویر':'Convert pages to images','چاپ چند صفحه در یک برگ':'Multiple pages per sheet','افزودن متن یا شکل':'Add text or shapes','اسکن سند کاغذی':'Scan a paper document','ترکیب چند فایل':'Merge multiple files','استخراج یا تقسیم صفحات':'Extract or split pages','پس از انتخاب نوع فایل و هدف، پیشنهاد مناسب اینجا نمایش داده می‌شود.':'Choose a file type and goal to see a recommendation.',
+'۱۳. افزودن و ترسیم شکل روی PDF':'13. Add Shapes to PDF','ترسیم شکل روی PDF':'Draw Shapes on PDF','رسم مستطیل، دایره، خط و فلش':'Draw rectangles, ellipses, lines and arrows','انتخاب فایل PDF':'Choose PDF file','نوع شکل':'Shape type','مستطیل':'Rectangle','دایره / بیضی':'Circle / Ellipse','خط':'Line','فلش':'Arrow','صفحه مقصد':'Target page','تمام صفحات':'All pages','فاصله از چپ (%)':'Left offset (%)','فاصله از بالا (%)':'Top offset (%)','عرض (%)':'Width (%)','ارتفاع (%)':'Height (%)','ضخامت':'Stroke width','رنگ خط':'Stroke color','رنگ داخل':'Fill color','پر کردن شکل':'Fill shape','ترسیم شکل و دریافت PDF':'Draw Shape and Download PDF','ابتدا فایل PDF را انتخاب کنید.':'Choose a PDF file first.',
+
 'فایل خروجی را پس از دریافت باز کنید و صفحات آن را پیش از چاپ بررسی کنید.':'Open the output file and review its pages before printing.',
 'برای فایل‌های بزرگ، حافظه آزاد و قدرت دستگاه اهمیت دارد؛ بهتر است سایر زبانه‌های سنگین مرورگر را ببندید.':'Large files require sufficient device memory and processing power; close other demanding browser tabs.',
 'درج متن روی PDF نیز به‌صورت لایه تصویری است و متن اصلی سند را ویرایش نمی‌کند.':'Text added to a PDF is an image overlay and does not edit the document\'s original text.',
