@@ -515,6 +515,9 @@ $('smartRecommend').onclick=()=>{
  extract:{tool:4,title:'ابزارهای تکمیلی PDF',detail:'بازه صفحات را استخراج کنید، فایل را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.',types:['pdf']}
  };
  let r=routes[goal];
+ if(goal==='convert'&&(type==='docx'||type==='txt'))r={tool:9,title:'چاپ چند صفحه در یک برگ',detail:'فایل DOCX یا TXT را در این ابزار انتخاب کنید تا به PDF تبدیل شود؛ برای خروجی تک‌صفحه‌ای، چیدمان را روی ۲ صفحه در هر برگ تنظیم نکنید و پس از تبدیل، فایل را بررسی کنید.'};
+ if(goal==='annotate'&&type==='image')r={tool:1,title:'تبدیل تصویر به PDF',detail:'ابتدا تصویر را به PDF تبدیل کنید؛ سپس ابزار ترسیم شکل روی PDF را برای افزودن اشکال باز کنید.'};
+ if(goal==='annotate'&&(type==='docx'||type==='txt'))r={tool:9,title:'چاپ چند صفحه در یک برگ',detail:'ابتدا فایل را از طریق این ابزار به PDF تبدیل کنید؛ سپس ابزار ترسیم شکل روی PDF را باز کنید.'};
  if(type==='unknown'&&goal==='annotate')r={tool:7,title:'افزودن متن به PDF',detail:'ابتدا فایل PDF را آماده کنید؛ سپس می‌توانید متن یا شکل به آن اضافه کنید.'};
  const typeName={pdf:'PDF',image:'تصویر',docx:'Word (DOCX)',txt:'TXT',unknown:'نامشخص'}[type];
  $('smartGuideResult').innerHTML='<b>پیشنهاد: '+r.title+'</b><br>'+r.detail+'<br><button class="btn secondary" id="smartOpenTool" type="button">باز کردن ابزار پیشنهادی</button>';
