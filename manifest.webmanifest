@@ -1,18 +1,18 @@
 {
-  "id": "./",
+  "id": "/Office-PDF-Pro/",
   "name": "Office & PDF Pro",
   "short_name": "Office PDF",
   "description": "مدیریت PDF، اسکن هوشمند و ابزارهای ویرایش PDF",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/Office-PDF-Pro/",
+  "scope": "/Office-PDF-Pro/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f3f6fc",
   "theme_color": "#14264c",
   "icons": [
-    {"src":"./icon-192.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any"},
-    {"src":"./icon-512.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any"}
+    {"src":"/Office-PDF-Pro/icon-192.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any"},
+    {"src":"/Office-PDF-Pro/icon-512.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any"}
   ]
 }
