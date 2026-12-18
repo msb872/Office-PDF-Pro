@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14264c"><meta name="description" content="ابزار مدیریت، ویرایش و تبدیل PDF">
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="mobile-web-app-capable" content="yes">
 <title>Office & PDF Pro</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -363,18 +363,28 @@ $('pdfToImages').onclick=async()=>{
  finally{if(doc)try{await doc.destroy()}catch(e){}button.disabled=false;button.textContent='تبدیل همه صفحات به تصویر';}
 };
 $('camera').onchange=()=>{const f=$('camera').files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$('scanInput').files=dt.files;$('scanInput').dispatchEvent(new Event('change'));status('camstatus','عکس دریافت شد؛ پیش‌نمایش و ابزارهای اصلاح در بخش اسکنر باز می‌شوند.');$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});};$('openScanner').onclick=()=>$('scanInput').scrollIntoView({behavior:'smooth',block:'center'});
-let installPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').textContent='نصب برنامه';});
-$('install').onclick=async()=>{
- if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;installPrompt=null;$('install').textContent='نصب / راهنمای نصب';return;}
+let installPrompt=null;
+const installButton=$('install');
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+function updateInstallButton(){if(isStandalone()){installButton.textContent='برنامه نصب شده است';installButton.disabled=true;}else{installButton.disabled=false;installButton.textContent=installPrompt?'نصب برنامه':'نصب / راهنمای نصب';}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;updateInstallButton();});
+installButton.onclick=async()=>{
+ if(isStandalone()){alert('برنامه در حال حاضر به‌صورت نصب‌شده اجرا می‌شود.');return;}
+ if(installPrompt){
+  try{await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice&&choice.outcome==='accepted')installButton.textContent='در حال نصب…';else installButton.textContent='نصب / راهنمای نصب';}
+  catch(err){installButton.textContent='نصب / راهنمای نصب';alert('درخواست نصب باز نشد. از منوی سه‌نقطه Chrome گزینه Install app را انتخاب کنید.');}
+  finally{installPrompt=null;}
+  return;
+ }
  const ua=navigator.userAgent||'';
  const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const isAndroid=/Android/i.test(ua);
- const message=isIOS?'برای نصب در آیفون یا آیپد: دکمه Share (اشتراک‌گذاری) در Safari را بزنید، سپس Add to Home Screen (افزودن به صفحه اصلی) را انتخاب کنید.':'برای نصب: منوی مرورگر را باز کنید و گزینه Install app یا Add to Home screen را انتخاب کنید. در صورت نمایش‌ندادن گزینه، صفحه را با Chrome یا مرورگر به‌روز و از طریق HTTPS باز کنید.';
+ const message=isIOS?'برای نصب در آیفون یا آیپد، در Safari دکمه Share و سپس Add to Home Screen را انتخاب کنید.':isAndroid?'در Chrome، منوی سه‌نقطهٔ بالا را باز کنید و گزینهٔ «Install app» یا «افزودن به صفحه اصلی» را بزنید. اگر گزینه را نمی‌بینید، صفحه را مستقیم در Chrome باز کنید، Chrome را به‌روز کنید و نشانی را با https باز کنید.':'از منوی مرورگر گزینه Install app یا Add to Home screen را انتخاب کنید و صفحه را با HTTPS باز کنید.';
  alert(message);
 };
-window.addEventListener('appinstalled',()=>{$('install').textContent='برنامه نصب شد';});
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.textContent='برنامه نصب شد';installButton.disabled=true;});
+if('serviceWorker'in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>reg.update()).catch(err=>console.warn('Service worker registration failed:',err));});}
+updateInstallButton();
 
 let scanSource=null,scanOriginal=null;
 const scanMsg=t=>document.getElementById('scanStatus').textContent=t;
