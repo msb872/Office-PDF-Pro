@@ -23,6 +23,12 @@ header{display:none!important}
 .sidebar button{width:100%;display:flex;align-items:center;gap:10px;text-align:right;border:0;background:transparent;color:#425675;border-radius:11px;padding:10px 12px;min-height:44px;font-size:12px}
 .sidebar button.active{background:#edf3ff;color:#214f9e;font-weight:700}
 .sidebar button:hover{background:#f2f6fd}
+/* Compact sidebar navigation */
+.sidebar{padding:7px;gap:2px}
+.sidebar .nav-title{padding:5px 9px 3px;font-size:10px}
+.sidebar button{min-height:34px;padding:5px 9px;gap:7px;border-radius:8px;font-size:11px;line-height:1.35}
+@media(max-width:760px){.sidebar{gap:3px;padding:6px}.sidebar button{min-height:36px;padding:6px 9px;font-size:11px}}
+
 .content{min-width:0}
 main{max-width:none!important;margin:0!important;padding:0!important}
 .hero{min-height:150px;display:flex;align-items:center;justify-content:space-between;padding:28px 30px;margin-bottom:20px;box-shadow:0 12px 25px #18355b12}
