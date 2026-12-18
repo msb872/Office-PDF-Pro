@@ -80,21 +80,21 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section id="dashboardPanel" class="dashboard-panel">
 <div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۴ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۴ ابزار</span></div>
 <label class="dashboard-search"><span aria-hidden="true">⌕</span><input id="dashboardSearch" type="search" placeholder="جست‌وجوی ابزار؛ مثلاً فشرده‌سازی یا اسکن…" autocomplete="off" aria-label="جست‌وجوی ابزارها"><kbd>جست‌وجو</kbd></label>
-<div class="smart-guide"><h3>راهنمای هوشمند انتخاب ابزار</h3><p class="muted">نوع فایل و کاری را که می‌خواهید انجام دهید انتخاب کنید تا ابزار مناسب پیشنهاد شود.</p><div class="row"><label for="smartFileType">نوع فایل</label><select id="smartFileType"><option value="pdf">PDF</option><option value="image">تصویر</option><option value="docx">Word (DOCX)</option><option value="txt">متن (TXT)</option><option value="unknown">مطمئن نیستم</option></select><label for="smartGoal">هدف شما</label><select id="smartGoal"><option value="edit">مدیریت یا مرتب‌سازی صفحات</option><option value="convert">تبدیل به PDF</option><option value="compress">کاهش حجم</option><option value="image">تبدیل صفحات به تصویر</option><option value="print">چاپ چند صفحه در یک برگ</option><option value="annotate">افزودن متن یا شکل</option><option value="scan">اسکن سند کاغذی</option><option value="merge">ترکیب چند فایل</option><option value="extract">استخراج یا تقسیم صفحات</option></select><button class="btn" id="smartRecommend">پیشنهاد ابزار</button></div><div id="smartGuideResult" class="muted" aria-live="polite">پس از انتخاب نوع فایل و هدف، پیشنهاد مناسب اینجا نمایش داده می‌شود.</div></div><div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
+<div class="smart-guide"><h3>راهنمای هوشمند انتخاب ابزار</h3><p class="muted">کاری را که می‌خواهید انجام دهید انتخاب کنید؛ ابزار مناسب همراه با توضیح کوتاه پیشنهاد می‌شود.</p><div class="row"><label for="smartGoal">چه کاری می‌خواهید انجام دهید؟</label><select id="smartGoal"><option value="create">ساخت PDF از تصویر</option><option value="combine">ترکیب چند فایل در یک PDF</option><option value="manage">مرتب‌سازی، حذف یا چرخش صفحات</option><option value="extract">استخراج یا جداسازی صفحات</option><option value="text">استخراج متن و تبدیل PDF به Word یا TXT</option><option value="annotate">افزودن نوشته به PDF</option><option value="draw">رسم شکل و علامت‌گذاری روی PDF</option><option value="compress">کاهش حجم PDF</option><option value="toimage">تبدیل PDF به تصویر</option><option value="print">آماده‌سازی چاپ چندصفحه‌ای</option><option value="scan">اسکن و اصلاح تصویر سند</option></select><button class="btn" id="smartRecommend">پیشنهاد ابزار</button></div><div id="smartGuideResult" class="muted" aria-live="polite">یک هدف انتخاب کنید تا ابزار مناسب و دلیل پیشنهاد نمایش داده شود.</div></div><div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
 <div class="dashboard-menu">
-<button data-open-target="0"><span>▣</span><strong>مدیریت صفحات PDF</strong><small>ترکیب فایل‌ها، جابه‌جایی، حذف و چرخش صفحات</small></button>
-<button data-open-target="4"><span>▤</span><strong>ابزارهای تکمیلی PDF</strong><small>استخراج، تقسیم و شماره‌گذاری صفحات</small></button>
-<button data-open-target="7"><span>✎</span><strong>افزودن متن به PDF</strong><small>درج متن فارسی یا انگلیسی روی یک صفحه یا همه صفحات</small></button>
-<button data-open-target="8"><span>◇</span><strong>ترسیم شکل روی PDF</strong><small>رسم مستطیل، دایره، خط و فلش</small></button>
-<button data-open-target="2"><span>▤</span><strong>فشرده‌سازی PDF</strong><small>کاهش حجم و تنظیم کیفیت خروجی</small></button>
-<button data-open-target="3"><span>▧</span><strong>تبدیل PDF به تصویر</strong><small>استخراج صفحات به‌صورت تصویر</small></button>
 <button data-open-target="1"><span>▧</span><strong>تبدیل تصویر به PDF</strong><small>ساخت PDF از تصاویر و کاهش حجم</small></button>
 <button data-open-target="10"><span>▧</span><strong>ساخت PDF از چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
+<button data-open-target="0"><span>▣</span><strong>مدیریت صفحات PDF</strong><small>پیش‌نمایش، جابه‌جایی، حذف و چرخش صفحات</small></button>
+<button data-open-target="4"><span>▤</span><strong>استخراج و تقسیم صفحات PDF</strong><small>استخراج بازه، جداسازی صفحات و شماره‌گذاری</small></button>
+<button data-open-target="7"><span>✎</span><strong>افزودن متن به PDF</strong><small>درج متن فارسی یا انگلیسی روی صفحات</small></button>
+<button data-open-target="8"><span>◇</span><strong>ترسیم شکل روی PDF</strong><small>رسم مستطیل، دایره، خط و فلش</small></button>
+<button data-open-target="2"><span>▤</span><strong>فشرده‌سازی PDF</strong><small>کاهش حجم و تنظیم کیفیت خروجی</small></button>
+<button data-open-target="13"><span>▤</span><strong>تبدیل PDF به Word یا متن</strong><small>استخراج متن و دریافت فایل DOCX یا TXT</small></button>
+<button data-open-target="3"><span>▧</span><strong>تبدیل PDF به تصویر</strong><small>استخراج صفحات به‌صورت تصویر</small></button>
 <button data-open-target="9"><span>▤</span><strong>چاپ چند صفحه در یک برگ</strong><small>چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4</small></button>
 <button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
 <button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
 <button data-open-target="12"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
-<button data-open-target="13"><span>▤</span><strong>تبدیل PDF به Word یا متن</strong><small>استخراج متن و دریافت فایل DOCX یا TXT</small></button>
 <button data-open-target="11"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
 </div></section>
 <div class="grid">
@@ -171,12 +171,13 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
 <aside class="sidebar"><button class="btn secondary" id="languageToggle" type="button" style="justify-content:center">🌐 English</button><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="dashboard">⌂　داشبورد</button>
-<button data-target="0">▣　مدیریت صفحات PDF</button><button data-target="4">▤　ابزارهای تکمیلی PDF</button>
+<button data-target="1">▧　تبدیل تصویر به PDF</button><button data-target="10">▧　ترکیب چند سند و تصویر</button>
+<button data-target="0">▣　مدیریت صفحات PDF</button><button data-target="4">▤　استخراج و تقسیم صفحات</button>
 <button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">◇　ترسیم شکل روی PDF</button>
-<button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="1">▧　تصویر به PDF</button>
-<button data-target="10">▧　ساخت PDF از چند سند و تصویر</button><button data-target="9">▤　چاپ چند صفحه در یک برگ</button>
+<button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="13">▤　تبدیل PDF به Word یا متن</button>
+<button data-target="3">▧　PDF به تصویر</button><button data-target="9">▤　چاپ چند صفحه در یک برگ</button>
 <button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button>
-<button data-target="12">❔　راهنمای استفاده</button><button data-target="11">ⓘ　درباره برنامه</button><button data-target="13">▤　تبدیل PDF به Word یا متن</button></aside></div>
+<button data-target="12">❔　راهنمای استفاده</button><button data-target="11">ⓘ　درباره برنامه</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
@@ -527,26 +528,23 @@ $('combineDocs').onclick=async()=>{
  }catch(e){status('combineDocsStatus','خطا: '+e.message)}finally{b.disabled=false}
 };
 
-// راهنمای هوشمند: پیشنهاد ابزار بر اساس نوع فایل و هدف
+// راهنمای هوشمند: پیشنهاد مستقیم بر اساس کاری که کاربر می‌خواهد انجام دهد
 $('smartRecommend').onclick=()=>{
- const type=$('smartFileType').value,goal=$('smartGoal').value;
+ const goal=$('smartGoal').value;
  const routes={
- edit:{tool:0,title:'مدیریت صفحات PDF',detail:'برای جابه‌جایی، چرخش، حذف یا ادغام صفحات PDF از مدیریت صفحات استفاده کنید.',types:['pdf']},
- convert:{tool:1,title:'تبدیل تصویر به PDF',detail:type==='docx'||type==='txt'?'برای Word و TXT از ابزار چاپ چند صفحه در یک برگ استفاده کنید تا ابتدا به PDF تبدیل شوند.':'برای تبدیل تصاویر به PDF از این ابزار استفاده کنید.',types:['image','docx','txt']},
- compress:{tool:2,title:'فشرده‌سازی PDF',detail:'وضوح و کیفیت را تنظیم کنید؛ توجه داشته باشید که متن خروجی تصویری و غیرقابل جست‌وجو می‌شود.',types:['pdf']},
- image:{tool:3,title:'تبدیل PDF به تصویر',detail:'صفحات PDF را با وضوح دلخواه به تصاویر PNG تبدیل کنید.',types:['pdf']},
- print:{tool:9,title:'چاپ چند صفحه در یک برگ',detail:'PDF، DOCX، TXT یا تصویر را انتخاب و چیدمان ۲، ۴، ۶ یا ۸ صفحه را تنظیم کنید.',types:['pdf','docx','txt','image']},
- annotate:{tool:8,title:'ترسیم شکل روی PDF',detail:'برای رسم مستطیل، دایره، خط و فلش روی PDF این ابزار را باز کنید؛ برای افزودن نوشته از ابزار افزودن متن استفاده کنید.',types:['pdf']},
- scan:{tool:6,title:'اسکنر هوشمند',detail:'تصویر سند را بارگذاری کنید تا گوشه‌ها اصلاح و خروجی PDF ساخته شود.',types:['image','unknown']},
- merge:{tool:10,title:'ساخت PDF از چند سند و تصویر',detail:'چند فایل PDF و تصویر را به ترتیب دلخواه در یک PDF ترکیب کنید.',types:['pdf','image']},
- extract:{tool:4,title:'ابزارهای تکمیلی PDF',detail:'بازه صفحات را استخراج کنید، فایل را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.',types:['pdf']}
+ create:{tool:1,title:'تبدیل تصویر به PDF',detail:'تصاویر JPG، PNG یا WebP را انتخاب کنید؛ می‌توانید کیفیت و اندازه را هم پیش از ساخت PDF تنظیم کنید.'},
+ combine:{tool:10,title:'ساخت PDF از چند سند و تصویر',detail:'چند فایل PDF و تصویر را انتخاب و به ترتیب دلخواه در یک سند واحد ترکیب کنید.'},
+ manage:{tool:0,title:'مدیریت صفحات PDF',detail:'صفحات را پیش‌نمایش کنید، جابه‌جا کنید، بچرخانید یا حذف کنید و در پایان PDF جدید بگیرید.'},
+ extract:{tool:4,title:'ابزارهای تکمیلی PDF',detail:'بازه دلخواه را استخراج کنید، PDF را به فایل‌های تک‌صفحه‌ای تقسیم کنید یا شماره صفحه بیفزایید.'},
+ text:{tool:13,title:'تبدیل PDF به Word یا متن',detail:'متن قابل انتخاب PDF را استخراج و به‌صورت DOCX یا TXT دریافت کنید. فایل اسکن‌شده برای استخراج متن به OCR نیاز دارد.'},
+ annotate:{tool:7,title:'افزودن متن به PDF',detail:'متن دلخواه، اندازه، رنگ و محل درج را انتخاب کنید. نوشته به‌صورت لایه تصویری روی صفحه قرار می‌گیرد.'},
+ draw:{tool:8,title:'ترسیم شکل روی PDF',detail:'روی صفحه مستطیل، دایره، خط یا فلش رسم کنید و رنگ و ضخامت خطوط را تنظیم کنید.'},
+ compress:{tool:2,title:'فشرده‌سازی PDF',detail:'وضوح و کیفیت خروجی را برای کاهش حجم تنظیم کنید. توجه کنید که صفحات خروجی تصویری می‌شوند و متن قابل جست‌وجو نخواهد بود.'},
+ toimage:{tool:3,title:'تبدیل PDF به تصویر',detail:'صفحات PDF را با وضوح دلخواه به تصاویر PNG تبدیل و در قالب ZIP دریافت کنید.'},
+ print:{tool:9,title:'چاپ چند صفحه در یک برگ',detail:'فایل را انتخاب کنید و چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4 و جهت کاغذ را تنظیم کنید.'},
+ scan:{tool:6,title:'اسکنر هوشمند',detail:'عکس سند را بارگذاری کنید تا گوشه‌ها شناسایی و اصلاح شوند؛ سپس فیلتر و خروجی PDF را انتخاب کنید.'}
  };
- let r=routes[goal];
- if(goal==='convert'&&(type==='docx'||type==='txt'))r={tool:9,title:'چاپ چند صفحه در یک برگ',detail:'فایل DOCX یا TXT را در این ابزار انتخاب کنید تا به PDF تبدیل شود؛ برای خروجی تک‌صفحه‌ای، چیدمان را روی ۲ صفحه در هر برگ تنظیم نکنید و پس از تبدیل، فایل را بررسی کنید.'};
- if(goal==='annotate'&&type==='image')r={tool:1,title:'تبدیل تصویر به PDF',detail:'ابتدا تصویر را به PDF تبدیل کنید؛ سپس ابزار ترسیم شکل روی PDF را برای افزودن اشکال باز کنید.'};
- if(goal==='annotate'&&(type==='docx'||type==='txt'))r={tool:9,title:'چاپ چند صفحه در یک برگ',detail:'ابتدا فایل را از طریق این ابزار به PDF تبدیل کنید؛ سپس ابزار ترسیم شکل روی PDF را باز کنید.'};
- if(type==='unknown'&&goal==='annotate')r={tool:7,title:'افزودن متن به PDF',detail:'ابتدا فایل PDF را آماده کنید؛ سپس می‌توانید متن یا شکل به آن اضافه کنید.'};
- const typeName={pdf:'PDF',image:'تصویر',docx:'Word (DOCX)',txt:'TXT',unknown:'نامشخص'}[type];
+ const r=routes[goal];
  $('smartGuideResult').innerHTML='<b>پیشنهاد: '+r.title+'</b><br>'+r.detail+'<br><button class="btn secondary" id="smartOpenTool" type="button">باز کردن ابزار پیشنهادی</button>';
  $('smartOpenTool').onclick=()=>showTool(r.tool);
 };
