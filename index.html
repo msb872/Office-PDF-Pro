@@ -90,14 +90,14 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="smart-guide"><h3>راهنمای هوشمند انتخاب ابزار</h3><p class="muted">کاری را که می‌خواهید انجام دهید انتخاب کنید؛ ابزار مناسب همراه با توضیح کوتاه پیشنهاد می‌شود.</p><div class="row"><label for="smartGoal">چه کاری می‌خواهید انجام دهید؟</label><select id="smartGoal"><option value="create">ساخت PDF از تصویر</option><option value="combine">ترکیب چند فایل در یک PDF</option><option value="manage">مرتب‌سازی، حذف یا چرخش صفحات</option><option value="extract">استخراج یا جداسازی صفحات</option><option value="text">استخراج متن و تبدیل PDF به Word یا TXT</option><option value="annotate">افزودن نوشته به PDF</option><option value="draw">رسم شکل و علامت‌گذاری روی PDF</option><option value="compress">کاهش حجم PDF</option><option value="toimage">تبدیل PDF به تصویر</option><option value="print">آماده‌سازی چاپ چندصفحه‌ای</option><option value="scan">اسکن و اصلاح تصویر سند</option></select><button class="btn" id="smartRecommend">پیشنهاد ابزار</button></div><div id="smartGuideResult" class="muted" aria-live="polite">یک هدف انتخاب کنید تا ابزار مناسب و دلیل پیشنهاد نمایش داده شود.</div></div><div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
 <div class="dashboard-menu">
 <button data-open-target="1"><span>▧</span><strong>تبدیل تصویر به PDF</strong><small>ساخت PDF از تصاویر و کاهش حجم</small></button>
-<button data-open-target="10"><span>▧</span><strong>ساخت PDF از چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
-<button data-open-target="0"><span>▣</span><strong>مدیریت صفحات PDF</strong><small>پیش‌نمایش، جابه‌جایی، حذف و چرخش صفحات</small></button>
-<button data-open-target="4"><span>▤</span><strong>استخراج و تقسیم صفحات PDF</strong><small>استخراج بازه، جداسازی صفحات و شماره‌گذاری</small></button>
+<button data-open-target="3"><span>▧</span><strong>تبدیل PDF به تصویر</strong><small>استخراج صفحات به‌صورت تصویر</small></button>
+<button data-open-target="13"><span>▤</span><strong>تبدیل PDF به Word یا متن</strong><small>استخراج متن و دریافت فایل DOCX یا TXT</small></button>
 <button data-open-target="7"><span>✎</span><strong>افزودن متن به PDF</strong><small>درج متن فارسی یا انگلیسی روی صفحات</small></button>
+<button data-open-target="10"><span>▧</span><strong>ترکیب چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
+<button data-open-target="0"><span>▣</span><strong>مدیریت صفحات PDF</strong><small>پیش‌نمایش، جابه‌جایی، حذف و چرخش صفحات</small></button>
+<button data-open-target="4"><span>▤</span><strong>استخراج و تقسیم صفحات</strong><small>استخراج بازه، جداسازی صفحات و شماره‌گذاری</small></button>
 <button data-open-target="8"><span>◇</span><strong>ترسیم شکل روی PDF</strong><small>رسم مستطیل، دایره، خط و فلش</small></button>
 <button data-open-target="2"><span>▤</span><strong>فشرده‌سازی PDF</strong><small>کاهش حجم و تنظیم کیفیت خروجی</small></button>
-<button data-open-target="13"><span>▤</span><strong>تبدیل PDF به Word یا متن</strong><small>استخراج متن و دریافت فایل DOCX یا TXT</small></button>
-<button data-open-target="3"><span>▧</span><strong>تبدیل PDF به تصویر</strong><small>استخراج صفحات به‌صورت تصویر</small></button>
 <button data-open-target="9"><span>▤</span><strong>چاپ چند صفحه در یک برگ</strong><small>چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4</small></button>
 <button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
 <button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
@@ -178,13 +178,20 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
 <aside class="sidebar"><button class="btn secondary" id="languageToggle" type="button" style="justify-content:center">🌐 English</button><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="dashboard">⌂　داشبورد</button>
-<button data-target="1">▧　تبدیل تصویر به PDF</button><button data-target="10">▧　ترکیب چند سند و تصویر</button>
-<button data-target="0">▣　مدیریت صفحات PDF</button><button data-target="4">▤　استخراج و تقسیم صفحات</button>
-<button data-target="7">✎　افزودن متن به PDF</button><button data-target="8">◇　ترسیم شکل روی PDF</button>
-<button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="13">▤　تبدیل PDF به Word یا متن</button>
-<button data-target="3">▧　PDF به تصویر</button><button data-target="9">▤　چاپ چند صفحه در یک برگ</button>
-<button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button>
-<button data-target="12">❔　راهنمای استفاده</button><button data-target="11">ⓘ　درباره برنامه</button></aside></div>
+<button data-target="1">▧　تبدیل تصویر به PDF</button>
+<button data-target="3">▧　تبدیل PDF به تصویر</button>
+<button data-target="13">▤　تبدیل PDF به Word یا متن</button>
+<button data-target="7">✎　افزودن متن به PDF</button>
+<button data-target="10">▧　ترکیب چند سند و تصویر</button>
+<button data-target="0">▣　مدیریت صفحات PDF</button>
+<button data-target="4">▤　استخراج و تقسیم صفحات</button>
+<button data-target="8">◇　ترسیم شکل روی PDF</button>
+<button data-target="2">▤　فشرده‌سازی PDF</button>
+<button data-target="9">▤　چاپ چند صفحه در یک برگ</button>
+<button data-target="5">▣　اسکن با دوربین</button>
+<button data-target="6">▢　اسکنر هوشمند</button>
+<button data-target="12">❔　راهنمای استفاده</button>
+<button data-target="11">ⓘ　درباره برنامه</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
