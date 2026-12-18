@@ -60,9 +60,14 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 @media(max-width:520px){.dashboard-panel{padding:15px;border-radius:17px}.dashboard-menu{grid-template-columns:1fr;gap:9px}.dashboard-menu button{min-height:82px;padding:13px}.dashboard-search{margin:16px 0 13px}.dashboard-search kbd{display:none}.dashboard-heading .muted{font-size:11px}.hero .hero-mark{width:54px;height:54px;font-size:17px}}
 .smart-guide{background:#f4f8ff;border:1px solid #dce7f7;border-radius:15px;padding:16px;margin:17px 0}.smart-guide h3{margin:0 0 5px;color:#234b85;font-size:15px}.smart-guide .row{align-items:center}.smart-guide select{font:inherit;padding:9px;border:1px solid #dbe3ef;border-radius:9px;min-height:42px;max-width:100%}.smart-guide #smartGuideResult{background:#fff;border-radius:10px;padding:10px;margin-top:8px;min-height:40px}.guide-block{background:#f8faff;border:1px solid #e3eaf4;border-radius:13px;padding:15px;margin:12px 0}.guide-block h3{font-size:14px;color:#234b85;margin:0 0 8px}.guide-block ul,.guide-block ol{margin:0;padding-right:22px;color:#52627d;font-size:12px;line-height:2.1}.lang-en .guide-block ul,.lang-en .guide-block ol{padding-right:0;padding-left:22px}.guide-block p{margin:0}
 .nup-preview-cell{min-width:0;min-height:0;border:1px solid #d9e0ea;border-radius:3px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#9aa6b8;font-size:13px}.nup-preview-cell canvas{width:100%;height:100%;object-fit:contain;display:block}.nup-preview-cell span{font-size:11px;color:#8b97a9}
+.hero{position:relative;overflow:hidden;background-image:linear-gradient(120deg,rgba(15,35,75,.96),rgba(40,91,164,.92)),radial-gradient(circle at 18% 20%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 80% 75%,#ffffff18 0 2px,transparent 3px)}
+.hero:before{content:"PDF   ▤   ▧   ▥   PDF   ▤   ▧   ▥   PDF\\A   ▧   PDF   ▥   ▤   ▧   PDF   ▥   ▤";white-space:pre;position:absolute;inset:-25% -12%;display:block;transform:rotate(-13deg);font-size:clamp(23px,4vw,43px);font-weight:800;letter-spacing:8px;line-height:2.25;color:#fff;opacity:.105;pointer-events:none}
+.hero>div{position:relative;z-index:1}
+.hero .hero-mark{position:relative;z-index:1;box-shadow:0 8px 24px #071a3b35}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
@@ -89,7 +94,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
 <button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
 <button data-open-target="12"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
-<button data-open-target="13"><span>✦</span><strong>خلاصه‌سازی هوشمند PDF</strong><small>استخراج متن و تهیه خلاصه و نکات کلیدی</small></button>
+<button data-open-target="13"><span>▤</span><strong>تبدیل PDF به Word یا متن</strong><small>استخراج متن و دریافت فایل DOCX یا TXT</small></button>
 <button data-open-target="11"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
 </div></section>
 <div class="grid">
@@ -151,17 +156,17 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section class="card full"><h2>درباره برنامه</h2><p class="about">طراحی و توسعه: مصیب خانی<br>موبایل: +989173206052<br>ایمیل: Mosayeb872@gmail.com<br>این نسخه آزمایشی است. ابزار افزودن متن به PDF، متن را به‌صورت لایه روی صفحات درج می‌کند و ویرایش مستقیم متن اصلی PDF را انجام نمی‌دهد.</p></section>
 <section class="card full"><h2>۱۲. راهنمای استفاده از برنامه</h2><p class="muted">این راهنما برای آشنایی سریع با ابزارهاست. از منوی سمت راست یا کارت‌های صفحه اصلی، ابزار موردنظر را باز کنید.</p>
 <div class="guide-block"><h3>شروع کار</h3><ol><li>ابزار موردنظر را از داشبورد انتخاب کنید.</li><li>فایل یا تصاویر را از دستگاه انتخاب کنید.</li><li>تنظیمات دلخواه را انجام دهید و در صورت وجود، پیش‌نمایش را بررسی کنید.</li><li>دکمه پردازش یا ساخت خروجی را بزنید و فایل نهایی را ذخیره کنید.</li></ol></div>
-<div class="guide-block"><h3>راهنمای ابزارها</h3><ul><li><b>مدیریت صفحات PDF:</b> یک یا چند PDF بارگذاری کنید؛ صفحه‌ها را انتخاب، جابه‌جا، بچرخانید یا حذف کنید و خروجی بگیرید.</li><li><b>تبدیل تصویر به PDF:</b> تصاویر JPG، PNG یا WebP را انتخاب کنید؛ ترتیب و کیفیت آن‌ها را تنظیم و PDF بسازید.</li><li><b>فشرده‌سازی PDF:</b> فایل را انتخاب کنید، وضوح و کیفیت را تعیین کنید و حجم فایل اصلی و برآورد خروجی را مقایسه کنید.</li><li><b>تبدیل PDF به تصویر:</b> وضوح ۳۰۰، ۴۵۰ یا ۶۰۰ DPI را انتخاب کنید؛ صفحات به‌صورت تصاویر PNG در فایل ZIP دریافت می‌شوند.</li><li><b>ابزارهای تکمیلی PDF:</b> بازه صفحات را برای استخراج وارد کنید، PDF را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.</li><li><b>اسکن با دوربین و اسکنر هوشمند:</b> از سند عکس بگیرید یا تصویر را بارگذاری کنید؛ در صورت امکان گوشه‌ها را اصلاح و خروجی PDF تهیه کنید.</li><li><b>افزودن متن به PDF:</b> متن، اندازه، رنگ، صفحه مقصد و محل درج را انتخاب کنید. متن به‌صورت لایه تصویری اضافه می‌شود.</li><li><b>ترسیم شکل روی PDF:</b> نوع شکل، صفحه مقصد، موقعیت و ابعاد را تعیین کنید و رنگ و ضخامت خطوط را تنظیم کنید.</li><li><b>چاپ چند صفحه در یک برگ:</b> فایل PDF، Word (DOCX)، TXT یا تصویر را انتخاب کنید؛ تعداد صفحات در هر برگ و جهت کاغذ را تنظیم و PDF آماده چاپ بسازید.</li><li><b>ساخت PDF از چند سند و تصویر:</b> چند فایل PDF و تصویر را با ترتیب انتخاب‌شده در یک PDF ترکیب کنید.</li></ul></div>
+<div class="guide-block"><h3>راهنمای ابزارها</h3><ul><li><b>مدیریت صفحات PDF:</b> یک یا چند PDF بارگذاری کنید؛ صفحه‌ها را انتخاب، جابه‌جا، بچرخانید یا حذف کنید و خروجی بگیرید.</li><li><b>تبدیل تصویر به PDF:</b> تصاویر JPG، PNG یا WebP را انتخاب کنید؛ ترتیب و کیفیت آن‌ها را تنظیم و PDF بسازید.</li><li><b>فشرده‌سازی PDF:</b> فایل را انتخاب کنید، وضوح و کیفیت را تعیین کنید و حجم فایل اصلی و برآورد خروجی را مقایسه کنید.</li><li><b>تبدیل PDF به تصویر:</b> وضوح ۳۰۰، ۴۵۰ یا ۶۰۰ DPI را انتخاب کنید؛ صفحات به‌صورت تصاویر PNG در فایل ZIP دریافت می‌شوند.</li><li><b>ابزارهای تکمیلی PDF:</b> بازه صفحات را برای استخراج وارد کنید، PDF را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.</li><li><b>اسکن با دوربین و اسکنر هوشمند:</b> از سند عکس بگیرید یا تصویر را بارگذاری کنید؛ در صورت امکان گوشه‌ها را اصلاح و خروجی PDF تهیه کنید.</li><li><b>افزودن متن به PDF:</b> متن، اندازه، رنگ، صفحه مقصد و محل درج را انتخاب کنید. متن به‌صورت لایه تصویری اضافه می‌شود.</li><li><b>ترسیم شکل روی PDF:</b> نوع شکل، صفحه مقصد، موقعیت و ابعاد را تعیین کنید و رنگ و ضخامت خطوط را تنظیم کنید.</li><li><b>تبدیل PDF به Word یا متن:</b> متن قابل استخراج را از PDF دریافت کنید و به‌صورت DOCX یا TXT ذخیره کنید؛ بازسازی کامل قالب‌بندی انجام نمی‌شود.</li><li><b>چاپ چند صفحه در یک برگ:</b> فایل PDF، Word (DOCX)، TXT یا تصویر را انتخاب کنید؛ تعداد صفحات در هر برگ و جهت کاغذ را تنظیم و PDF آماده چاپ بسازید.</li><li><b>ساخت PDF از چند سند و تصویر:</b> چند فایل PDF و تصویر را با ترتیب انتخاب‌شده در یک PDF ترکیب کنید.</li></ul></div>
 <div class="guide-block"><h3>نکات مهم</h3><ul><li>برای بهترین نتیجه، از فایل‌های سالم و بدون رمز عبور استفاده کنید.</li><li>فشرده‌سازی شدید یا وضوح پایین ممکن است خوانایی نوشته‌ها و جزئیات تصاویر را کاهش دهد.</li><li>در فشرده‌سازی PDF، صفحات به تصویر تبدیل می‌شوند؛ بنابراین متن خروجی قابل جست‌وجو یا انتخاب نخواهد بود.</li><li>درج متن روی PDF نیز به‌صورت لایه تصویری است و متن اصلی سند را ویرایش نمی‌کند.</li><li>برای فایل‌های بزرگ، حافظه آزاد و قدرت دستگاه اهمیت دارد؛ بهتر است سایر زبانه‌های سنگین مرورگر را ببندید.</li><li>فایل خروجی را پس از دریافت باز کنید و صفحات آن را پیش از چاپ بررسی کنید.</li></ul></div>
 <div class="guide-block"><h3>پیشنهاد برای استفاده بهتر</h3><p class="muted">نام فایل‌ها را پیش از پردازش مرتب کنید، صفحات را در پیش‌نمایش کنترل کنید و برای اسناد مهم، نسخه اصلی را جداگانه نگه دارید. اگر نتیجه مطلوب نبود، تنظیمات کیفیت یا وضوح را تغییر دهید و دوباره خروجی بگیرید.</p></div></section>
 </section>
-<section class="card full"><h2>۱۴. خلاصه‌سازی هوشمند PDF</h2>
-<p class="muted">یک فایل PDF متنی انتخاب کنید تا متن صفحات استخراج و مهم‌ترین جمله‌ها بر اساس تکرار واژه‌ها و ارتباط موضوعی انتخاب شوند. پردازش در مرورگر انجام می‌شود و فایل به سرور ارسال نمی‌شود.</p>
-<label for="summaryPdfFile">انتخاب فایل PDF</label><input class="file" id="summaryPdfFile" type="file" accept="application/pdf">
-<div class="row"><label for="summaryLength">طول خلاصه</label><select id="summaryLength"><option value="3">کوتاه، ۳ جمله</option><option value="5" selected>متوسط، ۵ جمله</option><option value="8">مفصل، ۸ جمله</option></select><button class="btn" id="makeSummary">تهیه خلاصه</button></div>
-<div class="muted" id="summaryStatus" aria-live="polite">برای شروع، یک فایل PDF انتخاب کنید.</div>
-<div id="summaryOutput" hidden style="margin-top:14px"><div class="guide-block"><h3>خلاصه سند</h3><div id="summaryText" style="font-size:13px;line-height:2.1;white-space:pre-wrap"></div></div><div class="guide-block"><h3>واژه‌های پرتکرار</h3><div id="summaryKeywords" style="font-size:12px;line-height:2"></div></div><div class="row"><button class="btn secondary" id="copySummary">کپی خلاصه</button><button class="btn secondary" id="downloadSummary">دریافت خلاصه TXT</button></div></div>
-<p class="muted">نکته: این نسخه خلاصه‌ساز استخراجی و محلی است، نه مدل مولد هوش مصنوعی. فایل‌های اسکن‌شده که متن قابل انتخاب ندارند، ابتدا به OCR نیاز دارند. برای اسناد تخصصی، خلاصه را با متن اصلی تطبیق دهید.</p>
+<section class="card full"><h2>۱۴. تبدیل PDF به Word یا متن</h2>
+<p class="muted">متن قابل استخراج فایل PDF را بیرون بکشید و آن را به سند Word یا فایل متنی تبدیل کنید. استخراج در مرورگر انجام می‌شود و فایل شما به سرور ارسال نمی‌شود.</p>
+<label for="pdfTextFile">انتخاب فایل PDF</label><input class="file" id="pdfTextFile" type="file" accept="application/pdf">
+<div class="row"><button class="btn" id="extractPdfText">استخراج متن PDF</button><button class="btn secondary" id="downloadDocx" disabled>دریافت فایل Word (DOCX)</button><button class="btn secondary" id="downloadTxt" disabled>دریافت فایل متن (TXT)</button></div>
+<div class="status" id="pdfConvertStatus" aria-live="polite">برای شروع یک فایل PDF انتخاب کنید.</div>
+<div id="pdfTextPreviewWrap" hidden class="guide-block"><h3>پیش‌نمایش متن استخراج‌شده</h3><pre id="pdfTextPreview" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font:inherit;font-size:12px;line-height:2;margin:0"></pre></div>
+<p class="muted">توجه: این ابزار متن PDF را استخراج می‌کند؛ چیدمان دقیق، تصاویر و جدول‌های پیچیده در Word بازسازی نمی‌شوند. فایل‌های اسکن‌شده یا تصویری به OCR نیاز دارند. برای اسناد فارسی، نتیجه به ترتیب متن ذخیره‌شده در PDF وابسته است.</p>
 </section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
 <aside class="sidebar"><button class="btn secondary" id="languageToggle" type="button" style="justify-content:center">🌐 English</button><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
@@ -171,7 +176,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="1">▧　تصویر به PDF</button>
 <button data-target="10">▧　ساخت PDF از چند سند و تصویر</button><button data-target="9">▤　چاپ چند صفحه در یک برگ</button>
 <button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button>
-<button data-target="12">❔　راهنمای استفاده</button><button data-target="11">ⓘ　درباره برنامه</button><button data-target="13">✦　خلاصه‌سازی هوشمند PDF</button></aside></div>
+<button data-target="12">❔　راهنمای استفاده</button><button data-target="11">ⓘ　درباره برنامه</button><button data-target="13">▤　تبدیل PDF به Word یا متن</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
@@ -638,6 +643,7 @@ $('applyPdfText').onclick=async()=>{
 
 (function(){
 const translations={
+'تبدیل PDF به Word یا متن':'Convert PDF to Word or Text','استخراج متن و دریافت فایل DOCX یا TXT':'Extract text and download as DOCX or TXT','متن قابل استخراج فایل PDF را بیرون بکشید و آن را به سند Word یا فایل متنی تبدیل کنید. استخراج در مرورگر انجام می‌شود و فایل شما به سرور ارسال نمی‌شود.':'Extract selectable text from a PDF and convert it to a Word document or text file. Processing happens in your browser; your file is not uploaded.','استخراج متن PDF':'Extract PDF text','دریافت فایل Word (DOCX)':'Download Word file (DOCX)','دریافت فایل متن (TXT)':'Download text file (TXT)','برای شروع یک فایل PDF انتخاب کنید.':'Choose a PDF file to begin.','در حال استخراج متن صفحه':'Extracting text from page','کتابخانه PDF.js بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.':'PDF.js did not load. Check your internet connection.','متن قابل استخراجی پیدا نشد. اگر فایل اسکن‌شده یا تصویری است، ابتدا باید OCR انجام شود.':'No extractable text was found. Scanned or image-only files need OCR first.','استخراج انجام شد:':'Extraction complete:','نویسه متنی.':'text characters.','صفحه':'Page','متن قابل استخراج ندارد':'No extractable text','کتابخانه ساخت Word بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.':'The Word-generation library did not load. Check your internet connection.','فایل Word ساخته شد. متن استخراج شده است و قالب‌بندی اصلی PDF عیناً منتقل نمی‌شود.':'Word file created. Text was extracted; the original PDF layout is not reproduced exactly.','ساخت Word ناموفق بود:':'Could not create Word file:','توجه: این ابزار متن PDF را استخراج می‌کند؛ چیدمان دقیق، تصاویر و جدول‌های پیچیده در Word بازسازی نمی‌شوند. فایل‌های اسکن‌شده یا تصویری به OCR نیاز دارند. برای اسناد فارسی، نتیجه به ترتیب متن ذخیره‌شده در PDF وابسته است.':'Note: this tool extracts PDF text; exact layout, images, and complex tables are not recreated in Word. Scanned or image-only files need OCR. Persian text order depends on how text is stored in the PDF.','۱۴. تبدیل PDF به Word یا متن':'14. Convert PDF to Word or Text','۱۴ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'14 tools to manage, convert and edit documents','۱۴ ابزار':'14 tools',
 'خلاصه‌سازی هوشمند PDF':'Smart PDF Summary','استخراج متن و تهیه خلاصه و نکات کلیدی':'Extract text and create a summary with key points','۱۴ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'14 tools to manage, convert and edit documents','۱۴ ابزار':'14 tools','۱۴. خلاصه‌سازی هوشمند PDF':'14. Smart PDF Summary','یک فایل PDF متنی انتخاب کنید تا متن صفحات استخراج و مهم‌ترین جمله‌ها بر اساس تکرار واژه‌ها و ارتباط موضوعی انتخاب شوند. پردازش در مرورگر انجام می‌شود و فایل به سرور ارسال نمی‌شود.':'Choose a text-based PDF to extract its pages and select key sentences based on word frequency and relevance. Processing happens in your browser; the file is not uploaded.','یک فایل PDF انتخاب کنید':'Choose a PDF file','انتخاب فایل PDF':'Choose PDF file','طول خلاصه':'Summary length','کوتاه، ۳ جمله':'Short, 3 sentences','متوسط، ۵ جمله':'Medium, 5 sentences','مفصل، ۸ جمله':'Detailed, 8 sentences','تهیه خلاصه':'Create summary','برای شروع، یک فایل PDF انتخاب کنید.':'Choose a PDF file to begin.','خلاصه سند':'Document summary','واژه‌های پرتکرار':'Frequent keywords','کپی خلاصه':'Copy summary','دریافت خلاصه TXT':'Download summary TXT','نکته: این نسخه خلاصه‌ساز استخراجی و محلی است، نه مدل مولد هوش مصنوعی. فایل‌های اسکن‌شده که متن قابل انتخاب ندارند، ابتدا به OCR نیاز دارند. برای اسناد تخصصی، خلاصه را با متن اصلی تطبیق دهید.':'Note: this is a local extractive summarizer, not a generative AI model. Scanned PDFs without selectable text need OCR first. Verify summaries of technical documents against the source.','در حال خواندن فایل PDF…':'Reading PDF…','در حال استخراج متن صفحه':'Extracting text from page','متن قابل استخراجی در این PDF پیدا نشد. اگر فایل اسکن‌شده است، ابتدا OCR لازم است.':'No extractable text was found in this PDF. If it is scanned, OCR is required first.','خلاصه آماده شد.':'Summary is ready.','کپی شد.':'Copied.','ابتدا یک فایل PDF انتخاب کنید.':'Choose a PDF file first.','PDF.js بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.':'PDF.js did not load. Check your internet connection.','خلاصه‌ای تهیه نشد؛ متن سند برای خلاصه‌سازی کافی نیست.':'No summary could be created; the document text is insufficient.','خطا در خلاصه‌سازی:':'Summary error:','استخراج متن و خلاصه‌سازی در مرورگر انجام می‌شود.':'Text extraction and summarization run in your browser.',
 '۱۳ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'13 tools to manage, convert and edit documents','۱۳ ابزار':'13 tools',
 'راهنمای هوشمند انتخاب ابزار':'Smart Tool Guide','نوع فایل و کاری را که می‌خواهید انجام دهید انتخاب کنید تا ابزار مناسب پیشنهاد شود.':'Choose your file type and goal to get a tool recommendation.','نوع فایل':'File type','هدف شما':'Your goal','پیشنهاد ابزار':'Recommend a tool','مطمئن نیستم':'Not sure','مدیریت یا مرتب‌سازی صفحات':'Manage or reorder pages','تبدیل به PDF':'Convert to PDF','کاهش حجم':'Reduce file size','تبدیل صفحات به تصویر':'Convert pages to images','چاپ چند صفحه در یک برگ':'Multiple pages per sheet','افزودن متن یا شکل':'Add text or shapes','اسکن سند کاغذی':'Scan a paper document','ترکیب چند فایل':'Merge multiple files','استخراج یا تقسیم صفحات':'Extract or split pages','پس از انتخاب نوع فایل و هدف، پیشنهاد مناسب اینجا نمایش داده می‌شود.':'Choose a file type and goal to see a recommendation.',
@@ -716,66 +722,71 @@ const observer=new MutationObserver(records=>{if(!english)return;records.forEach
 observer.observe(document.body,{childList:true,subtree:true});
 });
 
-const summaryStopWords=new Set(('و یا از به در که را با برای این آن یک بر تا نیز اما اگر شود شده است هستند بود بودند می کند کرد می‌شود درباره همچنین بسیار بیشتر کمتر بین روی پس پیش هم هیچ هر همه خود آن‌ها آنها وی می‌تواند باید می‌باشد نیست نیستند بنابراین البته the a an and or but if then than of to in on at for from by with as is are was were be been being this that these those it its their they them we you your our can could should would may might not no yes into about over under after before also more most less very such there here which who what when where why how').split(/\s+/));
-function summaryWords(text){return (text.toLocaleLowerCase().match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(w=>!summaryStopWords.has(w)&&!/^\d+$/.test(w));}
-function summarySentences(text){
- let normalized=text.replace(/[\u200e\u200f]/g,' ').replace(/\s+/g,' ').trim();
- if(!normalized)return [];
- let parts=normalized.split(/(?<=[.!?؟؛])\s+/u).map(s=>s.trim()).filter(s=>s.length>35);
- if(parts.length<2&&normalized.length>240){parts=[];for(let i=0;i<normalized.length;i+=220)parts.push(normalized.slice(i,i+220).trim());}
- return parts;
-}
-$('makeSummary').addEventListener('click',async()=>{
- const btn=$('makeSummary'),file=$('summaryPdfFile').files[0];
- $('summaryOutput').hidden=true;
- if(!file){status('summaryStatus','ابتدا یک فایل PDF انتخاب کنید.');return;}
- if(!window.pdfjsLib){status('summaryStatus','PDF.js بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');return;}
- btn.disabled=true;let doc=null;
+
+let extractedPdfPages=[],extractedPdfName='';
+function pdfTextStatus(message){status('pdfConvertStatus',message);}
+async function readPdfTextPages(file){
+ if(!window.pdfjsLib)throw Error('کتابخانه PDF.js بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
+ let doc=null;const pages=[];
  try{
-  status('summaryStatus','در حال خواندن فایل PDF…');
   doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-  let allText='';
   for(let n=1;n<=doc.numPages;n++){
-   status('summaryStatus','در حال استخراج متن صفحه '+n+' از '+doc.numPages+'…');
-   const page=await doc.getPage(n),content=await page.getTextContent();
-   const items=content.items.filter(x=>x.str&&x.str.trim()).map(x=>({text:x.str.trim(),x:x.transform?.[4]||0,y:x.transform?.[5]||0}));
-   items.sort((a,b)=>Math.abs(b.y-a.y)>3?b.y-a.y:a.x-b.x);
-   let lines=[],line='',lastY=null;
-   for(const item of items){
-    if(lastY!==null&&Math.abs(item.y-lastY)>3){if(line.trim())lines.push(line.trim());line='';}
-    line+=(line?' ':'')+item.text;lastY=item.y;
+   pdfTextStatus('در حال استخراج متن صفحه '+n+' از '+doc.numPages+'…');
+   const page=await doc.getPage(n),content=await page.getTextContent(),rows=[];
+   for(const item of content.items){
+    if(!item.str||!item.str.trim())continue;
+    const x=item.transform?item.transform[4]:0,y=item.transform?item.transform[5]:0;
+    let row=rows.find(r=>Math.abs(r.y-y)<3);if(!row){row={y,items:[]};rows.push(row);}
+    row.items.push({text:item.str.trim(),x,dir:item.dir||'ltr'});
    }
-   if(line.trim())lines.push(line.trim());
-   allText+='\n'+lines.join('\n')+'\n';
-   page.cleanup();
+   rows.sort((a,b)=>b.y-a.y);
+   const lines=rows.map(row=>{
+    const rtl=row.items.filter(x=>x.dir==='rtl').length>row.items.length/2;
+    row.items.sort((a,b)=>rtl?b.x-a.x:a.x-b.x);
+    return row.items.map(x=>x.text).join(' ').trim();
+   }).filter(Boolean);
+   pages.push(lines.join('\n'));page.cleanup();
   }
-  await doc.destroy();doc=null;
-  const sentences=summarySentences(allText);
-  if(!sentences.length)throw Error('متن قابل استخراجی در این PDF پیدا نشد. اگر فایل اسکن‌شده است، ابتدا OCR لازم است.');
-  const freq=new Map();
-  sentences.forEach(s=>summaryWords(s).forEach(w=>freq.set(w,(freq.get(w)||0)+1)));
-  const maxFreq=Math.max(1,...freq.values());
-  const scored=sentences.map((s,i)=>{
-   const words=summaryWords(s);
-   const lexical=words.reduce((sum,w)=>sum+(freq.get(w)||0)/maxFreq,0)/Math.sqrt(Math.max(words.length,1));
-   const position=i<3?1.18:i<8?1.08:1;
-   const lengthPenalty=s.length<55?.7:s.length>480?.75:1;
-   return {s,i,score:lexical*position*lengthPenalty,words};
-  }).filter(x=>x.words.length>=5);
-  const count=Number($('summaryLength').value)||5;
-  const chosen=scored.sort((a,b)=>b.score-a.score).slice(0,count).sort((a,b)=>a.i-b.i);
-  if(!chosen.length)throw Error('خلاصه‌ای تهیه نشد؛ متن سند برای خلاصه‌سازی کافی نیست.');
-  const summary=chosen.map(x=>x.s).join('\n\n');
-  const keywords=[...freq.entries()].filter(([w,n])=>n>1).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([w,n])=>w+' ('+n+')');
-  $('summaryText').textContent=summary;
-  $('summaryKeywords').textContent=keywords.join('، ')||'—';
-  $('summaryOutput').hidden=false;
-  status('summaryStatus','خلاصه آماده شد. '+file.name+' · '+sentences.length+' جمله بررسی شد.');
-  $('copySummary').onclick=async()=>{try{await navigator.clipboard.writeText(summary);status('summaryStatus','کپی شد.')}catch(e){status('summaryStatus','امکان کپی خودکار وجود ندارد؛ متن خلاصه را انتخاب و کپی کنید.')}};
-  $('downloadSummary').onclick=()=>save(new Blob([summary+'\n\nواژه‌های پرتکرار: '+keywords.join('، ')],{type:'text/plain;charset=utf-8'}),(file.name.replace(/\.pdf$/i,'')||'document')+'-summary.txt');
- }catch(e){status('summaryStatus','خطا در خلاصه‌سازی: '+e.message);}
- finally{if(doc)try{await doc.destroy()}catch(e){}btn.disabled=false;}
+  return pages;
+ }finally{if(doc)try{await doc.destroy()}catch(e){}}
+}
+$('extractPdfText').addEventListener('click',async()=>{
+ const file=$('pdfTextFile').files[0],button=$('extractPdfText');
+ if(!file){pdfTextStatus('ابتدا یک فایل PDF انتخاب کنید.');return;}
+ button.disabled=true;$('downloadDocx').disabled=true;$('downloadTxt').disabled=true;$('pdfTextPreviewWrap').hidden=true;
+ try{
+  extractedPdfPages=await readPdfTextPages(file);extractedPdfName=file.name.replace(/\.pdf$/i,'')||'document';
+  const total=extractedPdfPages.join('\n').replace(/\s/g,'').length;
+  if(!total)throw Error('متن قابل استخراجی پیدا نشد. اگر فایل اسکن‌شده یا تصویری است، ابتدا باید OCR انجام شود.');
+  const preview=extractedPdfPages.map((text,i)=>'صفحه '+(i+1)+'\n'+(text||'متن قابل استخراج ندارد')).join('\n\n');
+  $('pdfTextPreview').textContent=preview;$('pdfTextPreviewWrap').hidden=false;
+  $('downloadDocx').disabled=false;$('downloadTxt').disabled=false;
+  pdfTextStatus('استخراج انجام شد: '+extractedPdfPages.length+' صفحه و '+total.toLocaleString('fa-IR')+' نویسه متنی.');
+ }catch(e){extractedPdfPages=[];pdfTextStatus('خطا: '+e.message);}
+ finally{button.disabled=false;}
 });
+$('downloadTxt').addEventListener('click',()=>{
+ if(!extractedPdfPages.length)return;
+ const text=extractedPdfPages.map((page,i)=>'صفحه '+(i+1)+'\n'+page).join('\n\n');
+ save(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}),extractedPdfName+'.txt');
+});
+$('downloadDocx').addEventListener('click',async()=>{
+ if(!extractedPdfPages.length)return;
+ const button=$('downloadDocx');button.disabled=true;
+ try{
+  const lib=window.docx;if(!lib||!lib.Document||!lib.Packer)throw Error('کتابخانه ساخت Word بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
+  const paragraphs=[];
+  extractedPdfPages.forEach((page,i)=>{
+   paragraphs.push(new lib.Paragraph({children:[new lib.TextRun({text:'صفحه '+(i+1),bold:true,size:24})],alignment:lib.AlignmentType.RIGHT,bidirectional:true,spacing:{before:220,after:100}}));
+   (page||'متن قابل استخراج ندارد').split('\n').filter(Boolean).forEach(line=>paragraphs.push(new lib.Paragraph({children:[new lib.TextRun({text:line})],alignment:lib.AlignmentType.RIGHT,bidirectional:true,spacing:{after:80}})));
+  });
+  const wordDoc=new lib.Document({sections:[{children:paragraphs}]});
+  const blob=await lib.Packer.toBlob(wordDoc);save(blob,extractedPdfName+'.docx');
+  pdfTextStatus('فایل Word ساخته شد. متن استخراج شده است و قالب‌بندی اصلی PDF عیناً منتقل نمی‌شود.');
+ }catch(e){pdfTextStatus('ساخت Word ناموفق بود: '+e.message);}
+ finally{button.disabled=false;}
+});
+
 
 })();
 </script></body></html>
