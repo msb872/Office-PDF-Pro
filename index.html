@@ -699,7 +699,7 @@ window.setAppLanguage=function(lang){
 };
 document.addEventListener('DOMContentLoaded',()=>{
 const btn=document.getElementById('languageToggle');if(btn)btn.addEventListener('click',()=>window.setAppLanguage(english?'fa':'en'));
-const observer=new MutationObserver(records=>{if(!english)return;records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE){const k=n.nodeValue.trim();if(translations[k])n.nodeValue=n.nodeValue.replace(k,translations[k]);}else if(n.nodeType===Node.ELEMENT_NODE)translateTree(n);}));});
+const observer=new MutationObserver(records=>{if(!english)return;records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE){if(n.nodeValue.trim())n.nodeValue=translateString(n.nodeValue,true);}else if(n.nodeType===Node.ELEMENT_NODE)translateTree(n);}));});
 observer.observe(document.body,{childList:true,subtree:true});
 });
 })();
