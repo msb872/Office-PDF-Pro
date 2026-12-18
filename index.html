@@ -93,18 +93,18 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="dashboard-menu">
 <button data-open-target="1"><span>▧</span><strong>تبدیل تصویر به PDF</strong><small>ساخت PDF از تصاویر و کاهش حجم</small></button>
 <button data-open-target="3"><span>▧</span><strong>تبدیل PDF به تصویر</strong><small>استخراج صفحات به‌صورت تصویر</small></button>
-<button data-open-target="13"><span>▤</span><strong>تبدیل PDF به Word یا متن</strong><small>استخراج متن و دریافت فایل DOCX یا TXT</small></button>
+<button data-open-target="12"><span>▤</span><strong>تبدیل PDF به Word یا متن</strong><small>استخراج متن و دریافت فایل DOCX یا TXT</small></button>
 <button data-open-target="7"><span>✎</span><strong>افزودن متن و شیپ به PDF</strong><small>افزودن و جابه‌جایی متن و ترسیم شکل</small></button>
-<button data-open-target="10"><span>▧</span><strong>ترکیب چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
+<button data-open-target="9"><span>▧</span><strong>ترکیب چند سند و تصویر</strong><small>ترکیب چند فایل PDF و تصویر در یک سند</small></button>
 <button data-open-target="0"><span>▣</span><strong>مدیریت صفحات PDF</strong><small>پیش‌نمایش، جابه‌جایی، حذف و چرخش صفحات</small></button>
 <button data-open-target="4"><span>▤</span><strong>استخراج و تقسیم صفحات</strong><small>استخراج بازه، جداسازی صفحات و شماره‌گذاری</small></button>
 
 <button data-open-target="2"><span>▤</span><strong>فشرده‌سازی PDF</strong><small>کاهش حجم و تنظیم کیفیت خروجی</small></button>
-<button data-open-target="9"><span>▤</span><strong>چاپ چند صفحه در یک برگ</strong><small>چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4</small></button>
+<button data-open-target="8"><span>▤</span><strong>چاپ چند صفحه در یک برگ</strong><small>چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4</small></button>
 <button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
 <button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
-<button data-open-target="12"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
-<button data-open-target="11"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
+<button data-open-target="11"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
+<button data-open-target="10"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
 </div></section>
 <div class="grid">
 <section class="card"><h2>۶. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
@@ -174,18 +174,18 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button class="active" data-target="dashboard">⌂　داشبورد</button>
 <button data-target="1">▧　تبدیل تصویر به PDF</button>
 <button data-target="3">▧　تبدیل PDF به تصویر</button>
-<button data-target="13">▤　تبدیل PDF به Word یا متن</button>
+<button data-target="12">▤　تبدیل PDF به Word یا متن</button>
 <button data-target="7">✎　افزودن متن و شیپ به PDF</button>
-<button data-target="10">▧　ترکیب چند سند و تصویر</button>
+<button data-target="9">▧　ترکیب چند سند و تصویر</button>
 <button data-target="0">▣　مدیریت صفحات PDF</button>
 <button data-target="4">▤　استخراج و تقسیم صفحات</button>
 
 <button data-target="2">▤　فشرده‌سازی PDF</button>
-<button data-target="9">▤　چاپ چند صفحه در یک برگ</button>
+<button data-target="8">▤　چاپ چند صفحه در یک برگ</button>
 <button data-target="5">▣　اسکن با دوربین</button>
 <button data-target="6">▢　اسکنر هوشمند</button>
-<button data-target="12">❔　راهنمای استفاده</button>
-<button data-target="11">ⓘ　درباره برنامه</button></aside></div>
+<button data-target="11">❔　راهنمای استفاده</button>
+<button data-target="10">ⓘ　درباره برنامه</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
@@ -545,15 +545,15 @@ $('smartRecommend').onclick=()=>{
  const goal=$('smartGoal').value;
  const routes={
  create:{tool:1,title:'تبدیل تصویر به PDF',detail:'تصاویر JPG، PNG یا WebP را انتخاب کنید؛ می‌توانید کیفیت و اندازه را هم پیش از ساخت PDF تنظیم کنید.'},
- combine:{tool:10,title:'ساخت PDF از چند سند و تصویر',detail:'چند فایل PDF و تصویر را انتخاب و به ترتیب دلخواه در یک سند واحد ترکیب کنید.'},
+ combine:{tool:9,title:'ترکیب چند سند و تصویر',detail:'چند فایل PDF و تصویر را انتخاب و به ترتیب دلخواه در یک سند واحد ترکیب کنید.'},
  manage:{tool:0,title:'مدیریت صفحات PDF',detail:'صفحات را پیش‌نمایش کنید، جابه‌جا کنید، بچرخانید یا حذف کنید و در پایان PDF جدید بگیرید.'},
  extract:{tool:4,title:'ابزارهای تکمیلی PDF',detail:'بازه دلخواه را استخراج کنید، PDF را به فایل‌های تک‌صفحه‌ای تقسیم کنید یا شماره صفحه بیفزایید.'},
- text:{tool:13,title:'تبدیل PDF به Word یا متن',detail:'متن قابل انتخاب PDF را استخراج و به‌صورت DOCX یا TXT دریافت کنید. فایل اسکن‌شده برای استخراج متن به OCR نیاز دارد.'},
+ text:{tool:12,title:'تبدیل PDF به Word یا متن',detail:'متن قابل انتخاب PDF را استخراج و به‌صورت DOCX یا TXT دریافت کنید. فایل اسکن‌شده برای استخراج متن به OCR نیاز دارد.'},
  annotate:{tool:7,title:'افزودن متن و شیپ به PDF',detail:'چند متن مستقل و بدون زمینه اضافه کنید و شکل‌های مختلف روی صفحه رسم کنید.'},
  draw:{tool:7,title:'افزودن متن و شیپ به PDF',detail:'چند متن مستقل و انواع شیپ را اضافه، انتخاب، ویرایش و جابه‌جا کنید.'},
  compress:{tool:2,title:'فشرده‌سازی PDF',detail:'وضوح و کیفیت خروجی را برای کاهش حجم تنظیم کنید. توجه کنید که صفحات خروجی تصویری می‌شوند و متن قابل جست‌وجو نخواهد بود.'},
  toimage:{tool:3,title:'تبدیل PDF به تصویر',detail:'صفحات PDF را با وضوح دلخواه به تصاویر PNG تبدیل و در قالب ZIP دریافت کنید.'},
- print:{tool:9,title:'چاپ چند صفحه در یک برگ',detail:'فایل را انتخاب کنید و چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4 و جهت کاغذ را تنظیم کنید.'},
+ print:{tool:8,title:'چاپ چند صفحه در یک برگ',detail:'فایل را انتخاب کنید و چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4 و جهت کاغذ را تنظیم کنید.'},
  scan:{tool:6,title:'اسکنر هوشمند',detail:'عکس سند را بارگذاری کنید تا گوشه‌ها شناسایی و اصلاح شوند؛ سپس فیلتر و خروجی PDF را انتخاب کنید.'}
  };
  const r=routes[goal];
