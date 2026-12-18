@@ -73,7 +73,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="layout"><div class="content"><main>
 <section class="hero"><div><h1 id="heroTitle">مدیریت هوشمند اسناد</h1><p id="heroDescription">ابزار موردنظر را سریع پیدا کنید و تنها با یک کلیک وارد آن شوید.</p></div><div class="hero-mark" aria-hidden="true">PDF</div></section>
 <section id="dashboardPanel" class="dashboard-panel">
-<div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۳ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۳ ابزار</span></div>
+<div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۴ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۴ ابزار</span></div>
 <label class="dashboard-search"><span aria-hidden="true">⌕</span><input id="dashboardSearch" type="search" placeholder="جست‌وجوی ابزار؛ مثلاً فشرده‌سازی یا اسکن…" autocomplete="off" aria-label="جست‌وجوی ابزارها"><kbd>جست‌وجو</kbd></label>
 <div class="smart-guide"><h3>راهنمای هوشمند انتخاب ابزار</h3><p class="muted">نوع فایل و کاری را که می‌خواهید انجام دهید انتخاب کنید تا ابزار مناسب پیشنهاد شود.</p><div class="row"><label for="smartFileType">نوع فایل</label><select id="smartFileType"><option value="pdf">PDF</option><option value="image">تصویر</option><option value="docx">Word (DOCX)</option><option value="txt">متن (TXT)</option><option value="unknown">مطمئن نیستم</option></select><label for="smartGoal">هدف شما</label><select id="smartGoal"><option value="edit">مدیریت یا مرتب‌سازی صفحات</option><option value="convert">تبدیل به PDF</option><option value="compress">کاهش حجم</option><option value="image">تبدیل صفحات به تصویر</option><option value="print">چاپ چند صفحه در یک برگ</option><option value="annotate">افزودن متن یا شکل</option><option value="scan">اسکن سند کاغذی</option><option value="merge">ترکیب چند فایل</option><option value="extract">استخراج یا تقسیم صفحات</option></select><button class="btn" id="smartRecommend">پیشنهاد ابزار</button></div><div id="smartGuideResult" class="muted" aria-live="polite">پس از انتخاب نوع فایل و هدف، پیشنهاد مناسب اینجا نمایش داده می‌شود.</div></div><div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
 <div class="dashboard-menu">
@@ -89,6 +89,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
 <button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
 <button data-open-target="12"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
+<button data-open-target="13"><span>✦</span><strong>خلاصه‌سازی هوشمند PDF</strong><small>استخراج متن و تهیه خلاصه و نکات کلیدی</small></button>
 <button data-open-target="11"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
 </div></section>
 <div class="grid">
@@ -153,6 +154,15 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="guide-block"><h3>راهنمای ابزارها</h3><ul><li><b>مدیریت صفحات PDF:</b> یک یا چند PDF بارگذاری کنید؛ صفحه‌ها را انتخاب، جابه‌جا، بچرخانید یا حذف کنید و خروجی بگیرید.</li><li><b>تبدیل تصویر به PDF:</b> تصاویر JPG، PNG یا WebP را انتخاب کنید؛ ترتیب و کیفیت آن‌ها را تنظیم و PDF بسازید.</li><li><b>فشرده‌سازی PDF:</b> فایل را انتخاب کنید، وضوح و کیفیت را تعیین کنید و حجم فایل اصلی و برآورد خروجی را مقایسه کنید.</li><li><b>تبدیل PDF به تصویر:</b> وضوح ۳۰۰، ۴۵۰ یا ۶۰۰ DPI را انتخاب کنید؛ صفحات به‌صورت تصاویر PNG در فایل ZIP دریافت می‌شوند.</li><li><b>ابزارهای تکمیلی PDF:</b> بازه صفحات را برای استخراج وارد کنید، PDF را به صفحات جداگانه تقسیم کنید یا شماره صفحه اضافه کنید.</li><li><b>اسکن با دوربین و اسکنر هوشمند:</b> از سند عکس بگیرید یا تصویر را بارگذاری کنید؛ در صورت امکان گوشه‌ها را اصلاح و خروجی PDF تهیه کنید.</li><li><b>افزودن متن به PDF:</b> متن، اندازه، رنگ، صفحه مقصد و محل درج را انتخاب کنید. متن به‌صورت لایه تصویری اضافه می‌شود.</li><li><b>ترسیم شکل روی PDF:</b> نوع شکل، صفحه مقصد، موقعیت و ابعاد را تعیین کنید و رنگ و ضخامت خطوط را تنظیم کنید.</li><li><b>چاپ چند صفحه در یک برگ:</b> فایل PDF، Word (DOCX)، TXT یا تصویر را انتخاب کنید؛ تعداد صفحات در هر برگ و جهت کاغذ را تنظیم و PDF آماده چاپ بسازید.</li><li><b>ساخت PDF از چند سند و تصویر:</b> چند فایل PDF و تصویر را با ترتیب انتخاب‌شده در یک PDF ترکیب کنید.</li></ul></div>
 <div class="guide-block"><h3>نکات مهم</h3><ul><li>برای بهترین نتیجه، از فایل‌های سالم و بدون رمز عبور استفاده کنید.</li><li>فشرده‌سازی شدید یا وضوح پایین ممکن است خوانایی نوشته‌ها و جزئیات تصاویر را کاهش دهد.</li><li>در فشرده‌سازی PDF، صفحات به تصویر تبدیل می‌شوند؛ بنابراین متن خروجی قابل جست‌وجو یا انتخاب نخواهد بود.</li><li>درج متن روی PDF نیز به‌صورت لایه تصویری است و متن اصلی سند را ویرایش نمی‌کند.</li><li>برای فایل‌های بزرگ، حافظه آزاد و قدرت دستگاه اهمیت دارد؛ بهتر است سایر زبانه‌های سنگین مرورگر را ببندید.</li><li>فایل خروجی را پس از دریافت باز کنید و صفحات آن را پیش از چاپ بررسی کنید.</li></ul></div>
 <div class="guide-block"><h3>پیشنهاد برای استفاده بهتر</h3><p class="muted">نام فایل‌ها را پیش از پردازش مرتب کنید، صفحات را در پیش‌نمایش کنترل کنید و برای اسناد مهم، نسخه اصلی را جداگانه نگه دارید. اگر نتیجه مطلوب نبود، تنظیمات کیفیت یا وضوح را تغییر دهید و دوباره خروجی بگیرید.</p></div></section>
+</section>
+<section class="card full"><h2>۱۴. خلاصه‌سازی هوشمند PDF</h2>
+<p class="muted">یک فایل PDF متنی انتخاب کنید تا متن صفحات استخراج و مهم‌ترین جمله‌ها بر اساس تکرار واژه‌ها و ارتباط موضوعی انتخاب شوند. پردازش در مرورگر انجام می‌شود و فایل به سرور ارسال نمی‌شود.</p>
+<label for="summaryPdfFile">انتخاب فایل PDF</label><input class="file" id="summaryPdfFile" type="file" accept="application/pdf">
+<div class="row"><label for="summaryLength">طول خلاصه</label><select id="summaryLength"><option value="3">کوتاه، ۳ جمله</option><option value="5" selected>متوسط، ۵ جمله</option><option value="8">مفصل، ۸ جمله</option></select><button class="btn" id="makeSummary">تهیه خلاصه</button></div>
+<div class="muted" id="summaryStatus" aria-live="polite">برای شروع، یک فایل PDF انتخاب کنید.</div>
+<div id="summaryOutput" hidden style="margin-top:14px"><div class="guide-block"><h3>خلاصه سند</h3><div id="summaryText" style="font-size:13px;line-height:2.1;white-space:pre-wrap"></div></div><div class="guide-block"><h3>واژه‌های پرتکرار</h3><div id="summaryKeywords" style="font-size:12px;line-height:2"></div></div><div class="row"><button class="btn secondary" id="copySummary">کپی خلاصه</button><button class="btn secondary" id="downloadSummary">دریافت خلاصه TXT</button></div></div>
+<p class="muted">نکته: این نسخه خلاصه‌ساز استخراجی و محلی است، نه مدل مولد هوش مصنوعی. فایل‌های اسکن‌شده که متن قابل انتخاب ندارند، ابتدا به OCR نیاز دارند. برای اسناد تخصصی، خلاصه را با متن اصلی تطبیق دهید.</p>
+</section>
 </div><footer>© Office & PDF Pro · طراحی و توسعه توسط مصیب خانی</footer></main></div>
 <aside class="sidebar"><button class="btn secondary" id="languageToggle" type="button" style="justify-content:center">🌐 English</button><button class="btn secondary" id="install" type="button">نصب / راهنمای نصب</button><div class="nav-title">منوی اصلی</div>
 <button class="active" data-target="dashboard">⌂　داشبورد</button>
@@ -161,7 +171,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-target="2">▤　فشرده‌سازی PDF</button><button data-target="3">▧　PDF به تصویر</button><button data-target="1">▧　تصویر به PDF</button>
 <button data-target="10">▧　ساخت PDF از چند سند و تصویر</button><button data-target="9">▤　چاپ چند صفحه در یک برگ</button>
 <button data-target="5">▣　اسکن با دوربین</button><button data-target="6">▢　اسکنر هوشمند</button>
-<button data-target="12">❔　راهنمای استفاده</button><button data-target="11">ⓘ　درباره برنامه</button></aside></div>
+<button data-target="12">❔　راهنمای استفاده</button><button data-target="11">ⓘ　درباره برنامه</button><button data-target="13">✦　خلاصه‌سازی هوشمند PDF</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
@@ -628,6 +638,7 @@ $('applyPdfText').onclick=async()=>{
 
 (function(){
 const translations={
+'خلاصه‌سازی هوشمند PDF':'Smart PDF Summary','استخراج متن و تهیه خلاصه و نکات کلیدی':'Extract text and create a summary with key points','۱۴ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'14 tools to manage, convert and edit documents','۱۴ ابزار':'14 tools','۱۴. خلاصه‌سازی هوشمند PDF':'14. Smart PDF Summary','یک فایل PDF متنی انتخاب کنید تا متن صفحات استخراج و مهم‌ترین جمله‌ها بر اساس تکرار واژه‌ها و ارتباط موضوعی انتخاب شوند. پردازش در مرورگر انجام می‌شود و فایل به سرور ارسال نمی‌شود.':'Choose a text-based PDF to extract its pages and select key sentences based on word frequency and relevance. Processing happens in your browser; the file is not uploaded.','یک فایل PDF انتخاب کنید':'Choose a PDF file','انتخاب فایل PDF':'Choose PDF file','طول خلاصه':'Summary length','کوتاه، ۳ جمله':'Short, 3 sentences','متوسط، ۵ جمله':'Medium, 5 sentences','مفصل، ۸ جمله':'Detailed, 8 sentences','تهیه خلاصه':'Create summary','برای شروع، یک فایل PDF انتخاب کنید.':'Choose a PDF file to begin.','خلاصه سند':'Document summary','واژه‌های پرتکرار':'Frequent keywords','کپی خلاصه':'Copy summary','دریافت خلاصه TXT':'Download summary TXT','نکته: این نسخه خلاصه‌ساز استخراجی و محلی است، نه مدل مولد هوش مصنوعی. فایل‌های اسکن‌شده که متن قابل انتخاب ندارند، ابتدا به OCR نیاز دارند. برای اسناد تخصصی، خلاصه را با متن اصلی تطبیق دهید.':'Note: this is a local extractive summarizer, not a generative AI model. Scanned PDFs without selectable text need OCR first. Verify summaries of technical documents against the source.','در حال خواندن فایل PDF…':'Reading PDF…','در حال استخراج متن صفحه':'Extracting text from page','متن قابل استخراجی در این PDF پیدا نشد. اگر فایل اسکن‌شده است، ابتدا OCR لازم است.':'No extractable text was found in this PDF. If it is scanned, OCR is required first.','خلاصه آماده شد.':'Summary is ready.','کپی شد.':'Copied.','ابتدا یک فایل PDF انتخاب کنید.':'Choose a PDF file first.','PDF.js بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.':'PDF.js did not load. Check your internet connection.','خلاصه‌ای تهیه نشد؛ متن سند برای خلاصه‌سازی کافی نیست.':'No summary could be created; the document text is insufficient.','خطا در خلاصه‌سازی:':'Summary error:','استخراج متن و خلاصه‌سازی در مرورگر انجام می‌شود.':'Text extraction and summarization run in your browser.','از':'of',
 '۱۳ ابزار برای مدیریت، تبدیل و ویرایش اسناد':'13 tools to manage, convert and edit documents','۱۳ ابزار':'13 tools',
 'راهنمای هوشمند انتخاب ابزار':'Smart Tool Guide','نوع فایل و کاری را که می‌خواهید انجام دهید انتخاب کنید تا ابزار مناسب پیشنهاد شود.':'Choose your file type and goal to get a tool recommendation.','نوع فایل':'File type','هدف شما':'Your goal','پیشنهاد ابزار':'Recommend a tool','مطمئن نیستم':'Not sure','مدیریت یا مرتب‌سازی صفحات':'Manage or reorder pages','تبدیل به PDF':'Convert to PDF','کاهش حجم':'Reduce file size','تبدیل صفحات به تصویر':'Convert pages to images','چاپ چند صفحه در یک برگ':'Multiple pages per sheet','افزودن متن یا شکل':'Add text or shapes','اسکن سند کاغذی':'Scan a paper document','ترکیب چند فایل':'Merge multiple files','استخراج یا تقسیم صفحات':'Extract or split pages','پس از انتخاب نوع فایل و هدف، پیشنهاد مناسب اینجا نمایش داده می‌شود.':'Choose a file type and goal to see a recommendation.',
 '۱۳. افزودن و ترسیم شکل روی PDF':'13. Add Shapes to PDF','ترسیم شکل روی PDF':'Draw Shapes on PDF','رسم مستطیل، دایره، خط و فلش':'Draw rectangles, ellipses, lines and arrows','انتخاب فایل PDF':'Choose PDF file','نوع شکل':'Shape type','مستطیل':'Rectangle','دایره / بیضی':'Circle / Ellipse','خط':'Line','فلش':'Arrow','صفحه مقصد':'Target page','تمام صفحات':'All pages','فاصله از چپ (%)':'Left offset (%)','فاصله از بالا (%)':'Top offset (%)','عرض (%)':'Width (%)','ارتفاع (%)':'Height (%)','ضخامت':'Stroke width','رنگ خط':'Stroke color','رنگ داخل':'Fill color','پر کردن شکل':'Fill shape','ترسیم شکل و دریافت PDF':'Draw Shape and Download PDF','ابتدا فایل PDF را انتخاب کنید.':'Choose a PDF file first.',
@@ -704,5 +715,67 @@ const btn=document.getElementById('languageToggle');if(btn)btn.addEventListener(
 const observer=new MutationObserver(records=>{if(!english)return;records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE){if(n.nodeValue.trim())n.nodeValue=translateString(n.nodeValue,true);}else if(n.nodeType===Node.ELEMENT_NODE)translateTree(n);}));});
 observer.observe(document.body,{childList:true,subtree:true});
 });
+
+const summaryStopWords=new Set(('و یا از به در که را با برای این آن یک بر تا نیز اما اگر شود شده است هستند بود بودند می کند کرد می‌شود درباره همچنین بسیار بیشتر کمتر بین روی پس پیش هم هیچ هر همه خود آن‌ها آنها وی می‌تواند باید می‌باشد نیست نیستند بنابراین البته the a an and or but if then than of to in on at for from by with as is are was were be been being this that these those it its their they them we you your our can could should would may might not no yes into about over under after before also more most less very such there here which who what when where why how').split(/\s+/));
+function summaryWords(text){return (text.toLocaleLowerCase().match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(w=>!summaryStopWords.has(w)&&!/^\d+$/.test(w));}
+function summarySentences(text){
+ let normalized=text.replace(/[\u200e\u200f]/g,' ').replace(/\s+/g,' ').trim();
+ if(!normalized)return [];
+ let parts=normalized.split(/(?<=[.!?؟؛])\s+/u).map(s=>s.trim()).filter(s=>s.length>35);
+ if(parts.length<2&&normalized.length>240){parts=[];for(let i=0;i<normalized.length;i+=220)parts.push(normalized.slice(i,i+220).trim());}
+ return parts;
+}
+$('makeSummary').addEventListener('click',async()=>{
+ const btn=$('makeSummary'),file=$('summaryPdfFile').files[0];
+ $('summaryOutput').hidden=true;
+ if(!file){status('summaryStatus','ابتدا یک فایل PDF انتخاب کنید.');return;}
+ if(!window.pdfjsLib){status('summaryStatus','PDF.js بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');return;}
+ btn.disabled=true;let doc=null;
+ try{
+  status('summaryStatus','در حال خواندن فایل PDF…');
+  doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  let allText='';
+  for(let n=1;n<=doc.numPages;n++){
+   status('summaryStatus','در حال استخراج متن صفحه '+n+' از '+doc.numPages+'…');
+   const page=await doc.getPage(n),content=await page.getTextContent();
+   const items=content.items.filter(x=>x.str&&x.str.trim()).map(x=>({text:x.str.trim(),x:x.transform?.[4]||0,y:x.transform?.[5]||0}));
+   items.sort((a,b)=>Math.abs(b.y-a.y)>3?b.y-a.y:a.x-b.x);
+   let lines=[],line='',lastY=null;
+   for(const item of items){
+    if(lastY!==null&&Math.abs(item.y-lastY)>3){if(line.trim())lines.push(line.trim());line='';}
+    line+=(line?' ':'')+item.text;lastY=item.y;
+   }
+   if(line.trim())lines.push(line.trim());
+   allText+='\n'+lines.join('\n')+'\n';
+   page.cleanup();
+  }
+  await doc.destroy();doc=null;
+  const sentences=summarySentences(allText);
+  if(!sentences.length)throw Error('متن قابل استخراجی در این PDF پیدا نشد. اگر فایل اسکن‌شده است، ابتدا OCR لازم است.');
+  const freq=new Map();
+  sentences.forEach(s=>summaryWords(s).forEach(w=>freq.set(w,(freq.get(w)||0)+1)));
+  const maxFreq=Math.max(1,...freq.values());
+  const scored=sentences.map((s,i)=>{
+   const words=summaryWords(s);
+   const lexical=words.reduce((sum,w)=>sum+(freq.get(w)||0)/maxFreq,0)/Math.sqrt(Math.max(words.length,1));
+   const position=i<3?1.18:i<8?1.08:1;
+   const lengthPenalty=s.length<55?.7:s.length>480?.75:1;
+   return {s,i,score:lexical*position*lengthPenalty,words};
+  }).filter(x=>x.words.length>=5);
+  const count=Number($('summaryLength').value)||5;
+  const chosen=scored.sort((a,b)=>b.score-a.score).slice(0,count).sort((a,b)=>a.i-b.i);
+  if(!chosen.length)throw Error('خلاصه‌ای تهیه نشد؛ متن سند برای خلاصه‌سازی کافی نیست.');
+  const summary=chosen.map(x=>x.s).join('\n\n');
+  const keywords=[...freq.entries()].filter(([w,n])=>n>1).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([w,n])=>w+' ('+n+')');
+  $('summaryText').textContent=summary;
+  $('summaryKeywords').textContent=keywords.join('، ')||'—';
+  $('summaryOutput').hidden=false;
+  status('summaryStatus','خلاصه آماده شد. '+file.name+' · '+sentences.length+' جمله بررسی شد.');
+  $('copySummary').onclick=async()=>{try{await navigator.clipboard.writeText(summary);status('summaryStatus','کپی شد.')}catch(e){status('summaryStatus','امکان کپی خودکار وجود ندارد؛ متن خلاصه را انتخاب و کپی کنید.')}};
+  $('downloadSummary').onclick=()=>save(new Blob([summary+'\n\nواژه‌های پرتکرار: '+keywords.join('، ')],{type:'text/plain;charset=utf-8'}),(file.name.replace(/\.pdf$/i,'')||'document')+'-summary.txt');
+ }catch(e){status('summaryStatus','خطا در خلاصه‌سازی: '+e.message);}
+ finally{if(doc)try{await doc.destroy()}catch(e){}btn.disabled=false;}
+});
+
 })();
 </script></body></html>
