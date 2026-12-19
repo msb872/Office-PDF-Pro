@@ -419,7 +419,7 @@ async function loadScanOpenCV(){
     while(Date.now()-readyStart<90000){
      if(isReady(cv)){window.cv=cv;return cv;}
      if(isReady(window.cv)){window.cv=window.cv;return window.cv;}
-     await Promise.race([runtimeReady,new Promise(resolve=>setTimeout(resolve,250))]);
+     await new Promise(resolve=>setTimeout(resolve,250));
      cv=window.cv;
      if(cv&&typeof cv.then==='function')cv=await cv;
     }
