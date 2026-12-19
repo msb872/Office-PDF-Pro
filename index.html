@@ -434,7 +434,7 @@ document.getElementById('autoScan').onclick=async()=>{
   if(!('Worker'in window)||!('createImageBitmap'in window))throw Error('این مرورگر از پردازش پس‌زمینه تصویر پشتیبانی نمی‌کند؛ مرورگر را به‌روز کنید.');
   scanMsg('تصویر برای پردازش پس‌زمینه ارسال شد؛ صفحه باید پاسخ‌گو بماند.');
   const bitmap=await createImageBitmap(c);
-  worker=new Worker('./scanner-worker.js?v=2');
+  worker=new Worker('./scanner-worker.js?v=3');
   const result=await new Promise((resolve,reject)=>{
    timer=setTimeout(()=>reject(Error('زمان تشخیص تمام شد. عکس واضح‌تر یا کوچک‌تری انتخاب کنید.')),60000);
    worker.onmessage=e=>e.data&&e.data.ok?resolve(e.data.bitmap):reject(Error(e.data&&e.data.error||'تشخیص گوشه‌ها ناموفق بود.'));
