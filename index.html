@@ -126,7 +126,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 
 <section class="card"><h2>۱۱. اسکن با دوربین</h2><input class="file" id="camera" type="file" accept="image/*" capture="environment"><p class="muted">پس از گرفتن عکس، تصویر به اسکنر هوشمند منتقل می‌شود. در آنجا می‌توانید گوشه‌ها را اصلاح، کادر را صاف، فیلتر رنگی اعمال و PDF بسازید.</p><div class="row"><button class="btn secondary" id="openScanner" type="button">رفتن به ابزار اصلاح و ذخیره</button></div><div class="status" id="camstatus">برای شروع، عکس سند را بگیرید.</div></section>
 
-<section class="card full"><h2>۱۲. اسکنر هوشمند</h2><p class="muted">عکس مدرک را با دوربین بگیرید یا از گالری انتخاب کنید. تشخیص چهار گوشه و اصلاح پرسپکتیو، فیلتر تصویر و خروجی PDF فراهم است.</p><input class="file" id="scanInput" type="file" accept="image/*" capture="environment"><div class="row"><button class="btn" id="autoScan">تشخیص گوشه‌ها و Crop هوشمند</button><button class="btn secondary" id="scanReset">تصویر اصلی</button><select id="scanFilter"><option value="color">رنگی</option><option value="gray">خاکستری</option><option value="bw">سیاه‌وسفید</option></select><button class="btn secondary" id="scanApply">اعمال فیلتر</button></div><canvas id="scanCanvas" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#eef2f8;border-radius:12px"></canvas><div class="row"><button class="btn" id="scanPdf">دریافت PDF اسکن</button></div><div class="status" id="scanStatus">تصویر مدرک را انتخاب کنید.</div></section>
+<section class="card full"><h2>۱۲. اسکنر هوشمند</h2><p class="muted">عکس مدرک را با دوربین بگیرید یا از گالری انتخاب کنید. برای برش، دکمه «شروع برش دستی» را بزنید و روی تصویر بکشید تا محدوده دلخواه مشخص شود؛ سپس برش را اعمال کنید.</p><input class="file" id="scanInput" type="file" accept="image/*" capture="environment"><div class="row"><button class="btn" id="scanCropStart" type="button">شروع برش دستی</button><button class="btn" id="scanCropApply" type="button" disabled>اعمال برش</button><button class="btn secondary" id="scanCropCancel" type="button" disabled>لغو برش</button><button class="btn secondary" id="scanReset" type="button">تصویر اصلی</button><select id="scanFilter"><option value="color">رنگی</option><option value="gray">خاکستری</option><option value="bw">سیاه‌وسفید</option></select><button class="btn secondary" id="scanApply" type="button">اعمال فیلتر</button></div><div id="scanCropStage" style="position:relative;width:100%;line-height:0;overflow:hidden;background:#eef2f8;border-radius:12px;touch-action:pan-y"><canvas id="scanCanvas" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain"></canvas><div id="scanCropOverlay" style="position:absolute;inset:0;display:none;touch-action:none;cursor:crosshair"><div id="scanCropBox" style="position:absolute;border:2px dashed #fff;background:#ffffff12;box-shadow:0 0 0 9999px #0006;display:none"></div></div></div><div class="row"><button class="btn" id="scanPdf">دریافت PDF اسکن</button></div><div class="status" id="scanStatus">تصویر مدرک را انتخاب کنید.</div></section>
 <section class="card full"><h2>۴. افزودن متن و شیپ به PDF</h2>
 <p class="muted">چند متن مستقل و بدون زمینه اضافه کنید؛ متن‌ها و شیپ‌ها قابل انتخاب، ویرایش، جابه‌جایی و حذف هستند.</p>
 <div class="row" style="margin-bottom:12px"><button class="btn secondary" id="removePdfAnnotation" type="button">حذف مورد انتخاب‌شده</button><button class="btn" id="applyPdfText" type="button">دریافت PDF نهایی</button></div>
@@ -388,85 +388,6 @@ updateInstallButton();
 
 let scanSource=null,scanOriginal=null;
 const scanMsg=t=>document.getElementById('scanStatus').textContent=t;
-let scanCvLoading=null;
-async function loadScanOpenCV(){
- const isReady=cv=>!!(cv&&typeof cv.Mat==='function'&&typeof cv.findContours==='function'&&typeof cv.getPerspectiveTransform==='function'&&typeof cv.getBuildInformation==='function');
- if(isReady(window.cv))return window.cv;
- if(!scanCvLoading)scanCvLoading=(async()=>{
-  const sources=[
-   'https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js',
-   'https://unpkg.com/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js',
-   'https://docs.opencv.org/4.x/opencv.js'
-  ];
-  let lastError=null;
-  for(const src of sources){
-   try{
-    scanMsg('در حال بارگذاری موتور تشخیص تصویر…');
-    let runtimeSignal;
-    const runtimeReady=new Promise(resolve=>{runtimeSignal=resolve;});
-    const previousModule=window.Module||{};
-    window.Module={...previousModule,onRuntimeInitialized:function(){try{if(typeof previousModule.onRuntimeInitialized==='function')previousModule.onRuntimeInitialized();}finally{runtimeSignal();}}};
-    await new Promise((resolve,reject)=>{
-     const script=document.createElement('script');script.async=true;script.crossOrigin='anonymous';script.src=src;
-     const timeout=setTimeout(()=>{script.remove();reject(Error('مهلت بارگذاری منبع تشخیص تمام شد.'));},30000);
-     script.onload=()=>{clearTimeout(timeout);resolve();};
-     script.onerror=()=>{clearTimeout(timeout);script.remove();reject(Error('این منبع در دسترس نیست: '+new URL(src).hostname));};
-     document.head.appendChild(script);
-    });
-    let cv=window.cv;
-    if(cv&&typeof cv.then==='function')cv=await cv;
-    const readyStart=Date.now();
-    while(Date.now()-readyStart<90000){
-     if(isReady(cv)){window.cv=cv;return cv;}
-     if(isReady(window.cv)){window.cv=window.cv;return window.cv;}
-     await new Promise(resolve=>setTimeout(resolve,250));
-     cv=window.cv;
-     if(cv&&typeof cv.then==='function')cv=await cv;
-    }
-    throw Error('فایل OpenCV دریافت شد، اما WebAssembly کامل راه‌اندازی نشد؛ احتمالاً فایل WASM مسدود یا ناقص است.');
-   }catch(error){lastError=error;console.warn('OpenCV source failed:',src,error);}
-  }
-  throw Error('راه‌اندازی موتور تشخیص تصویر ناموفق بود. '+(lastError&&lastError.message||'منابع OpenCV در دسترس نیستند.'));
- })();
- return scanCvLoading;
-}
-async function waitOpenCV(){return loadScanOpenCV();}
-async function processScanOnMain(canvas){
- const cv=await waitOpenCV(),src=cv.imread(canvas),gray=new cv.Mat(),blur=new cv.Mat(),edges=new cv.Mat(),hier=new cv.Mat(),mats=[src,gray,blur,edges,hier];
- try{
-  const w=src.cols,h=src.rows;cv.cvtColor(src,gray,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);
-  let best=null,bestArea=0;
-  for(const [lo,hi] of [[35,110],[60,160]]){
-   cv.Canny(blur,edges,lo,hi);const contours=new cv.MatVector();mats.push(contours);
-   cv.findContours(edges,contours,hier,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
-   const candidates=[];
-   for(let i=0;i<contours.size();i++){const contour=contours.get(i),area=Math.abs(cv.contourArea(contour));if(area>w*h*.07)candidates.push({contour,area});else contour.delete();}
-   candidates.sort((a,b)=>b.area-a.area);
-   for(const item of candidates.slice(0,12)){
-    const poly=new cv.Mat();cv.approxPolyDP(item.contour,poly,.02*cv.arcLength(item.contour,true),true);
-    if(poly.rows===4&&cv.isContourConvex(poly)&&item.area>bestArea){
-     const d=poly.data32S,pts=[0,1,2,3].map(k=>({x:d[k*2],y:d[k*2+1]}));
-     const box=(Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x)))*(Math.max(...pts.map(p=>p.y))-Math.min(...pts.map(p=>p.y)));
-     if(box>0&&item.area/box>.4){best=pts;bestArea=item.area;}
-    }
-    poly.delete();item.contour.delete();
-   }
-   candidates.slice(12).forEach(item=>item.contour.delete());
-   if(best&&bestArea>w*h*.18)break;
-  }
-  if(!best)throw Error('گوشه‌های کاغذ به‌طور مطمئن پیدا نشدند. برگه را روی سطحی با رنگ متضاد قرار دهید و همه لبه‌ها را داخل عکس نگه دارید.');
-  best=orderScanCorners(best);
-  const [tl,tr,br,bl]=best;
-  const ow=Math.min(2200,Math.round(Math.max(Math.hypot(br.x-bl.x,br.y-bl.y),Math.hypot(tr.x-tl.x,tr.y-tl.y))));
-  const oh=Math.min(3000,Math.round(Math.max(Math.hypot(tr.x-br.x,tr.y-br.y),Math.hypot(tl.x-bl.x,tl.y-bl.y))));
-  if(ow<40||oh<40)throw Error('ابعاد سند برای اصلاح پرسپکتیو کافی نیست.');
-  const sp=cv.matFromArray(4,1,cv.CV_32FC2,[tl.x,tl.y,tr.x,tr.y,br.x,br.y,bl.x,bl.y]);
-  const dp=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,ow-1,0,ow-1,oh-1,0,oh-1]);
-  const matrix=cv.getPerspectiveTransform(sp,dp),dst=new cv.Mat();mats.push(sp,dp,matrix,dst);
-  cv.warpPerspective(src,dst,matrix,new cv.Size(ow,oh),cv.INTER_LINEAR,cv.BORDER_REPLICATE);
-  canvas.width=ow;canvas.height=oh;cv.imshow(canvas,dst);
- }finally{for(const mat of mats)try{mat.delete()}catch(e){}}
-}
 document.getElementById('scanInput').onchange=e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
  const url=URL.createObjectURL(file),im=new Image();
@@ -474,7 +395,7 @@ document.getElementById('scanInput').onchange=e=>{
   const c=document.getElementById('scanCanvas'),scale=Math.min(1,1800/im.width,2400/im.height);
   c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));
   const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);
-  scanOriginal=c.toDataURL('image/png');scanMsg('تصویر بارگذاری شد. برای اصلاح خودکار، تشخیص گوشه‌ها را بزنید.');
+  scanOriginal=c.toDataURL('image/png');scanCropRect=null;paintScanCrop();setScanCropMode(false);scanMsg('تصویر بارگذاری شد. برای برش، «شروع برش دستی» را بزنید.');
   URL.revokeObjectURL(url);
  };
  im.onerror=()=>{URL.revokeObjectURL(url);scanMsg('خواندن تصویر ناموفق بود؛ یک عکس JPG یا PNG دیگر انتخاب کنید.');};
@@ -483,30 +404,46 @@ document.getElementById('scanInput').onchange=e=>{
 document.getElementById('scanReset').onclick=()=>{
  if(!scanOriginal)return;const im=new Image();im.onload=()=>{const c=document.getElementById('scanCanvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);scanMsg('تصویر اولیه بازیابی شد.');};im.src=scanOriginal;
 };
-function orderScanCorners(points){
- const cx=points.reduce((s,p)=>s+p.x,0)/4,cy=points.reduce((s,p)=>s+p.y,0)/4;
- points.sort((a,b)=>Math.atan2(a.y-cy,a.x-cx)-Math.atan2(b.y-cy,b.x-cx));
- let idx=0;for(let i=1;i<4;i++)if(points[i].x+points[i].y<points[idx].x+points[idx].y)idx=i;
- points=points.slice(idx).concat(points.slice(0,idx));
- if(points[1].x<points[3].x)points=[points[0],points[3],points[2],points[1]];
- return points;
+let scanCropActive=false,scanCropRect=null,scanCropDrag=null;
+const scanCropOverlay=document.getElementById('scanCropOverlay'),scanCropBox=document.getElementById('scanCropBox');
+function paintScanCrop(){
+ if(!scanCropRect){scanCropBox.style.display='none';return;}
+ const r=scanCropRect;
+ scanCropBox.style.display='block';
+ scanCropBox.style.left=(r.x*100)+'%';scanCropBox.style.top=(r.y*100)+'%';
+ scanCropBox.style.width=(r.w*100)+'%';scanCropBox.style.height=(r.h*100)+'%';
 }
-document.getElementById('autoScan').onclick=async()=>{
- const button=document.getElementById('autoScan');button.disabled=true;button.textContent='در حال تشخیص…';
- try{
-  const c=document.getElementById('scanCanvas');if(!c.width)throw Error('ابتدا عکس سند را انتخاب کنید.');
-  scanMsg('در حال آماده‌سازی موتور تشخیص تصویر؛ بار اول ممکن است کمی طول بکشد…');
-  const cv=await waitOpenCV();
-  scanMsg('موتور آماده شد؛ در حال تحلیل لبه‌های برگه و اصلاح پرسپکتیو…');
-  await processScanOnMain(c);
-  scanOriginal=c.toDataURL('image/jpeg',.92);
-  scanMsg('گوشه‌های سند شناسایی و تصویر صاف شد. اکنون فیلتر یا خروجی PDF را انتخاب کنید.');
- }catch(err){
-  console.error('Smart scanner failed:',err);
-  scanMsg('اسکن انجام نشد: '+(err.message||'خطای نامشخص')+'؛ اینترنت را بررسی کنید و دوباره تلاش کنید.');
- }finally{
-  button.disabled=false;button.textContent='تشخیص گوشه‌ها و Crop هوشمند';
- }
+function setScanCropMode(active){
+ scanCropActive=active;scanCropOverlay.style.display=active?'block':'none';
+ document.getElementById('scanCropApply').disabled=!active||!scanCropRect;
+ document.getElementById('scanCropCancel').disabled=!active;
+ document.getElementById('scanCropStart').textContent=active?'انتخاب محدوده با کشیدن روی تصویر':'شروع برش دستی';
+ scanCropOverlay.style.cursor='crosshair';
+}
+document.getElementById('scanCropStart').onclick=()=>{
+ const c=document.getElementById('scanCanvas');if(!c.width){scanMsg('ابتدا عکس سند را انتخاب کنید.');return;}
+ scanCropRect=null;paintScanCrop();setScanCropMode(true);scanMsg('انگشت یا ماوس را روی تصویر بکشید و محدوده برش را مشخص کنید.');
+};
+document.getElementById('scanCropCancel').onclick=()=>{scanCropRect=null;paintScanCrop();setScanCropMode(false);scanMsg('برش دستی لغو شد.');};
+scanCropOverlay.addEventListener('pointerdown',e=>{
+ if(!scanCropActive)return;
+ const b=scanCropOverlay.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y=Math.max(0,Math.min(1,(e.clientY-b.top)/b.height));
+ scanCropDrag={x,y};scanCropRect={x,y,w:0,h:0};scanCropOverlay.setPointerCapture(e.pointerId);paintScanCrop();
+});
+scanCropOverlay.addEventListener('pointermove',e=>{
+ if(!scanCropActive||!scanCropDrag)return;
+ const b=scanCropOverlay.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y=Math.max(0,Math.min(1,(e.clientY-b.top)/b.height)),a=scanCropDrag;
+ scanCropRect={x:Math.min(a.x,x),y:Math.min(a.y,y),w:Math.abs(x-a.x),h:Math.abs(y-a.y)};paintScanCrop();
+});
+function finishScanCropDrag(){if(!scanCropDrag)return;scanCropDrag=null;const r=scanCropRect;if(r&&r.w>.015&&r.h>.015){document.getElementById('scanCropApply').disabled=false;scanMsg('محدوده برش مشخص شد. در صورت نیاز دوباره روی تصویر بکشید یا «اعمال برش» را بزنید.');}else{scanCropRect=null;paintScanCrop();document.getElementById('scanCropApply').disabled=true;scanMsg('محدوده انتخاب‌شده خیلی کوچک است؛ دوباره تلاش کنید.');}}
+scanCropOverlay.addEventListener('pointerup',finishScanCropDrag);
+scanCropOverlay.addEventListener('pointercancel',finishScanCropDrag);
+document.getElementById('scanCropApply').onclick=()=>{
+ const c=document.getElementById('scanCanvas'),r=scanCropRect;if(!c.width||!r)return;
+ const x=Math.max(0,Math.round(r.x*c.width)),y=Math.max(0,Math.round(r.y*c.height)),w=Math.min(c.width-x,Math.round(r.w*c.width)),h=Math.min(c.height-y,Math.round(r.h*c.height));
+ if(w<2||h<2){scanMsg('محدوده برش معتبر نیست.');return;}
+ const temp=document.createElement('canvas');temp.width=w;temp.height=h;temp.getContext('2d').drawImage(c,x,y,w,h,0,0,w,h);
+ c.width=w;c.height=h;c.getContext('2d').drawImage(temp,0,0);scanCropRect=null;paintScanCrop();setScanCropMode(false);scanMsg('برش دستی اعمال شد. می‌توانید فیلتر بزنید یا PDF دریافت کنید.');
 };
 document.getElementById('scanApply').onclick=()=>{let c=document.getElementById('scanCanvas');if(!c.width)return;let x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),d=im.data,mode=document.getElementById('scanFilter').value;for(let i=0;i<d.length;i+=4){let y=.299*d[i]+.587*d[i+1]+.114*d[i+2];if(mode==='gray')d[i]=d[i+1]=d[i+2]=y;else if(mode==='bw'){let v=y>165?255:0;d[i]=d[i+1]=d[i+2]=v}}x.putImageData(im,0,0);scanMsg('فیلتر اعمال شد.')};
 document.getElementById('scanPdf').onclick=async()=>{try{if(!window.PDFLib)throw Error('کتابخانه PDF بارگذاری نشده است.');let c=document.getElementById('scanCanvas');if(!c.width)throw Error('ابتدا تصویر را انتخاب کنید.');let d=await PDFLib.PDFDocument.create(),im=await d.embedPng(c.toDataURL('image/png')),p=d.addPage([im.width,im.height]);p.drawImage(im,{x:0,y:0,width:im.width,height:im.height});let blob=new Blob([await d.save()],{type:'application/pdf'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='scanned-document.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);scanMsg('PDF اسکن ساخته شد.')}catch(err){scanMsg(err.message)}};
