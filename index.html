@@ -390,7 +390,8 @@ let scanSource=null,scanOriginal=null;
 const scanMsg=t=>document.getElementById('scanStatus').textContent=t;
 let scanCvLoading=null;
 async function loadScanOpenCV(){
- if(window.cv&&window.cv.Mat)return window.cv;
+ const isReady=cv=>!!(cv&&typeof cv.Mat==='function'&&typeof cv.findContours==='function'&&typeof cv.getPerspectiveTransform==='function'&&typeof cv.getBuildInformation==='function');
+ if(isReady(window.cv))return window.cv;
  if(!scanCvLoading)scanCvLoading=(async()=>{
   const sources=[
    'https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js',
@@ -401,6 +402,10 @@ async function loadScanOpenCV(){
   for(const src of sources){
    try{
     scanMsg('در حال بارگذاری موتور تشخیص تصویر…');
+    let runtimeSignal;
+    const runtimeReady=new Promise(resolve=>{runtimeSignal=resolve;});
+    const previousModule=window.Module||{};
+    window.Module={...previousModule,onRuntimeInitialized:function(){try{if(typeof previousModule.onRuntimeInitialized==='function')previousModule.onRuntimeInitialized();}finally{runtimeSignal();}}};
     await new Promise((resolve,reject)=>{
      const script=document.createElement('script');script.async=true;script.crossOrigin='anonymous';script.src=src;
      const timeout=setTimeout(()=>{script.remove();reject(Error('مهلت بارگذاری منبع تشخیص تمام شد.'));},30000);
@@ -408,17 +413,20 @@ async function loadScanOpenCV(){
      script.onerror=()=>{clearTimeout(timeout);script.remove();reject(Error('این منبع در دسترس نیست: '+new URL(src).hostname));};
      document.head.appendChild(script);
     });
+    let cv=window.cv;
+    if(cv&&typeof cv.then==='function')cv=await cv;
     const readyStart=Date.now();
     while(Date.now()-readyStart<90000){
-     let cv=window.cv;
-     try{if(cv&&typeof cv.then==='function')cv=await cv;}catch(e){}
-     if(cv&&cv.Mat&&cv.findContours&&cv.getPerspectiveTransform){window.cv=cv;return cv;}
-     await new Promise(resolve=>setTimeout(resolve,300));
+     if(isReady(cv)){window.cv=cv;return cv;}
+     if(isReady(window.cv)){window.cv=window.cv;return window.cv;}
+     await Promise.race([runtimeReady,new Promise(resolve=>setTimeout(resolve,250))]);
+     cv=window.cv;
+     if(cv&&typeof cv.then==='function')cv=await cv;
     }
-    throw Error('کتابخانه بارگذاری شد اما موتور WebAssembly آماده نشد.');
+    throw Error('فایل OpenCV دریافت شد، اما WebAssembly کامل راه‌اندازی نشد؛ احتمالاً فایل WASM مسدود یا ناقص است.');
    }catch(error){lastError=error;console.warn('OpenCV source failed:',src,error);}
   }
-  throw Error('موتور تشخیص تصویر از هیچ‌یک از منابع بارگذاری نشد. اتصال اینترنت یا محدودیت CDN را بررسی کنید. '+(lastError&&lastError.message||''));
+  throw Error('راه‌اندازی موتور تشخیص تصویر ناموفق بود. '+(lastError&&lastError.message||'منابع OpenCV در دسترس نیستند.'));
  })();
  return scanCvLoading;
 }
