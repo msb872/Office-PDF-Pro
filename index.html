@@ -402,7 +402,7 @@ document.getElementById('scanInput').onchange=e=>{
  im.src=url;
 };
 document.getElementById('scanReset').onclick=()=>{
- if(!scanOriginal)return;const im=new Image();im.onload=()=>{const c=document.getElementById('scanCanvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);scanMsg('تصویر اولیه بازیابی شد.');};im.src=scanOriginal;
+ if(!scanOriginal)return;const im=new Image();im.onload=()=>{const c=document.getElementById('scanCanvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);scanCropRect=null;paintScanCrop();setScanCropMode(false);scanMsg('تصویر اولیه بازیابی شد.');};im.src=scanOriginal;
 };
 let scanCropActive=false,scanCropRect=null,scanCropDrag=null;
 const scanCropOverlay=document.getElementById('scanCropOverlay'),scanCropBox=document.getElementById('scanCropBox');
