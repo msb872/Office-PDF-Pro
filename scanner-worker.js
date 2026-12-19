@@ -14,7 +14,7 @@ self.onmessage=async e=>{
  try{
   const cv=await getCV(),scale=Math.min(1,900/bitmap.width,1200/bitmap.height),w=Math.round(bitmap.width*scale),h=Math.round(bitmap.height*scale);
   const can=new OffscreenCanvas(w,h);can.getContext('2d').drawImage(bitmap,0,0,w,h);bitmap.close();
-  const src=cv.imread(can),gray=new cv.Mat(),blur=new cv.Mat(),edges=new cv.Mat(),hier=new cv.Mat();mats.push(src,gray,blur,edges,hier);
+  const imageData=can.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h);const src=typeof cv.matFromImageData==='function'?cv.matFromImageData(imageData):cv.imread(can),gray=new cv.Mat(),blur=new cv.Mat(),edges=new cv.Mat(),hier=new cv.Mat();mats.push(src,gray,blur,edges,hier);
   cv.cvtColor(src,gray,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);
   let best=null,areaBest=0;
   for(const [lo,hi] of [[35,110],[60,160]]){
