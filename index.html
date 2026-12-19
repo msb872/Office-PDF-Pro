@@ -388,18 +388,64 @@ updateInstallButton();
 
 let scanSource=null,scanOriginal=null;
 const scanMsg=t=>document.getElementById('scanStatus').textContent=t;
+let scanCvLoading=null;
 async function waitOpenCV(){
+ if(!window.cv&&!scanCvLoading){
+  scanCvLoading=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.async=true;
+   script.src='https://docs.opencv.org/4.x/opencv.js';
+   script.onload=resolve;script.onerror=()=>reject(Error('بارگذاری کتابخانه تشخیص تصویر ناموفق بود.'));
+   document.head.appendChild(script);
+  });
+ }
+ if(scanCvLoading)await scanCvLoading;
  const started=Date.now();
  while(Date.now()-started<60000){
   try{
    if(window.cv){
-    if(typeof window.cv.then==='function') await window.cv;
+    if(typeof window.cv.then==='function')await window.cv;
     if(window.cv&&window.cv.Mat&&window.cv.findContours&&window.cv.getPerspectiveTransform)return window.cv;
    }
   }catch(e){}
   await new Promise(resolve=>setTimeout(resolve,250));
  }
- throw Error('کتابخانه تشخیص تصویر بارگذاری نشد. اینترنت را بررسی و صفحه را تازه‌سازی کنید.');
+ throw Error('کتابخانه تشخیص تصویر آماده نشد. اتصال اینترنت را بررسی کنید.');
+}
+async function processScanOnMain(canvas){
+ const cv=await waitOpenCV(),src=cv.imread(canvas),gray=new cv.Mat(),blur=new cv.Mat(),edges=new cv.Mat(),hier=new cv.Mat(),mats=[src,gray,blur,edges,hier];
+ try{
+  const w=src.cols,h=src.rows;cv.cvtColor(src,gray,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);
+  let best=null,bestArea=0;
+  for(const [lo,hi] of [[35,110],[60,160]]){
+   cv.Canny(blur,edges,lo,hi);const contours=new cv.MatVector();mats.push(contours);
+   cv.findContours(edges,contours,hier,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
+   const candidates=[];
+   for(let i=0;i<contours.size();i++){const contour=contours.get(i),area=Math.abs(cv.contourArea(contour));if(area>w*h*.07)candidates.push({contour,area});else contour.delete();}
+   candidates.sort((a,b)=>b.area-a.area);
+   for(const item of candidates.slice(0,12)){
+    const poly=new cv.Mat();cv.approxPolyDP(item.contour,poly,.02*cv.arcLength(item.contour,true),true);
+    if(poly.rows===4&&cv.isContourConvex(poly)&&item.area>bestArea){
+     const d=poly.data32S,pts=[0,1,2,3].map(k=>({x:d[k*2],y:d[k*2+1]}));
+     const box=(Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x)))*(Math.max(...pts.map(p=>p.y))-Math.min(...pts.map(p=>p.y)));
+     if(box>0&&item.area/box>.4){best=pts;bestArea=item.area;}
+    }
+    poly.delete();item.contour.delete();
+   }
+   candidates.slice(12).forEach(item=>item.contour.delete());
+   if(best&&bestArea>w*h*.18)break;
+  }
+  if(!best)throw Error('گوشه‌های کاغذ به‌طور مطمئن پیدا نشدند. برگه را روی سطحی با رنگ متضاد قرار دهید و همه لبه‌ها را داخل عکس نگه دارید.');
+  best=orderScanCorners(best);
+  const [tl,tr,br,bl]=best;
+  const ow=Math.min(2200,Math.round(Math.max(Math.hypot(br.x-bl.x,br.y-bl.y),Math.hypot(tr.x-tl.x,tr.y-tl.y))));
+  const oh=Math.min(3000,Math.round(Math.max(Math.hypot(tr.x-br.x,tr.y-br.y),Math.hypot(tl.x-bl.x,tl.y-bl.y))));
+  if(ow<40||oh<40)throw Error('ابعاد سند برای اصلاح پرسپکتیو کافی نیست.');
+  const sp=cv.matFromArray(4,1,cv.CV_32FC2,[tl.x,tl.y,tr.x,tr.y,br.x,br.y,bl.x,bl.y]);
+  const dp=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,ow-1,0,ow-1,oh-1,0,oh-1]);
+  const matrix=cv.getPerspectiveTransform(sp,dp),dst=new cv.Mat();mats.push(sp,dp,matrix,dst);
+  cv.warpPerspective(src,dst,matrix,new cv.Size(ow,oh),cv.INTER_LINEAR,cv.BORDER_REPLICATE);
+  canvas.width=ow;canvas.height=oh;cv.imshow(canvas,dst);
+ }finally{for(const mat of mats)try{mat.delete()}catch(e){}}
 }
 document.getElementById('scanInput').onchange=e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
@@ -431,19 +477,31 @@ document.getElementById('autoScan').onclick=async()=>{
  const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);if(worker)worker.terminate();button.disabled=false;button.textContent='تشخیص گوشه‌ها و Crop هوشمند';};
  try{
   const c=document.getElementById('scanCanvas');if(!c.width)throw Error('ابتدا عکس سند را انتخاب کنید.');
-  if(!('Worker'in window)||!('createImageBitmap'in window))throw Error('این مرورگر از پردازش پس‌زمینه تصویر پشتیبانی نمی‌کند؛ مرورگر را به‌روز کنید.');
-  scanMsg('تصویر برای پردازش پس‌زمینه ارسال شد؛ صفحه باید پاسخ‌گو بماند.');
-  const bitmap=await createImageBitmap(c);
-  worker=new Worker('./scanner-worker.js?v=3');
-  const result=await new Promise((resolve,reject)=>{
-   timer=setTimeout(()=>reject(Error('زمان تشخیص تمام شد. عکس واضح‌تر یا کوچک‌تری انتخاب کنید.')),60000);
-   worker.onmessage=e=>e.data&&e.data.ok?resolve(e.data.bitmap):reject(Error(e.data&&e.data.error||'تشخیص گوشه‌ها ناموفق بود.'));
-   worker.onerror=()=>reject(Error('پردازشگر اسکن اجرا نشد. صفحه را تازه‌سازی کنید.'));
-   worker.postMessage({bitmap},[bitmap]);
-  });
-  c.width=result.width;c.height=result.height;c.getContext('2d').drawImage(result,0,0);result.close();scanOriginal=c.toDataURL('image/jpeg',.92);
-  scanMsg('گوشه‌های سند شناسایی و تصویر صاف شد. اکنون فیلتر یا خروجی PDF را انتخاب کنید.');
- }catch(err){scanMsg('اسکن انجام نشد: '+(err.message||'خطای نامشخص'));}
+  let processed=false;
+  if('Worker'in window&&'createImageBitmap'in window){
+   try{
+    scanMsg('در حال راه‌اندازی پردازشگر اسکن…');
+    const bitmap=await createImageBitmap(c);
+    worker=new Worker('./scanner-worker.js?v=4');
+    const result=await new Promise((resolve,reject)=>{
+     timer=setTimeout(()=>reject(Error('مهلت پردازشگر پس از ۶۰ ثانیه تمام شد.')),60000);
+     worker.onmessage=e=>e.data&&e.data.ok?resolve(e.data.bitmap):reject(Error(e.data&&e.data.error||'تشخیص گوشه‌ها ناموفق بود.'));
+     worker.onerror=e=>{e.preventDefault();reject(Error('پردازشگر پس‌زمینه در این مرورگر اجرا نشد.'));};
+     worker.onmessageerror=()=>reject(Error('پاسخ پردازشگر قابل خواندن نبود.'));
+     worker.postMessage({bitmap},[bitmap]);
+    });
+    clearTimeout(timer);timer=null;
+    c.width=result.width;c.height=result.height;c.getContext('2d').drawImage(result,0,0);if(result.close)result.close();
+    processed=true;
+   }catch(error){if(worker){worker.terminate();worker=null;}clearTimeout(timer);timer=null;}
+  }
+  if(!processed){
+   scanMsg('پردازشگر سریع در دسترس نبود؛ روش سازگار با مرورگر در حال اجراست…');
+   await processScanOnMain(c);
+  }
+  scanOriginal=c.toDataURL('image/jpeg',.92);
+  scanMsg(processed?'گوشه‌های سند شناسایی و تصویر صاف شد. اکنون فیلتر یا خروجی PDF را انتخاب کنید.':'تصویر با پردازش مستقیم مرورگر اصلاح شد. اکنون فیلتر یا خروجی PDF را انتخاب کنید.');
+ }catch(err){scanMsg('اسکن انجام نشد: '+(err.message||'خطای نامشخص')+'؛ در صورت نیاز عکس واضح‌تر و با پس‌زمینه متضاد انتخاب کنید.');}
  finally{finish();}
 };
 document.getElementById('scanApply').onclick=()=>{let c=document.getElementById('scanCanvas');if(!c.width)return;let x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),d=im.data,mode=document.getElementById('scanFilter').value;for(let i=0;i<d.length;i+=4){let y=.299*d[i]+.587*d[i+1]+.114*d[i+2];if(mode==='gray')d[i]=d[i+1]=d[i+2]=y;else if(mode==='bw'){let v=y>165?255:0;d[i]=d[i+1]=d[i+2]=v}}x.putImageData(im,0,0);scanMsg('فیلتر اعمال شد.')};
