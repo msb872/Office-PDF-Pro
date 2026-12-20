@@ -6,6 +6,8 @@
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="mobile-web-app-capable" content="yes">
 <title>Office & PDF Pro</title>
 <style>
+[hidden]{display:none!important}
+
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{font-family:Vazirmatn,Tahoma,sans-serif;color:#17233d;background:#f3f6fc}*{box-sizing:border-box}body{margin:0}
 header{background:#14264c;color:#fff;padding:14px max(16px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center}
@@ -128,7 +130,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 
 <section class="card"><h2>۱۱. اسکن با دوربین</h2><input class="file" id="camera" type="file" accept="image/*" capture="environment"><p class="muted">پس از گرفتن عکس، تصویر به اسکنر هوشمند منتقل می‌شود. در آنجا می‌توانید گوشه‌ها را اصلاح، کادر را صاف، فیلتر رنگی اعمال و PDF بسازید.</p><div class="row"><button class="btn secondary" id="openScanner" type="button">رفتن به ابزار اصلاح و ذخیره</button></div><div class="status" id="camstatus">برای شروع، عکس سند را بگیرید.</div></section>
 
-<section class="card full"><h2>۱۲. اسکنر هوشمند</h2><p class="muted">عکس مدرک را با دوربین بگیرید یا از گالری انتخاب کنید. برای برش، دکمه «شروع برش دستی» را بزنید و روی تصویر بکشید تا محدوده دلخواه مشخص شود؛ سپس برش را اعمال کنید.</p><input class="file" id="scanInput" type="file" accept="image/*" capture="environment"><div class="row"><button class="btn" id="scanCropStart" type="button">شروع انتخاب محدوده</button><button class="btn" id="scanCropApply" type="button" disabled>افزودن محدوده انتخابی</button><button class="btn secondary" id="scanCropCancel" type="button" disabled>لغو انتخاب</button><button class="btn secondary" id="scanReset" type="button">بازگردانی تصویر اصلی</button><button class="btn secondary" id="scanClearCrops" type="button">پاک‌کردن همه محدوده‌ها</button><select id="scanFilter"><option value="color">رنگی</option><option value="gray">خاکستری</option><option value="bw">سیاه‌وسفید</option></select><button class="btn secondary" id="scanApply" type="button">اعمال فیلتر</button></div><div id="scanCropStage" style="position:relative;width:100%;line-height:0;overflow:hidden;background:#eef2f8;border-radius:12px;touch-action:pan-y"><canvas id="scanCanvas" style="display:block;width:100%;height:auto;max-height:none;object-fit:fill"></canvas><div id="scanCropOverlay" style="position:absolute;inset:0;display:none;touch-action:none;cursor:crosshair"><div id="scanCropBox" style="position:absolute;border:2px dashed #fff;background:#ffffff12;box-shadow:0 0 0 9999px #0006;display:none"></div></div></div><div id="scanCropList" class="pages" aria-live="polite"></div><div class="row"><button class="btn" id="scanPdf">دریافت PDF اسکن</button></div><div class="status" id="scanStatus">تصویر مدرک را انتخاب کنید.</div></section>
+<section class="card full"><h2>۱۲. اسکنر هوشمند</h2><p class="muted">عکس مدرک را با دوربین بگیرید یا از گالری انتخاب کنید. برای برش، دکمه «شروع برش دستی» را بزنید و روی تصویر بکشید تا محدوده دلخواه مشخص شود؛ سپس برش را اعمال کنید.</p><input class="file" id="scanInput" type="file" accept="image/*" capture="environment"><div class="row"><button class="btn" id="scanCropStart" type="button">شروع انتخاب محدوده</button><button class="btn" id="scanCropApply" type="button" disabled>افزودن محدوده انتخابی</button><button class="btn secondary" id="scanCropCancel" type="button" disabled>لغو انتخاب</button><button class="btn secondary" id="scanReset" type="button">بازگردانی تصویر اصلی</button><button class="btn secondary" id="scanClearCrops" type="button">پاک‌کردن همه محدوده‌ها</button><select id="scanFilter" aria-label="فیلتر تصویر"><option value="color">رنگی</option><option value="document">بهبود خودکار سند</option><option value="gray">خاکستری</option><option value="bw">سیاه‌وسفید</option></select><button class="btn secondary" id="scanApply" type="button">اعمال فیلتر</button></div><div id="scanCropStage" style="position:relative;width:100%;line-height:0;overflow:hidden;background:#eef2f8;border-radius:12px;touch-action:pan-y"><canvas id="scanCanvas" style="display:block;width:100%;height:auto;max-height:none;object-fit:fill"></canvas><div id="scanCropOverlay" style="position:absolute;inset:0;display:none;touch-action:none;cursor:crosshair"><div id="scanCropBox" style="position:absolute;border:2px dashed #fff;background:#ffffff12;box-shadow:0 0 0 9999px #0006;display:none"></div></div></div><div id="scanCropList" class="pages" aria-live="polite"></div><div class="row"><button class="btn" id="scanPdf">دریافت PDF اسکن</button></div><div class="status" id="scanStatus">تصویر مدرک را انتخاب کنید.</div></section>
 <section class="card full"><h2>۴. افزودن متن و شیپ به PDF</h2>
 <p class="muted">چند متن مستقل و بدون زمینه اضافه کنید؛ متن‌ها و شیپ‌ها قابل انتخاب، ویرایش، جابه‌جایی و حذف هستند.</p>
 <div class="row" style="margin-bottom:12px"><button class="btn secondary" id="removePdfAnnotation" type="button">حذف مورد انتخاب‌شده</button><button class="btn" id="applyPdfText" type="button">دریافت PDF نهایی</button></div>
@@ -198,12 +200,11 @@ function showHistory(){dashboardPanel.hidden=true;historyPanel.hidden=false;tool
 showDashboard();
 
 const dashboardSearch=$('dashboardSearch'),dashboardButtons=[...document.querySelectorAll('.dashboard-menu button')];
-dashboardSearch.addEventListener('input',()=>{
- const q=dashboardSearch.value.trim().toLocaleLowerCase();
- let visible=0;
- dashboardButtons.forEach(btn=>{const match=btn.textContent.toLocaleLowerCase().includes(q);btn.hidden=!match;if(match)visible++;});
- $('dashboardEmpty').hidden=visible!==0;
-});
+function normalizeSearch(value){return String(value||'').toLocaleLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/ة|ۀ/g,'ه').replace(/آ|أ|إ/g,'ا').replace(/[\u064B-\u065F\u0670\u0640]/g,'').trim();}
+function filterDashboard(){const q=normalizeSearch(dashboardSearch.value);const words=q.split(/\s+/).filter(Boolean);let visible=0;dashboardButtons.forEach(btn=>{const hay=normalizeSearch(btn.textContent);const match=words.every(word=>hay.includes(word));btn.hidden=!match;if(match)visible++;});$('dashboardEmpty').hidden=visible!==0;}
+dashboardSearch.addEventListener('input',filterDashboard);
+dashboardSearch.addEventListener('search',filterDashboard);
+dashboardSearch.addEventListener('keydown',e=>{if(e.key==='Escape'){dashboardSearch.value='';filterDashboard();}});
 
 document.querySelectorAll('.sidebar button[data-target]').forEach(btn=>{btn.addEventListener('click',()=>{if(btn.dataset.target==='dashboard'){showDashboard();}else if(btn.dataset.target==='history'){showHistory();}else{showTool(Number(btn.dataset.target));}});});
 document.querySelectorAll('.dashboard-menu button[data-open-target]').forEach(btn=>{btn.addEventListener('click',()=>showTool(Number(btn.dataset.openTarget)));});
@@ -482,13 +483,19 @@ document.getElementById('scanCropApply').onclick=()=>{
 };
 function applyScanFilter(canvas,mode){
  const ctx=canvas.getContext('2d'),im=ctx.getImageData(0,0,canvas.width,canvas.height),d=im.data;
- for(let i=0;i<d.length;i+=4){const y=.299*d[i]+.587*d[i+1]+.114*d[i+2];if(mode==='gray')d[i]=d[i+1]=d[i+2]=y;else if(mode==='bw'){const v=y>165?255:0;d[i]=d[i+1]=d[i+2]=v;}}
+ if(mode==='document'){
+  const hist=new Uint32Array(256);let count=0;
+  for(let i=0;i<d.length;i+=4){const y=Math.max(0,Math.min(255,Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2])));hist[y]++;count++;}
+  const percentile=p=>{const target=count*p;let sum=0;for(let n=0;n<256;n++){sum+=hist[n];if(sum>=target)return n;}return 255;};
+  const low=percentile(.025),high=Math.max(low+1,percentile(.985)),range=high-low;
+  for(let i=0;i<d.length;i+=4){for(let c=0;c<3;c++){let v=Math.max(0,Math.min(255,(d[i+c]-low)*255/range));if(v>242)v=255;d[i+c]=v;}}
+ }else{for(let i=0;i<d.length;i+=4){const y=.299*d[i]+.587*d[i+1]+.114*d[i+2];if(mode==='gray')d[i]=d[i+1]=d[i+2]=y;else if(mode==='bw'){const v=y>165?255:0;d[i]=d[i+1]=d[i+2]=v;}}}
  ctx.putImageData(im,0,0);
 }
 document.getElementById('scanApply').onclick=()=>{
  const c=document.getElementById('scanCanvas');if(!c.width)return;
  const mode=document.getElementById('scanFilter').value;applyScanFilter(c,mode);
- scanCrops.forEach(crop=>applyScanFilter(crop,mode));renderScanCrops();scanMsg('فیلتر روی تصویر اصلی و تمام محدوده‌های ذخیره‌شده اعمال شد.');
+ scanCrops.forEach(crop=>applyScanFilter(crop,mode));renderScanCrops();scanMsg(mode==='document'?'بهبود خودکار کنتراست و روشنایی روی تصویر و همه برش‌ها اعمال شد.':'فیلتر روی تصویر اصلی و تمام محدوده‌های ذخیره‌شده اعمال شد.');
 };
 document.getElementById('scanPdf').onclick=async()=>{
  try{
