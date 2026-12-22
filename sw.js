@@ -1,4 +1,4 @@
-const CACHE="office-pdf-pro-v78";
+const CACHE="office-pdf-pro-v79";
 const CORE=["./index.html","./manifest.webmanifest"];
 
 self.addEventListener("install",event=>{
@@ -6,7 +6,7 @@ self.addEventListener("install",event=>{
   const cache=await caches.open(CACHE);
   await Promise.all(CORE.map(async path=>{
    try{
-    const response=await fetch(path,{cache:"reload"});
+    const response=await fetch(path,{cache:"no-store"});
     if(response&&response.ok) await cache.put(path,response);
    }catch(error){console.warn("PWA cache skipped:",path,error);}
   }));
@@ -28,10 +28,14 @@ self.addEventListener("fetch",event=>{
  const url=new URL(request.url);
  if(url.origin!==self.location.origin) return;
 
+ // Always check the network without reusing the browser's HTTP cache.
+ // The Cache API remains available as an offline fallback.
+ const freshRequest=new Request(request,{cache:"no-store"});
+
  if(request.mode==="navigate"){
   event.respondWith((async()=>{
    try{
-    const response=await fetch(request);
+    const response=await fetch(freshRequest);
     if(response&&response.ok){
      const cache=await caches.open(CACHE);
      await cache.put("./index.html",response.clone());
@@ -47,7 +51,7 @@ self.addEventListener("fetch",event=>{
 
  event.respondWith((async()=>{
   try{
-   const response=await fetch(request);
+   const response=await fetch(freshRequest);
    if(response&&response.ok){
     const cache=await caches.open(CACHE);
     cache.put(request,response.clone()).catch(()=>{});
