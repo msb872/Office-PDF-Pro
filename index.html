@@ -548,7 +548,7 @@ async function csRenderPdfPage(pageNumber){
  const viewport=page.getViewport({scale:Math.max(.1,scale)});
  c.width=Math.max(1,Math.floor(viewport.width));c.height=Math.max(1,Math.floor(viewport.height));
  await page.render({canvasContext:ctx,viewport,background:'#ffffff',intent:'display',annotationMode:0}).promise;
- crops=[];rect=null;drawBox();setMode(false);render();
+ rect=null;drawBox();setMode(false);render();
  msg('صفحه '+pageNumber+' از سند آماده برش است؛ ناحیه‌های دلخواه را انتخاب کنید.');
 }
 $('csPage').onchange=()=>{const n=Number($('csPage').value);if(n)csRenderPdfPage(n).catch(err=>msg('خطا در نمایش صفحه: '+err.message));};
