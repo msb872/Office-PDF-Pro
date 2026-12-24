@@ -547,7 +547,7 @@ async function csRenderPdfPage(pageNumber){
  const scale=Math.min(2,4000/base.width,5000/base.height,Math.sqrt(20000000/(base.width*base.height)));
  const viewport=page.getViewport({scale:Math.max(.1,scale)});
  c.width=Math.max(1,Math.floor(viewport.width));c.height=Math.max(1,Math.floor(viewport.height));
- await page.render({canvasContext:ctx,viewport,background:'#fff'}).promise;
+ await page.render({canvasContext:ctx,viewport,background:'#ffffff',intent:'display',annotationMode:0}).promise;
  crops=[];rect=null;drawBox();setMode(false);render();
  msg('صفحه '+pageNumber+' از سند آماده برش است؛ ناحیه‌های دلخواه را انتخاب کنید.');
 }
@@ -561,7 +561,17 @@ $('csFile').onchange=async e=>{
    if(!window.pdfjsLib)throw Error('کتابخانه نمایش PDF بارگذاری نشده است.');
    msg(isDocx?'در حال تبدیل فایل Word به PDF برای نمایش صفحات…':'در حال بارگذاری صفحات PDF…');
    const bytes=await nupFileToPdfBytes(f);
-   csPdfSource=await pdfjsLib.getDocument({data:new Uint8Array(bytes)}).promise;
+   csPdfSource=await pdfjsLib.getDocument({
+    data:new Uint8Array(bytes),
+    cMapUrl:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+    cMapPacked:true,
+    standardFontDataUrl:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/',
+    useSystemFonts:true,
+    disableFontFace:true,
+    isEvalSupported:false,
+    fontExtraProperties:true,
+    stopAtErrors:false
+   }).promise;
    const pageSelect=$('csPage');pageSelect.replaceChildren();
    for(let n=1;n<=csPdfSource.numPages;n++){const option=document.createElement('option');option.value=String(n);option.textContent='صفحه '+n+' از '+csPdfSource.numPages;pageSelect.append(option);}
    $('csPageWrap').hidden=csPdfSource.numPages<2;
