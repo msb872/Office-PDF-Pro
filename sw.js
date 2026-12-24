@@ -1,4 +1,4 @@
-const CACHE="office-pdf-pro-v87";
+const CACHE="office-pdf-pro-v88";
 const CORE=["./index.html","./manifest.webmanifest"];
 
 self.addEventListener("install",event=>{
