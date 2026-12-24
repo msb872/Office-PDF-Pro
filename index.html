@@ -101,6 +101,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/dist/docx-preview.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 </head>
@@ -630,8 +631,29 @@ async function nupFileToPdfBytes(file){
  const name=file.name.toLowerCase(),type=file.type||'';
  if(type==='application/pdf'||name.endsWith('.pdf'))return new Uint8Array(await file.arrayBuffer());
  if(name.endsWith('.docx')||type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){
-  if(!window.mammoth)throw Error('کتابخانه تبدیل Word بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
-  const result=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});return await htmlContentToPdf(result.value||'<p></p>');
+  if(!window.docx||typeof window.docx.renderAsync!=='function')throw Error('کتابخانه نمایش Word بارگذاری نشده است؛ اتصال اینترنت را بررسی کنید.');
+  if(!window.html2canvas||!window.jspdf)throw Error('کتابخانه تبدیل سند بارگذاری نشده است.');
+  const host=document.createElement('div');
+  host.dir='rtl';
+  host.lang='fa';
+  host.style.cssText='position:fixed;left:-20000px;top:0;width:794px;background:#e8edf4;direction:rtl;z-index:-1;overflow:visible';
+  document.body.appendChild(host);
+  try{
+   await window.docx.renderAsync(await file.arrayBuffer(),host,null,{className:'docx',inWrapper:true,ignoreWidth:false,ignoreHeight:false,ignoreFonts:false,breakPages:true,renderHeaders:true,renderFooters:true,renderFootnotes:true});
+   await document.fonts.ready;
+   const pageNodes=[...host.querySelectorAll('.docx-wrapper .docx, .docx')].filter(el=>el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0);
+   if(!pageNodes.length)throw Error('صفحات Word برای نمایش آماده نشدند.');
+   const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+   for(let i=0;i<pageNodes.length;i++){
+    const page=pageNodes[i],canvas=await html2canvas(page,{scale:1.5,backgroundColor:'#fff',useCORS:true,logging:false});
+    if(!canvas.width||!canvas.height)throw Error('رندر صفحه '+(i+1)+' ناموفق بود.');
+    if(i)pdf.addPage('a4','portrait');
+    const pageW=190,pageH=Math.min(277,pageW*canvas.height/canvas.width);
+    pdf.addImage(canvas.toDataURL('image/jpeg',.92),'JPEG',10,10,pageW,pageH,undefined,'FAST');
+    canvas.width=0;canvas.height=0;
+   }
+   return new Uint8Array(pdf.output('arraybuffer'));
+  }finally{host.remove();}
  }
  if(name.endsWith('.txt')||type==='text/plain'){
   const t=await file.text(),escaped=t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
