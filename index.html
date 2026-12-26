@@ -78,7 +78,8 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 .overlay-preview-panel{margin:16px 0;padding:14px;border:1px solid #dce5f2;border-radius:14px;background:#f7f9fd}.overlay-canvas-wrap{position:relative;width:100%;max-width:850px;margin:10px auto;background:#e9edf4;border:1px solid #d5deeb;border-radius:9px;overflow:hidden;touch-action:pan-y}.overlay-canvas-wrap canvas{display:block;width:100%;height:auto}.overlay-draggable{position:absolute;left:8%;top:8%;max-width:84%;min-width:40px;padding:5px 8px;border:1px dashed #2455a0;border-radius:5px;background:#ffffffb8;color:#17233d;font-size:18px;font-weight:600;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;text-align:right;cursor:move;touch-action:none;user-select:none;box-shadow:0 2px 8px #18355b22}.overlay-draggable:focus-visible{outline:3px solid #8eaddd;outline-offset:2px}
 .cs-item{min-width:118px;padding:8px;border:1px solid #dce5f2;border-radius:10px;background:#fff;text-align:center;cursor:grab}.cs-item.dragging{opacity:.45}.cs-item canvas{width:100%;height:105px;object-fit:contain;display:block;background:#f1f4f8}.cs-item small{display:block;margin:5px}.cs-item button{min-height:32px;padding:4px 8px;font-size:11px}
 /* Keep the dashboard focused: navigation is available in the sidebar. */
-#dashboardPanel .dashboard-menu,#dashboardPanel #dashboardEmpty{display:none!important}
+#dashboardPanel .dashboard-menu{display:none!important}
+#dashboardPanel.search-active .dashboard-menu{display:grid!important}
 
 /* Dashboard compact three-column layout */
 .dashboard-menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -223,7 +224,7 @@ showDashboard();
 
 const dashboardSearch=$('dashboardSearch'),dashboardButtons=[...document.querySelectorAll('.dashboard-menu button')];
 function normalizeSearch(value){return String(value||'').toLocaleLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/ة|ۀ/g,'ه').replace(/آ|أ|إ/g,'ا').replace(/[\u064B-\u065F\u0670\u0640]/g,'').trim();}
-function filterDashboard(){const q=normalizeSearch(dashboardSearch.value);const words=q.split(/\s+/).filter(Boolean);let visible=0;dashboardButtons.forEach(btn=>{const hay=normalizeSearch(btn.textContent);const match=words.every(word=>hay.includes(word));btn.hidden=!match;if(match)visible++;});$('dashboardEmpty').hidden=visible!==0;}
+function filterDashboard(){const q=normalizeSearch(dashboardSearch.value);const words=q.split(/\s+/).filter(Boolean);let visible=0;dashboardButtons.forEach(btn=>{const hay=normalizeSearch(btn.textContent);const match=words.every(word=>hay.includes(word));btn.hidden=!match;if(match)visible++;});dashboardPanel.classList.toggle('search-active',words.length>0);$('dashboardEmpty').hidden=words.length===0||visible!==0;}
 dashboardSearch.addEventListener('input',filterDashboard);
 dashboardSearch.addEventListener('search',filterDashboard);
 dashboardSearch.addEventListener('keydown',e=>{if(e.key==='Escape'){dashboardSearch.value='';filterDashboard();}});
