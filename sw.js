@@ -1,5 +1,7 @@
-const CACHE="office-pdf-pro-v91";
+const CACHE="office-pdf-pro-v92";
 const CORE=["./index.html","./manifest.webmanifest"];
+
+self.addEventListener("message",event=>{if(event.data&&event.data.type==="SKIP_WAITING")self.skipWaiting();});
 
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
