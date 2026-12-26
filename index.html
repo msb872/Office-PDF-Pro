@@ -413,7 +413,24 @@ installButton.onclick=async()=>{
  alert(message);
 };
 window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.textContent='برنامه نصب شد';installButton.disabled=true;});
-if('serviceWorker'in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>reg.update()).catch(err=>console.warn('Service worker registration failed:',err));});}
+if('serviceWorker'in navigator&&location.protocol==='https:'){
+ let refreshing=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});
+ window.addEventListener('load',async()=>{
+  try{
+   const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+   await reg.update();
+   reg.addEventListener('updatefound',()=>{
+    const worker=reg.installing;
+    if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)worker.postMessage({type:'SKIP_WAITING'});});
+   });
+   const checkUpdate=()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});};
+   document.addEventListener('visibilitychange',checkUpdate);
+   window.addEventListener('focus',checkUpdate);
+   window.setInterval(checkUpdate,5*60*1000);
+  }catch(err){console.warn('Service worker registration failed:',err);}
+ });
+}
 updateInstallButton();
 
 let scanSource=null,scanOriginal=null,scanCrops=[];
