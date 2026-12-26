@@ -1,4 +1,4 @@
-const CACHE="office-pdf-pro-v94";
+const CACHE="office-pdf-pro-v95";
 const CORE=["./index.html","./manifest.webmanifest"];
 
 self.addEventListener("message",event=>{if(event.data&&event.data.type==="SKIP_WAITING")self.skipWaiting();});
@@ -32,7 +32,7 @@ self.addEventListener("fetch",event=>{
 
  // Always check the network without reusing the browser's HTTP cache.
  // The Cache API remains available as an offline fallback.
- const freshRequest=new Request(request,{cache:"no-store"});
+ const freshRequest=new Request(request,{cache:"reload"});
 
  if(request.mode==="navigate"){
   event.respondWith((async()=>{
