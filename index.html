@@ -831,7 +831,7 @@ $('applyPdfText').onclick=async()=>{const b=$('applyPdfText');b.disabled=true;b.
   page.drawImage(png,{x:0,y:0,width:vp.width/renderScale,height:vp.height/renderScale});
   sourcePage.cleanup();status('pdfTextStatus','در حال حفظ ظاهر صفحه '+(idx+1)+' از '+overlayPreviewDoc.numPages+'…');
  }
- const base=f.name.replace(/\.pdf$/i,'')||'document';save(new Blob([await out.save()],{type:'application/pdf}),base+'-edited.pdf');
+ const base=f.name.replace(/\.pdf$/i,'')||'document';save(new Blob([await out.save()],{type:'application/pdf'}),base+'-edited.pdf');
  status('pdfTextStatus','PDF آماده دریافت است. برای جلوگیری از به‌هم‌ریختگی فونت‌ها، صفحات خروجی با حفظ ظاهر به‌صورت تصویری ذخیره شده‌اند.');
 }catch(e){status('pdfTextStatus','خطا: '+(e.message||'ساخت PDF انجام نشد.'));}finally{b.disabled=false;b.textContent='دریافت PDF نهایی';}};
 (function(){
