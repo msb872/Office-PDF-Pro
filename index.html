@@ -99,20 +99,20 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 @media(max-width:620px){.cs-settings-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media(max-width:390px){.cs-settings-row{grid-template-columns:1fr;gap:7px}.cs-setting select{min-height:40px}}
 
-/* Compact responsive PDF annotation controls */
-.overlay-shape-controls,.overlay-preview-panel>.row,.overlay-preview-panel .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;overflow:visible;white-space:normal;padding:7px 0}
-.overlay-shape-controls{border:1px solid #e1e8f1;border-radius:10px;padding:9px 10px;background:#f8fafd}
-.overlay-shape-controls>*{flex:0 1 auto;min-width:0}
-.overlay-shape-controls label{white-space:nowrap;font-size:12px}
-.overlay-shape-controls select{max-width:145px;min-width:100px}
-.overlay-shape-controls input[type=number]{width:64px!important;min-width:58px!important}
-.overlay-shape-controls input[type=color]{width:38px!important;height:34px!important;padding:2px}
-.overlay-shape-controls label:has(#shapeUseFill){display:inline-flex;align-items:center;gap:5px}
-.overlay-shape-controls:before{content:"تنظیمات شیپ";font-weight:700;font-size:12px;color:#52647b;flex:0 0 100%;padding-bottom:2px}
-.overlay-shape-controls button,.overlay-preview-panel .row button{min-height:36px;padding:7px 10px;font-size:12px}
-.overlay-preview-panel{padding:12px;margin:12px 0}
-.overlay-preview-panel .row{row-gap:7px}
-@media(max-width:760px){.overlay-shape-controls{gap:6px;padding:8px}.overlay-shape-controls select{max-width:125px}.overlay-preview-panel{padding:9px}.overlay-preview-panel .row{gap:6px}}
+/* Shape controls: contained responsive grid, no horizontal overflow */
+.overlay-shape-controls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:end!important;gap:10px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important;white-space:normal!important;padding:12px!important;margin:10px 0!important;border:1px solid #dfe6f0!important;border-radius:12px!important;background:#f8fafd!important}
+.overlay-control-field{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-width:0;width:100%;box-sizing:border-box}
+.overlay-control-field label,.overlay-control-check{font-size:12px;font-weight:600;color:#425675;white-space:normal;line-height:1.4}
+.overlay-control-field select,.overlay-control-field input[type=number]{width:100%!important;min-width:0!important;max-width:100%!important;height:38px;box-sizing:border-box;padding:6px 8px;border:1px solid #d5deeb;border-radius:8px;background:#fff;font:inherit;font-size:13px}
+.overlay-control-field input[type=color]{width:100%!important;max-width:100%!important;min-width:0!important;height:38px!important;box-sizing:border-box;padding:3px;border:1px solid #d5deeb;border-radius:8px;background:#fff}
+.overlay-control-check{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 4px;box-sizing:border-box}
+.overlay-control-check input{width:18px;height:18px;margin:0;flex:0 0 auto}
+.overlay-preview-panel{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;padding:12px;margin:12px 0;border:1px solid #dce5f2;border-radius:14px;background:#f7f9fd}
+.overlay-preview-panel>.row,.overlay-preview-panel .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow:visible;padding:7px 0}
+.overlay-preview-panel .row>*{min-width:0;max-width:100%}
+.overlay-canvas-wrap{max-width:100%;box-sizing:border-box}
+@media(max-width:760px){.overlay-shape-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:10px!important}.overlay-preview-panel{padding:9px}.overlay-preview-panel .row{gap:6px}}
+@media(max-width:380px){.overlay-shape-controls{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}.overlay-control-field select,.overlay-control-field input{height:40px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -174,7 +174,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <div class="overlay-file-actions-row" style="display:flex!important;flex-direction:row!important;direction:ltr!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important"><div class="overlay-floating-actions" id="pdfOverlayFloatingActions" style="order:1!important;flex:0 0 auto!important;direction:rtl!important"><button class="btn secondary" id="removePdfAnnotation" type="button">حذف مورد انتخاب‌شده</button><button class="btn" id="applyPdfText" type="button">دریافت PDF نهایی</button></div><input class="file" id="addTextPdfFile" type="file" accept="application/pdf" style="order:2!important;flex:0 1 270px!important;width:270px!important;min-width:190px!important;max-width:270px!important;height:42px!important;padding:7px 9px!important;text-align:right!important"><label for="addTextPdfFile" style="order:3!important;flex:0 0 auto!important;white-space:nowrap!important">انتخاب فایل PDF</label></div>
 <div class="row"><label for="pdfOverlayPage">صفحه مقصد</label><select id="pdfOverlayPage"><option value="all">تمام صفحات</option></select><label for="pdfOverlayMode">حالت کار</label><select id="pdfOverlayMode"><option value="text">انتخاب و جابه‌جایی</option><option value="shape">ترسیم شیپ جدید</option></select></div>
 <div class="row"><label for="pdfOverlayText">متن</label><input id="pdfOverlayText" type="text" placeholder="متن دلخواه را بنویسید" style="min-width:180px;flex:1"><label for="pdfOverlaySize">اندازه</label><input id="pdfOverlaySize" type="number" min="8" max="72" value="18" style="width:76px"><label for="pdfOverlayColor">رنگ متن</label><input id="pdfOverlayColor" type="color" value="#17233d" style="width:48px;height:40px"><button class="btn secondary" id="addPdfTextItem" type="button">افزودن متن</button><button class="btn secondary" id="updatePdfTextItem" type="button">اعمال ویرایش متن انتخاب‌شده</button></div>
-<div class="row overlay-shape-controls"><label for="shapeType">نوع شیپ</label><select id="shapeType"><option value="rect">مستطیل</option><option value="roundRect">مستطیل گوشه‌گرد</option><option value="circle">دایره / بیضی</option><option value="triangle">مثلث</option><option value="diamond">لوزی</option><option value="pentagon">پنج‌ضلعی</option><option value="hexagon">شش‌ضلعی</option><option value="star">ستاره</option><option value="line">خط</option><option value="arrow">فلش</option><option value="doubleArrow">فلش دوطرفه</option></select><label for="shapeStroke">رنگ خط</label><input id="shapeStroke" type="color" value="#e53935" style="width:48px;height:40px"><label for="shapeStrokeWidth">ضخامت</label><input id="shapeStrokeWidth" type="number" min="0.5" max="20" step="0.5" value="2" style="width:70px"><label for="shapeFill">رنگ داخل</label><input id="shapeFill" type="color" value="#ffeb3b" style="width:48px;height:40px"><label><input id="shapeUseFill" type="checkbox"> پر کردن</label><label for="shapeFillOpacity">پرکنندگی (%)</label><input id="shapeFillOpacity" type="number" min="0" max="100" step="1" value="22" inputmode="numeric" style="width:68px;min-width:68px"></div>
+<div class="overlay-shape-controls" aria-label="تنظیمات رسم شیپ"><div class="overlay-control-field"><label for="shapeType">نوع شیپ</label><select id="shapeType"><option value="rect">مستطیل</option><option value="roundRect">مستطیل گوشه‌گرد</option><option value="circle">دایره / بیضی</option><option value="triangle">مثلث</option><option value="diamond">لوزی</option><option value="pentagon">پنج‌ضلعی</option><option value="hexagon">شش‌ضلعی</option><option value="star">ستاره</option><option value="line">خط</option><option value="arrow">فلش</option><option value="doubleArrow">فلش دوطرفه</option></select></div><div class="overlay-control-field"><label for="shapeStroke">رنگ خط</label><input id="shapeStroke" type="color" value="#e53935"></div><div class="overlay-control-field"><label for="shapeStrokeWidth">ضخامت خط</label><input id="shapeStrokeWidth" type="number" min="0.5" max="20" step="0.5" value="2"></div><div class="overlay-control-field"><label for="shapeFill">رنگ داخل</label><input id="shapeFill" type="color" value="#ffeb3b"></div><label class="overlay-control-check" for="shapeUseFill"><input id="shapeUseFill" type="checkbox"> پر کردن داخل شیپ</label><div class="overlay-control-field"><label for="shapeFillOpacity">درصد پرکنندگی</label><input id="shapeFillOpacity" type="number" min="0" max="100" step="1" value="22" inputmode="numeric"></div></div>
 <div id="pdfOverlayPreviewPanel" class="overlay-preview-panel" hidden><div class="row" style="justify-content:space-between"><strong>پیش‌نمایش ویرایش صفحه</strong><span class="muted" id="pdfOverlayHint">متن یا شیپ را انتخاب و جابه‌جا کنید.</span></div><div id="pdfOverlayCanvasWrap" class="overlay-canvas-wrap"><canvas id="pdfOverlayCanvas"></canvas><canvas id="pdfOverlayDrawCanvas" aria-label="لایه ویرایش متن و شیپ روی PDF" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:move"></canvas></div><p class="muted">در حالت انتخاب روی متن یا شیپ بکشید. برای رسم شیپ، حالت ترسیم را انتخاب کنید.</p></div>
 <div id="pdfOverlayItems" class="status">هنوز متنی یا شیپی اضافه نشده است.</div><div class="status" id="pdfTextStatus">ابتدا یک فایل PDF انتخاب کنید.</div></section><section class="card full"><h2>۱۰. چاپ چند صفحه در یک برگ</h2>
 <p class="muted">فایل‌های PDF، Word (DOCX)، متن ساده (TXT) و تصاویر JPG، PNG یا WebP را به برگه‌های A4 تبدیل و با چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ آماده چاپ کنید. فایل Word و متن پیش از چیدمان به PDF تبدیل می‌شوند.</p>
@@ -442,7 +442,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){
   try{
    // Version the worker URL as well as its cache so CDN/browser caches cannot
    // keep an older service-worker script registered.
-   const reg=await navigator.serviceWorker.register('./sw.js?v=103',{scope:'./',updateViaCache:'none'});
+   const reg=await navigator.serviceWorker.register('./sw.js?v=104',{scope:'./',updateViaCache:'none'});
    const checkUpdate=()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});};
    await checkUpdate();
    reg.addEventListener('updatefound',()=>{
