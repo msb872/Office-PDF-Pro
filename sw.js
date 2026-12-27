@@ -1,4 +1,4 @@
-const CACHE="office-pdf-pro-v103";
+const CACHE="office-pdf-pro-v104";
 const CORE=["./index.html","./manifest.webmanifest"];
 
 self.addEventListener("message",event=>{if(event.data&&event.data.type==="SKIP_WAITING")self.skipWaiting();});
