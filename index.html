@@ -1169,5 +1169,4 @@ $('downloadDocx').addEventListener('click',async()=>{
   try{const blob=await loadImageFile(file);save(blob,file.name.replace(/\\.(heic|heif)$/i,'')+'.jpg');$('photoCompressInfo').textContent='تبدیل HEIC به JPG انجام شد: '+sizeText(blob.size);}
   catch(err){$('photoCompressInfo').textContent='تبدیل انجام نشد: '+err.message;}finally{b.disabled=false;}
  });
-})();
 })();</script></body></html>
