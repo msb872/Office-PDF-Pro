@@ -223,7 +223,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section class="card full">
 <h2>۱۵. ویرایش تصویر</h2>
 <p class="muted">تصویر را انتخاب کنید و تنظیمات را به‌صورت زنده تغییر دهید. پردازش در مرورگر انجام می‌شود.</p>
-<input class="file" id="photoEditFile" type="file" accept="image/*">
+<input class="file" id="photoEditFile" type="file" accept="image/*,.heic,.heif">
 <div class="photo-adjustments" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin:12px 0 18px">
 <div style="min-width:0"><label for="photoBrightness">درخشندگی</label><input id="photoBrightness" type="range" min="0" max="200" value="100" style="display:block;width:100%"><output id="photoBrightnessValue">۱۰۰٪</output></div>
 <div style="min-width:0"><label for="photoContrast">کنتراست</label><input id="photoContrast" type="range" min="0" max="200" value="100" style="display:block;width:100%"><output id="photoContrastValue">۱۰۰٪</output></div>
@@ -1073,16 +1073,28 @@ $('downloadDocx').addEventListener('click',async()=>{
  const fa=n=>String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
  const sizeText=n=>n<1024?n+' بایت':n<1048576?(n/1024).toFixed(1)+' کیلوبایت':(n/1048576).toFixed(2)+' مگابایت';
  const loadImageFile=async file=>{
-  if(/\\.(heic|heif)$/i.test(file.name)||/image\\/(heic|heif)/i.test(file.type)){
+  const name=String(file.name||'').toLowerCase(),type=String(file.type||'').toLowerCase();
+  const isHeic=name.endsWith('.heic')||name.endsWith('.heif')||type==='image/heic'||type==='image/heif';
+  if(isHeic){
    if(!window.heic2any){
     await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';sc.onload=resolve;sc.onerror=()=>reject(Error('بارگذاری مبدل HEIC ناموفق بود. اتصال اینترنت را بررسی کنید.'));document.head.appendChild(sc);});
    }
+   if(typeof window.heic2any!=='function')throw Error('مبدل HEIC در دسترس نیست؛ اتصال اینترنت را بررسی کنید.');
    const converted=await window.heic2any({blob:file,toType:'image/jpeg',quality:.94});
-   return converted instanceof Blob?converted:converted[0];
+   const result=Array.isArray(converted)?converted[0]:converted;
+   if(!(result instanceof Blob))throw Error('تبدیل تصویر HEIC ناموفق بود.');
+   return result;
   }
+  if(!type.startsWith('image/')&&!/\.(jpe?g|png|gif|webp|bmp|avif)$/i.test(name))throw Error('فرمت تصویر پشتیبانی نمی‌شود. از JPG، PNG یا WebP استفاده کنید.');
   return file;
  };
- const imageFromBlob=blob=>new Promise((resolve,reject)=>{const url=URL.createObjectURL(blob),img=new Image();img.onload=()=>resolve({img,url});img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('خواندن تصویر ناموفق بود.'));};img.src=url;});
+ const imageFromBlob=blob=>new Promise((resolve,reject)=>{
+  if(!(blob instanceof Blob)){reject(Error('فایل تصویر معتبر نیست.'));return;}
+  const url=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{if(!img.naturalWidth||!img.naturalHeight){URL.revokeObjectURL(url);reject(Error('ابعاد تصویر قابل خواندن نیست.'));return;}resolve({img,url});};
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('مرورگر نتوانست این تصویر را باز کند. تصویر را به JPG یا PNG تبدیل و دوباره امتحان کنید.'));};
+  img.src=url;
+ });
  let editImage=null,editUrl=null,editFile=null,editRotation=0,compressImage=null,compressUrl=null,compressFile=null,compressBlob=null,compressTimer=null;
  const editCanvas=$('photoEditCanvas'),editCtx=editCanvas.getContext('2d');
  function drawEdited(){
