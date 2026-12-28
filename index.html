@@ -1070,7 +1070,7 @@ $('downloadDocx').addEventListener('click',async()=>{
   editCanvas.width=swap?h:w;editCanvas.height=swap?w:h;
   editCtx.clearRect(0,0,editCanvas.width,editCanvas.height);
   editCtx.save();editCtx.translate(editCanvas.width/2,editCanvas.height/2);editCtx.rotate(editRotation*Math.PI/180);
-  editCtx.filter='brightness('+$('photoBrightness').value+'%) contrast('+$('photoContrast').value+'%) blur('+$('photoBlur').value+'px) '+$('photoFilter').value;
+  const selectedFilter=$('photoFilter').value;editCtx.filter='brightness('+$('photoBrightness').value+'%) contrast('+$('photoContrast').value+'%) blur('+$('photoBlur').value+'px)'+(selectedFilter==='none'?'':' '+selectedFilter);
   editCtx.globalAlpha=Number($('photoOpacity').value)/100;
   editCtx.drawImage(editImage,-w/2,-h/2,w,h);editCtx.restore();
   $('photoEditHint').textContent=fa(w)+' × '+fa(h)+' پیکسل';
