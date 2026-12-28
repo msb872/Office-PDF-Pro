@@ -999,7 +999,7 @@ const btn=document.getElementById('languageToggle');if(btn)btn.addEventListener(
 const observer=new MutationObserver(records=>{if(!english)return;records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE){if(n.nodeValue.trim())n.nodeValue=translateString(n.nodeValue,true);}else if(n.nodeType===Node.ELEMENT_NODE)translateTree(n);}));});
 observer.observe(document.body,{childList:true,subtree:true});
 });
-
+})();
 
 let extractedPdfPages=[],extractedPdfName='';
 function pdfTextStatus(message){status('pdfConvertStatus',message);}
