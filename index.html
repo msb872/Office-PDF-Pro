@@ -137,7 +137,7 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <section id="dashboardPanel" class="dashboard-panel">
 <div class="dashboard-heading"><div><h2>همه ابزارها</h2><p class="muted">۱۶ ابزار برای مدیریت، تبدیل و ویرایش اسناد</p></div><span class="dashboard-count">۱۶ ابزار</span></div>
 <label class="dashboard-search"><span aria-hidden="true">⌕</span><input id="dashboardSearch" type="search" placeholder="جست‌وجوی ابزار؛ مثلاً فشرده‌سازی یا اسکن…" autocomplete="off" aria-label="جست‌وجوی ابزارها"><kbd>جست‌وجو</kbd></label>
-<div class="smart-guide"><h3>راهنمای هوشمند انتخاب ابزار</h3><p class="muted">کاری را که می‌خواهید انجام دهید انتخاب کنید؛ ابزار مناسب همراه با توضیح کوتاه پیشنهاد می‌شود.</p><div class="row"><label for="smartGoal">چه کاری می‌خواهید انجام دهید؟</label><select id="smartGoal"><option value="create">ساخت PDF از تصویر</option><option value="combine">ترکیب چند فایل در یک PDF</option><option value="manage">مرتب‌سازی، حذف یا چرخش صفحات</option><option value="extract">استخراج یا جداسازی صفحات</option><option value="text">استخراج متن و تبدیل PDF به Word یا TXT</option><option value="annotate">افزودن نوشته به PDF</option><option value="draw">رسم شکل و علامت‌گذاری روی PDF</option><option value="compress">کاهش حجم PDF</option><option value="toimage">تبدیل PDF به تصویر</option><option value="print">آماده‌سازی چاپ چندصفحه‌ای</option><option value="scan">اسکن هوشمند و اصلاح سند</option><option value="camera">گرفتن عکس با دوربین</option><option value="crop">برش و ادغام از فایل</option></select><button class="btn" id="smartRecommend">پیشنهاد ابزار</button></div><div id="smartGuideResult" class="muted" aria-live="polite">یک هدف انتخاب کنید تا ابزار مناسب و دلیل پیشنهاد نمایش داده شود.</div></div><div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
+<div class="smart-guide"><h3>راهنمای هوشمند انتخاب ابزار</h3><p class="muted">کاری را که می‌خواهید انجام دهید انتخاب کنید؛ ابزار مناسب همراه با توضیح کوتاه پیشنهاد می‌شود.</p><div class="row"><label for="smartGoal">چه کاری می‌خواهید انجام دهید؟</label><select id="smartGoal"><option value="create">ساخت PDF از تصویر</option><option value="combine">ترکیب چند فایل در یک PDF</option><option value="manage">مرتب‌سازی، حذف یا چرخش صفحات</option><option value="extract">استخراج یا جداسازی صفحات</option><option value="text">استخراج متن و تبدیل PDF به Word یا TXT</option><option value="annotate">افزودن نوشته به PDF</option><option value="draw">رسم شکل و علامت‌گذاری روی PDF</option><option value="compress">کاهش حجم PDF</option><option value="toimage">تبدیل PDF به تصویر</option><option value="print">آماده‌سازی چاپ چندصفحه‌ای</option><option value="scan">اسکن هوشمند و اصلاح سند</option><option value="camera">گرفتن عکس با دوربین</option><option value="crop">برش و ادغام از فایل</option><option value="imageedit">ویرایش تصویر</option><option value="imagecompress">کاهش حجم تصویر</option></select><button class="btn" id="smartRecommend">پیشنهاد ابزار</button></div><div id="smartGuideResult" class="muted" aria-live="polite">یک هدف انتخاب کنید تا ابزار مناسب و دلیل پیشنهاد نمایش داده شود.</div></div><div id="dashboardEmpty" class="dashboard-empty" hidden>ابزاری با این عنوان پیدا نشد. عبارت دیگری را جست‌وجو کنید.</div>
 <div class="dashboard-menu">
 <button data-open-target="1"><span>▧</span><strong>تبدیل تصویر به PDF</strong><small>ساخت PDF از تصاویر و کاهش حجم</small></button>
 <button data-open-target="3"><span>▧</span><strong>تبدیل PDF به تصویر</strong><small>استخراج صفحات به‌صورت تصویر</small></button>
@@ -151,10 +151,11 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-open-target="8"><span>▤</span><strong>چاپ چند صفحه در یک برگ</strong><small>چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4</small></button>
 <button data-open-target="5"><span>▣</span><strong>اسکن با دوربین</strong><small>گرفتن عکس از سند با دوربین</small></button>
 <button data-open-target="6"><span>▢</span><strong>اسکنر هوشمند</strong><small>اصلاح گوشه‌ها و ساخت PDF اسکن</small></button>
-<button data-open-target="10"><span>✂</span><strong>برش و ادغام از فایل</strong><small>برش چند ناحیه، مرتب‌سازی و ادغام PDF</small></button><button data-open-target="12"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
-<button data-open-target="11"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
-<button data-open-target="14"><span>✎</span><strong>ویرایش تصویر</strong><small>تنظیم نور، رنگ، فیلتر و اندازه تصویر</small></button>
+<button data-open-target="10"><span>✂</span><strong>برش و ادغام از فایل</strong><small>برش چند ناحیه، مرتب‌سازی و ادغام PDF</small></button>
+<button data-open-target="14"><span>✎</span><strong>ویرایش تصویر</strong><small>تنظیم درخشندگی، کنتراست، مات و شفافیت</small></button>
 <button data-open-target="15"><span>⇩</span><strong>کاهش حجم تصویر</strong><small>تغییر ابعاد و کیفیت و فرمت تصویر</small></button>
+<button data-open-target="12"><span>❔</span><strong>راهنمای استفاده</strong><small>آموزش مرحله‌به‌مرحله ابزارها و نکات کاربردی</small></button>
+<button data-open-target="11"><span>ⓘ</span><strong>درباره برنامه</strong><small>اطلاعات سازنده و برنامه</small></button>
 </div></section>
 <div class="grid">
 <section class="card"><h2>۶. مدیریت صفحات PDF</h2><input class="file" id="pdfs" type="file" accept="application/pdf" multiple><p class="muted">می‌توانید چند فایل PDF را هم‌زمان انتخاب کنید. همه صفحات در یک فهرست قرار می‌گیرند و امکان پیش‌نمایش، جابه‌جایی، حذف و چرخش هر صفحه وجود دارد. برای افزودن فایل‌های بیشتر، دوباره فایل‌ها را انتخاب و «افزودن و ادغام فایل‌ها» را بزنید.</p><div class="row"><button class="btn" id="load">بارگذاری همه فایل‌ها</button><button class="btn secondary" id="merge">افزودن و ادغام فایل‌ها</button></div><div class="pages" id="pages"></div><div class="row"><button class="btn secondary" id="up">↑ بالا</button><button class="btn secondary" id="down">↓ پایین</button><button class="btn danger" id="remove">حذف صفحه</button><button class="btn secondary" id="rotate">چرخش ۹۰°</button></div><button class="btn" id="export">دریافت PDF خروجی</button><div class="status" id="pdfstatus"></div></section>
@@ -223,10 +224,12 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <h2>۱۵. ویرایش تصویر</h2>
 <p class="muted">تصویر را انتخاب کنید و تنظیمات را به‌صورت زنده تغییر دهید. پردازش در مرورگر انجام می‌شود.</p>
 <input class="file" id="photoEditFile" type="file" accept="image/*">
-<div class="row"><label for="photoBrightness">درخشندگی</label><input id="photoBrightness" type="range" min="0" max="200" value="100"><output id="photoBrightnessValue">۱۰۰٪</output></div>
-<div class="row"><label for="photoContrast">کنتراست</label><input id="photoContrast" type="range" min="0" max="200" value="100"><output id="photoContrastValue">۱۰۰٪</output></div>
-<div class="row"><label for="photoBlur">مات (تاری)</label><input id="photoBlur" type="range" min="0" max="12" step="0.5" value="0"><output id="photoBlurValue">۰</output></div>
-<div class="row"><label for="photoOpacity">شفافیت</label><input id="photoOpacity" type="range" min="0" max="100" value="100"><output id="photoOpacityValue">۱۰۰٪</output></div>
+<div class="photo-adjustments" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin:12px 0 18px">
+<div style="min-width:0"><label for="photoBrightness">درخشندگی</label><input id="photoBrightness" type="range" min="0" max="200" value="100" style="display:block;width:100%;min-width:0"><output id="photoBrightnessValue">۱۰۰٪</output></div>
+<div style="min-width:0"><label for="photoContrast">کنتراست</label><input id="photoContrast" type="range" min="0" max="200" value="100" style="display:block;width:100%;min-width:0"><output id="photoContrastValue">۱۰۰٪</output></div>
+<div style="min-width:0"><label for="photoBlur">مات</label><input id="photoBlur" type="range" min="0" max="12" step="0.5" value="0" style="display:block;width:100%;min-width:0"><output id="photoBlurValue">۰</output></div>
+<div style="min-width:0"><label for="photoOpacity">شفافیت</label><input id="photoOpacity" type="range" min="0" max="100" value="100" style="display:block;width:100%;min-width:0"><output id="photoOpacityValue">۱۰۰٪</output></div>
+</div>
 <div class="row"><label for="photoFilter">فیلتر</label><select id="photoFilter"><option value="none">بدون فیلتر</option><option value="grayscale(100%)">سیاه‌وسفید</option><option value="sepia(100%)">سپیا</option><option value="invert(100%)">نگاتیو</option></select>
 <button class="btn secondary" id="photoRotate" type="button">چرخش ۹۰ درجه</button></div>
 <div class="row"><label for="photoWidth">عرض خروجی (پیکسل)</label><input id="photoWidth" type="number" min="1" max="12000" placeholder="اندازه اصلی" style="max-width:150px"><label for="photoHeight">ارتفاع خروجی</label><input id="photoHeight" type="number" min="1" max="12000" placeholder="اندازه اصلی" style="max-width:150px"></div>
@@ -263,10 +266,11 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <button data-target="8">▤　چاپ چند صفحه در یک برگ</button>
 <button data-target="5">▣　اسکن با دوربین</button>
 <button data-target="6">▢　اسکنر هوشمند</button>
-<button data-target="10">✂　برش و ادغام از فایل</button><button data-target="12">❔　راهنمای استفاده</button>
-<button data-target="11">ⓘ　درباره برنامه</button>
+<button data-target="10">✂　برش و ادغام از فایل</button>
 <button data-target="14">✎　ویرایش تصویر</button>
-<button data-target="15">⇩　کاهش حجم تصویر</button></aside></div>
+<button data-target="15">⇩　کاهش حجم تصویر</button>
+<button data-target="12">❔　راهنمای استفاده</button>
+<button data-target="11">ⓘ　درباره برنامه</button></aside></div>
 <script>
 const $=id=>document.getElementById(id);
 const dashboardPanel=document.getElementById('dashboardPanel'),historyPanel=$('historyPanel'),toolGrid=document.querySelector('.grid'),toolCards=[...document.querySelectorAll('.grid>.card')];
@@ -825,7 +829,9 @@ $('smartRecommend').onclick=()=>{
  print:{tool:8,title:'چاپ چند صفحه در یک برگ',detail:'فایل را انتخاب کنید و چیدمان ۲، ۴، ۶ یا ۸ صفحه در هر برگ A4 و جهت کاغذ را تنظیم کنید.'},
  scan:{tool:6,title:'اسکنر هوشمند',detail:'عکس سند را بارگذاری کنید، گوشه‌ها را در صورت نیاز اصلاح کنید و از فیلترهای سند، سیاه‌وسفید، خاکستری یا بهبود خودکار سند برای ساخت PDF استفاده کنید.'},
  camera:{tool:5,title:'اسکن با دوربین',detail:'با دوربین دستگاه از برگه یا سند عکس بگیرید؛ تصویر ثبت‌شده برای اصلاح و ساخت PDF در اسکنر هوشمند قابل استفاده است.'},
- crop:{tool:10,title:'برش و ادغام از فایل',detail:'تصویر، PDF یا فایل Word (DOCX) را انتخاب کنید؛ در اسناد چندصفحه‌ای صفحه موردنظر را برگزینید و چند ناحیه مستقل را برش دهید. برش‌ها را مرتب یا چرخانده و جداگانه یا به‌صورت عمودی و افقی در PDF ادغام کنید.'}
+ crop:{tool:10,title:'برش و ادغام از فایل',detail:'تصویر، PDF یا فایل Word (DOCX) را انتخاب کنید؛ در اسناد چندصفحه‌ای صفحه موردنظر را برگزینید و چند ناحیه مستقل را برش دهید. برش‌ها را مرتب یا چرخانده و جداگانه یا به‌صورت عمودی و افقی در PDF ادغام کنید.'},
+ imageedit:{tool:14,title:'ویرایش تصویر',detail:'تصویر را انتخاب کنید و درخشندگی، کنتراست، مات‌کردن و شفافیت را در پیش‌نمایش تنظیم کنید؛ سپس فایل ویرایش‌شده را ذخیره کنید.'},
+ imagecompress:{tool:15,title:'کاهش حجم تصویر',detail:'تصویر اصلی و حجم اولیه را ببینید؛ کیفیت یا ابعاد را تغییر دهید تا پیش‌نمایش خروجی و حجم تخمینی آن به‌روزرسانی شود.'}
  };
  const r=routes[goal];
  $('smartGuideResult').innerHTML='<b>پیشنهاد: '+r.title+'</b><br>'+r.detail+'<br><button class="btn secondary" id="smartOpenTool" type="button">باز کردن ابزار پیشنهادی</button>';
