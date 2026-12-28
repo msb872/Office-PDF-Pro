@@ -223,9 +223,10 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <h2>۱۵. ویرایش تصویر</h2>
 <p class="muted">تصویر را انتخاب کنید و تنظیمات را به‌صورت زنده تغییر دهید. پردازش در مرورگر انجام می‌شود.</p>
 <input class="file" id="photoEditFile" type="file" accept="image/*">
-<div class="row"><label for="photoBrightness">روشنایی</label><input id="photoBrightness" type="range" min="0" max="200" value="100"><output id="photoBrightnessValue">۱۰۰٪</output></div>
+<div class="row"><label for="photoBrightness">درخشندگی</label><input id="photoBrightness" type="range" min="0" max="200" value="100"><output id="photoBrightnessValue">۱۰۰٪</output></div>
 <div class="row"><label for="photoContrast">کنتراست</label><input id="photoContrast" type="range" min="0" max="200" value="100"><output id="photoContrastValue">۱۰۰٪</output></div>
-<div class="row"><label for="photoBlur">تاری</label><input id="photoBlur" type="range" min="0" max="12" value="0"><output id="photoBlurValue">۰</output></div>
+<div class="row"><label for="photoBlur">مات (تاری)</label><input id="photoBlur" type="range" min="0" max="12" step="0.5" value="0"><output id="photoBlurValue">۰</output></div>
+<div class="row"><label for="photoOpacity">شفافیت</label><input id="photoOpacity" type="range" min="0" max="100" value="100"><output id="photoOpacityValue">۱۰۰٪</output></div>
 <div class="row"><label for="photoFilter">فیلتر</label><select id="photoFilter"><option value="none">بدون فیلتر</option><option value="grayscale(100%)">سیاه‌وسفید</option><option value="sepia(100%)">سپیا</option><option value="invert(100%)">نگاتیو</option></select>
 <button class="btn secondary" id="photoRotate" type="button">چرخش ۹۰ درجه</button></div>
 <div class="row"><label for="photoWidth">عرض خروجی (پیکسل)</label><input id="photoWidth" type="number" min="1" max="12000" placeholder="اندازه اصلی" style="max-width:150px"><label for="photoHeight">ارتفاع خروجی</label><input id="photoHeight" type="number" min="1" max="12000" placeholder="اندازه اصلی" style="max-width:150px"></div>
@@ -237,8 +238,12 @@ main{max-width:none!important;margin:0!important;padding:0!important}
 <h2>۱۶. کاهش حجم تصویر</h2>
 <p class="muted">حداکثر ابعاد، کیفیت و فرمت خروجی را تعیین کنید. حجم فایل اصلی و خروجی نمایش داده می‌شود.</p>
 <input class="file" id="photoCompressFile" type="file" accept="image/*">
+<div class="image-preview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;background:#f3f6fc;border:1px dashed #b8c8df;border-radius:12px;padding:12px">
+<div><strong>تصویر اولیه</strong><img id="photoCompressOriginal" alt="تصویر اولیه" style="display:block;width:100%;max-height:300px;object-fit:contain;margin-top:8px"><p class="muted" id="photoOriginalSize">حجم اولیه: --</p></div>
+<div><strong>پیش‌نمایش خروجی</strong><canvas id="photoCompressCanvas" style="display:block;width:100%;height:auto;max-height:300px;object-fit:contain;margin-top:8px"></canvas><p class="muted" id="photoOutputSize">حجم خروجی: --</p></div>
+</div>
 <div class="row"><label for="photoMaxWidth">حداکثر عرض</label><input id="photoMaxWidth" type="number" min="1" max="12000" value="1920" style="max-width:130px"><label for="photoMaxHeight">حداکثر ارتفاع</label><input id="photoMaxHeight" type="number" min="1" max="12000" value="1920" style="max-width:130px"></div>
-<div class="row"><label for="photoQuality">کیفیت JPG / WebP</label><input id="photoQuality" type="range" min="10" max="100" value="80"><output id="photoQualityValue">۸۰٪</output></div>
+<div class="row"><label for="photoQuality">کیفیت خروجی</label><input id="photoQuality" type="range" min="5" max="100" value="80"><output id="photoQualityValue">۸۰٪</output></div>
 <div class="row"><label for="photoCompressFormat">فرمت خروجی</label><select id="photoCompressFormat"><option value="image/webp">WebP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select><button class="btn" id="photoCompressSave" type="button" disabled>فشرده‌سازی و دریافت تصویر</button></div>
 <div class="status" id="photoCompressInfo">ابتدا یک تصویر انتخاب کنید.</div>
 </section>
@@ -1052,69 +1057,89 @@ $('downloadDocx').addEventListener('click',async()=>{
 
 /* ابزارهای ویرایش و فشرده‌سازی تصویر */
 (()=>{
- const byId=id=>document.getElementById(id);
- const fa=n=>String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+ const $=id=>document.getElementById(id);
+ const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
  const sizeText=n=>n<1024?n+' بایت':n<1048576?(n/1024).toFixed(1)+' کیلوبایت':(n/1048576).toFixed(2)+' مگابایت';
- let editImage=null,editUrl=null,editRotation=0,editFile=null,compressImage=null,compressUrl=null,compressFile=null;
- const editCanvas=byId('photoEditCanvas'),editCtx=editCanvas.getContext('2d');
+ let editImage=null,editUrl=null,editRotation=0,editFile=null,compressImage=null,compressUrl=null,compressFile=null,compressBlob=null,compressTimer=null;
+ const editCanvas=$('photoEditCanvas'),editCtx=editCanvas.getContext('2d');
  function drawEdited(){
   if(!editImage)return;
-  const w=Math.max(1,Math.min(12000,Number(byId('photoWidth').value)||editImage.naturalWidth));
-  const h=Math.max(1,Math.min(12000,Number(byId('photoHeight').value)||editImage.naturalHeight));
+  const w=Math.max(1,Math.min(12000,Number($('photoWidth').value)||editImage.naturalWidth));
+  const h=Math.max(1,Math.min(12000,Number($('photoHeight').value)||editImage.naturalHeight));
   const swap=editRotation%180!==0;
   editCanvas.width=swap?h:w;editCanvas.height=swap?w:h;
   editCtx.clearRect(0,0,editCanvas.width,editCanvas.height);
   editCtx.save();editCtx.translate(editCanvas.width/2,editCanvas.height/2);editCtx.rotate(editRotation*Math.PI/180);
-  editCtx.filter='brightness('+byId('photoBrightness').value+'%) contrast('+byId('photoContrast').value+'%) blur('+byId('photoBlur').value+'px) '+byId('photoFilter').value;
+  editCtx.filter='brightness('+$('photoBrightness').value+'%) contrast('+$('photoContrast').value+'%) blur('+$('photoBlur').value+'px) '+$('photoFilter').value;
+  editCtx.globalAlpha=Number($('photoOpacity').value)/100;
   editCtx.drawImage(editImage,-w/2,-h/2,w,h);editCtx.restore();
-  byId('photoEditHint').textContent=fa(w)+' × '+fa(h)+' پیکسل';
-  byId('photoEditSave').disabled=false;
+  $('photoEditHint').textContent=fa(w)+' × '+fa(h)+' پیکسل';
+  $('photoEditSave').disabled=false;
  }
- byId('photoEditFile').addEventListener('change',e=>{
+ $('photoEditFile').addEventListener('change',e=>{
   editFile=e.target.files[0];if(!editFile)return;
   if(editUrl)URL.revokeObjectURL(editUrl);editUrl=URL.createObjectURL(editFile);editImage=new Image();
-  editImage.onload=()=>{editRotation=0;byId('photoWidth').value=editImage.naturalWidth;byId('photoHeight').value=editImage.naturalHeight;drawEdited();byId('photoEditStatus').textContent='تصویر بارگذاری شد: '+sizeText(editFile.size);};
-  editImage.onerror=()=>byId('photoEditStatus').textContent='خواندن تصویر ناموفق بود.';
+  editImage.onload=()=>{editRotation=0;$('photoWidth').value=editImage.naturalWidth;$('photoHeight').value=editImage.naturalHeight;drawEdited();$('photoEditStatus').textContent='تصویر بارگذاری شد: '+sizeText(editFile.size);};
+  editImage.onerror=()=>$('photoEditStatus').textContent='خواندن تصویر ناموفق بود.';
   editImage.src=editUrl;
  });
- ['photoBrightness','photoContrast','photoBlur','photoFilter','photoWidth','photoHeight'].forEach(id=>byId(id).addEventListener('input',()=>{
-  const pairs=[['photoBrightness','photoBrightnessValue','٪'],['photoContrast','photoContrastValue','٪'],['photoBlur','photoBlurValue','']];
-  pairs.forEach(([a,b,s])=>byId(b).textContent=fa(byId(a).value)+s);drawEdited();
+ ['photoBrightness','photoContrast','photoBlur','photoOpacity','photoFilter','photoWidth','photoHeight'].forEach(id=>$ (id).addEventListener('input',()=>{
+  [['photoBrightness','photoBrightnessValue','٪'],['photoContrast','photoContrastValue','٪'],['photoBlur','photoBlurValue',''],['photoOpacity','photoOpacityValue','٪']].forEach(([a,b,s])=>$(b).textContent=fa($(a).value)+s);
+  drawEdited();
  }));
- byId('photoRotate').addEventListener('click',()=>{editRotation=(editRotation+90)%360;drawEdited();});
- byId('photoEditReset').addEventListener('click',()=>{
-  byId('photoBrightness').value=100;byId('photoContrast').value=100;byId('photoBlur').value=0;byId('photoFilter').value='none';
-  if(editImage){byId('photoWidth').value=editImage.naturalWidth;byId('photoHeight').value=editImage.naturalHeight;}
-  editRotation=0;['photoBrightness','photoContrast','photoBlur'].forEach(id=>byId(id).dispatchEvent(new Event('input')));drawEdited();
+ $('photoRotate').addEventListener('click',()=>{editRotation=(editRotation+90)%360;drawEdited();});
+ $('photoEditReset').addEventListener('click',()=>{
+  $('photoBrightness').value=100;$('photoContrast').value=100;$('photoBlur').value=0;$('photoOpacity').value=100;$('photoFilter').value='none';
+  if(editImage){$('photoWidth').value=editImage.naturalWidth;$('photoHeight').value=editImage.naturalHeight;}
+  editRotation=0;['photoBrightness','photoContrast','photoBlur','photoOpacity'].forEach(id=>$(id).dispatchEvent(new Event('input')));drawEdited();
  });
- byId('photoEditSave').addEventListener('click',()=>{
-  if(!editImage)return;const type=byId('photoEditFormat').value;
-  editCanvas.toBlob(blob=>{if(!blob)return;save(blob,'edited-image.'+(blob.type==='image/jpeg'?'jpg':'png'));byId('photoEditStatus').textContent='فایل ویرایش‌شده ذخیره شد ('+sizeText(blob.size)+').';},type,.92);
+ $('photoEditSave').addEventListener('click',()=>{
+  if(!editImage)return;const type=$('photoEditFormat').value;
+  editCanvas.toBlob(blob=>{if(blob){save(blob,'edited-image.'+(blob.type==='image/jpeg'?'jpg':'png'));$('photoEditStatus').textContent='فایل ویرایش‌شده ذخیره شد ('+sizeText(blob.size)+').';}},type,.92);
  });
- byId('photoQuality').addEventListener('input',()=>byId('photoQualityValue').textContent=fa(byId('photoQuality').value)+'٪');
- byId('photoCompressFile').addEventListener('change',e=>{
-  compressFile=e.target.files[0];if(!compressFile)return;if(compressUrl)URL.revokeObjectURL(compressUrl);
-  compressUrl=URL.createObjectURL(compressFile);compressImage=new Image();
-  compressImage.onload=()=>{byId('photoCompressSave').disabled=false;byId('photoCompressInfo').textContent='تصویر اصلی: '+compressImage.naturalWidth+' × '+compressImage.naturalHeight+' پیکسل، '+sizeText(compressFile.size);};
-  compressImage.onerror=()=>byId('photoCompressInfo').textContent='خواندن تصویر ناموفق بود.';
+ const compressCanvas=$('photoCompressCanvas'),compressCtx=compressCanvas.getContext('2d');
+ function renderCompressed(){
+  if(!compressImage||!compressFile)return;
+  const maxW=Math.max(1,Number($('photoMaxWidth').value)||1920),maxH=Math.max(1,Number($('photoMaxHeight').value)||1920);
+  const scale=Math.min(1,maxW/compressImage.naturalWidth,maxH/compressImage.naturalHeight);
+  const w=Math.max(1,Math.round(compressImage.naturalWidth*scale)),h=Math.max(1,Math.round(compressImage.naturalHeight*scale));
+  compressCanvas.width=w;compressCanvas.height=h;compressCtx.clearRect(0,0,w,h);compressCtx.drawImage(compressImage,0,0,w,h);
+  const type=$('photoCompressFormat').value,q=Number($('photoQuality').value)/100;
+  $('photoQualityValue').textContent=fa($('photoQuality').value)+'٪';
+  $('photoOutputSize').textContent='در حال محاسبه حجم خروجی…';
+  clearTimeout(compressTimer);
+  compressTimer=setTimeout(()=>compressCanvas.toBlob(blob=>{
+   if(!blob)return;compressBlob=blob;
+   const reduction=(1-blob.size/compressFile.size)*100;
+   $('photoOutputSize').textContent='حجم خروجی: '+sizeText(blob.size)+' ('+(reduction>=0?'کاهش ':'افزایش ')+fa(Math.abs(reduction).toFixed(1))+'٪)';
+   $('photoCompressInfo').textContent='ابعاد خروجی: '+fa(w)+' × '+fa(h)+' پیکسل | کیفیت: '+fa($('photoQuality').value)+'٪';
+  },type,q),90);
+ }
+ $('photoCompressFile').addEventListener('change',e=>{
+  compressFile=e.target.files[0];if(!compressFile)return;
+  if(compressUrl)URL.revokeObjectURL(compressUrl);compressUrl=URL.createObjectURL(compressFile);compressImage=new Image();
+  $('photoCompressSave').disabled=true;compressBlob=null;
+  compressImage.onload=()=>{
+   $('photoCompressOriginal').src=compressUrl;
+   $('photoOriginalSize').textContent='حجم اولیه: '+sizeText(compressFile.size)+' | '+fa(compressImage.naturalWidth)+' × '+fa(compressImage.naturalHeight)+' پیکسل';
+   $('photoCompressSave').disabled=false;renderCompressed();
+  };
+  compressImage.onerror=()=>$('photoCompressInfo').textContent='خواندن تصویر ناموفق بود.';
   compressImage.src=compressUrl;
  });
- byId('photoCompressSave').addEventListener('click',()=>{
+ ['photoMaxWidth','photoMaxHeight','photoQuality'].forEach(id=>$(id).addEventListener('input',renderCompressed));
+ $('photoCompressFormat').addEventListener('change',renderCompressed);
+ $('photoCompressSave').addEventListener('click',()=>{
   if(!compressImage||!compressFile)return;
-  const maxW=Math.max(1,Number(byId('photoMaxWidth').value)||1920),maxH=Math.max(1,Number(byId('photoMaxHeight').value)||1920);
-  const scale=Math.min(1,maxW/compressImage.naturalWidth,maxH/compressImage.naturalHeight);
-  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(compressImage.naturalWidth*scale));canvas.height=Math.max(1,Math.round(compressImage.naturalHeight*scale));
-  canvas.getContext('2d').drawImage(compressImage,0,0,canvas.width,canvas.height);
-  const type=byId('photoCompressFormat').value,quality=Number(byId('photoQuality').value)/100;
-  canvas.toBlob(blob=>{
-   if(!blob){byId('photoCompressInfo').textContent='ساخت فایل خروجی ناموفق بود.';return;}
+  const type=$('photoCompressFormat').value,q=Number($('photoQuality').value)/100;
+  compressCanvas.toBlob(blob=>{
+   if(!blob)return;compressBlob=blob;
    const ext=blob.type==='image/jpeg'?'jpg':blob.type==='image/png'?'png':'webp';
    save(blob,'compressed-image.'+ext);
-   const reduction=Math.max(0,(1-blob.size/compressFile.size)*100);
-   byId('photoCompressInfo').textContent='حجم اولیه: '+sizeText(compressFile.size)+' | حجم خروجی: '+sizeText(blob.size)+' | کاهش حجم: '+fa(reduction.toFixed(1))+'٪ | ابعاد خروجی: '+fa(canvas.width)+' × '+fa(canvas.height);
-  },type,quality);
+   const reduction=(1-blob.size/compressFile.size)*100;
+   $('photoCompressInfo').textContent='فایل دریافت شد. حجم اولیه: '+sizeText(compressFile.size)+' | خروجی: '+sizeText(blob.size)+' | '+(reduction>=0?'کاهش ':'افزایش ')+fa(Math.abs(reduction).toFixed(1))+'٪';
+  },type,q);
  });
 })();
-
 })();
 </script></body></html>
